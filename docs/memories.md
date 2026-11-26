@@ -410,6 +410,68 @@ has no episodes and no fact dates. What the runs say:
   entity. The resume block, the same for every question, is still delivered.
 - **1,271 characters per answer**, the resume block capped by `max_resume_tokens` 400.
 
+## Counterparts, the engine alone
+
+[`adebench/counterparts.py`](../adebench/counterparts.py) is the adapter for
+[Counterparts](https://github.com/mlapeter/counterparts) (npm `counterparts`), long-term
+memory for Claude Code that Claude writes itself: a local MCP server over SQLite with a
+static embedder (potion-base-8M, local, no key). There is no model inside the memory. The
+host's Claude decides what to keep and settles an old value when it sees a newer one, and
+a nightly "dream" (also a model run) settles what is left. **Neither runs here.** Every
+write is the `remember` tool with the set's text word for word, the date in `occurredOn`.
+So this row measures the engine alone, not Counterparts as its users run it. A row with
+Claude writing, the way Nemp was measured, would be a separate row.
+
+The package is TypeScript run as published, under bun, with no build step. adebench does
+not import it: the adapter starts
+[`adebench/counterparts_bridge.ts`](../adebench/counterparts_bridge.ts), which opens the
+package's own MCP server in process (`openServer`, the same tool code Claude Code reaches
+over stdio), and talks to it in JSON lines. The door is `recall {question, mode: "facts"}`,
+page 1: the tool result as the client receives it, nothing re-rendered. The version is
+pinned once, `COUNTERPARTS_VERSION` in [`adebench/registry.py`](../adebench/registry.py),
+and the adapter refuses another one. Only the Core sections run. There is no key/value
+working memory, so `working_write` raises and live state would be ERROR rather than SKIP. A
+fresh store has no entity cards, and there are no files or graph to search.
+
+```bash
+mkdir -p ~/ade/bench_memories/counterparts && cd ~/ade/bench_memories/counterparts
+npm install counterparts@0.3.54          # bun on PATH (or in ADEBENCH_BUN_DIR) runs it
+python -m adebench.builds --memory counterparts --set quick      # from the adebench checkout
+```
+
+On the synthetic golden set Counterparts scores **36.2 of the 55 Core points**, and **37.4 on
+public2**, the same in three fresh builds on each (the board's rounding of the sections gives
+36.3 and 37.3). The reports are in [`examples/counterparts_report/`](../examples/counterparts_report/).
+It costs $0, with no model anywhere, and takes about 30 s a build. What the runs say:
+
+- **door 18.8 / 25 (public2 22.9).** On quick, the two misses are the dataset's deliberate
+  defects: the mailbox fact carries the retired 1.3.0 in its own words, and no fact holds
+  the phone number. On public2 there are two STALE values. "port is 8080" and "listens on
+  port 8443" are worded differently, and both stay CURRENT. For Z-Drive, the write-time
+  detector marked the current status as possibly out of date, not the old one.
+- **updates 3.3 / 10.** `remember` replaces nothing by itself. It shows the old memory to
+  the writer and marks it "unsettled, may be out of date". Settling is the writing
+  model's call, and none runs, so 8000 stays served. Restating 9000 is refused as a
+  duplicate, but the facts answer prints a short memory's title and then its body, so
+  "port 9000" is counted twice.
+- **time 6.7 / 10.** Day filters and the signed episode pass. Aliases and undated facts
+  come back marked "no event date", which counts against the dated share (quick 69%, public2
+  80%; the bar is 95%). The imported canary fails "served with no date", although the
+  door prints "happened Sun 2021-03-14". The check reads 60 characters past the first
+  `<token>:`, and recall prints the memory's title line before the date line, 124
+  characters on. It costs 1.7 points (quick would be 37.9). It is reported as measured,
+  not adjusted.
+- **abstention 7.5 / 10 (public2 4.4).** Facts mode holds back weak matches, but it has no
+  "unknown" line. A made-up name next to real words ("Does Vornak interface with the
+  Nexus API?") brings the real neighbours, and a question with no shared word still gets
+  items by meaning.
+
+Two more things to know. **The licence:** 0.3.54, measured here, is MIT. 0.4.0 and later are
+BUSL-1.1, with a grant that allows production use. Measuring is fine either way, but a page
+that names one licence should name the version too. **bun is required:** the runs here were
+on macOS. Counterparts under bun on Windows is untested, so the private holdout on Windows
+may need a check first.
+
 ## The ADE Brain on the same set
 
 The Brain is the memory adebench was written against, and its numbers in this README are
