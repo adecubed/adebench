@@ -34,7 +34,9 @@ another version.
                          writes from other sessions, as a user's memories come from earlier sessions
     COUNTERPARTS_SCOPE   the project label sessions belong to (default /adebench/project, a neutral
                          label: recall prints it in each item's "learned ... in" line)
-    COUNTERPARTS_BUN     the bun binary (default: bun on PATH, else ~/.bun/bin/bun)
+    COUNTERPARTS_BUN     the bun binary, for a standalone run (default: bun on PATH, else ~/.bun/bin/bun).
+                         The registry's runs drop COUNTERPARTS_* from the parent: there bun is found
+                         on PATH, with ADEBENCH_BUN_DIR put first, as for gbrain
     COUNTERPARTS_DOOR_LOG  optional: a JSONL file every recall question and its text is appended to
 
 Doors:
@@ -69,8 +71,9 @@ What maps and what does not (SKIP is honest, not a zero):
                  "no event date" gets none. The write time ("learned") never counts.
                  recent_days: the most recent days of the episode memories' own dates.
                  episodes_of_day asks the door ("What happened on <day>?", which recall filters by
-                 date) and returns EVERY item it lists, each with its own date (else its learned
-                 day), not only episodes. import_memory: `remember` with occurredOn.
+                 date) and returns EVERY item it lists, each with its own date (none when it has
+                 none: the write date never stands in), not only episodes. import_memory:
+                 `remember` with occurredOn.
   abstention     no relevance floor or "unknown" line is added by the adapter. An item is
                  `semantic_vec` exactly when recall's own match label for it lacks "words" (it came
                  by meaning or time only); an episode item is `_fallback` under the same rule.
@@ -96,6 +99,9 @@ from adebench.config import CFG
 
 DOORS = ("facts", "meaning")
 EPISODE_SESSION = "adebench-episode-"
+# a live memory: not archived, and not removed (a removal hides it at once; the row waits 24 h for erasure)
+_LIVE = ("type='memory' AND archived=0 "
+         "AND id NOT IN (SELECT memory_id FROM removal_record)")
 _ITEM = re.compile(r"^(\d+)\. (.*) · (mem_[0-9a-f]+) · ([^\n]*)$", re.M)
 
 
@@ -130,14 +136,15 @@ class Bridge:
     def __init__(self, pkg: str, data: str, session: str, scope: str) -> None:
         check_version(pkg)
         env = dict(os.environ, COUNTERPARTS_REQUIRE_EXPLICIT_DIR="1")
+        Path(data).parent.mkdir(parents=True, exist_ok=True)
         self.proc = subprocess.Popen([bun_path(), bridge_path(), pkg, data, session, scope], stdin=subprocess.PIPE,
-                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
+                                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
                                      env=env, cwd=str(Path(data).parent))
         self.lock = threading.Lock()
         self.n = 0
         first = self.proc.stdout.readline()
         if not first:
-            raise CounterpartsError(f"bridge did not start: {self.proc.stderr.read()[:400]}")
+            raise CounterpartsError(f"bridge did not start (exit {self.proc.poll()}): run counterparts_bridge.ts by hand to see why")
         hello = json.loads(first)
         if not hello.get("ready"):
             raise CounterpartsError(f"bridge not ready: {first[:200]}")
@@ -150,7 +157,7 @@ class Bridge:
             self.proc.stdin.flush()
             line = self.proc.stdout.readline()
         if not line:
-            raise CounterpartsError(f"bridge died: {self.proc.stderr.read()[:400]}")
+            raise CounterpartsError(f"bridge died (exit {self.proc.poll()})")
         out = json.loads(line)
         if not out.get("ok"):
             raise CounterpartsError(out.get("error", "bridge error"))
@@ -231,14 +238,14 @@ class CounterpartsAdapter:
     def _sql(self, query: str, params: tuple = ()) -> list[sqlite3.Row]:
         if not os.path.exists(self.db):
             raise CounterpartsError("no counterparts.sqlite in COUNTERPARTS_DATA")
-        with sqlite3.connect(f"file:{self.db}?mode=ro", uri=True, timeout=10) as conn:
+        with sqlite3.connect(Path(self.db).resolve().as_uri() + "?mode=ro", uri=True, timeout=10) as conn:
             conn.row_factory = sqlite3.Row
             return list(conn.execute(query, params))
 
     def _rows(self, ids: list[str]) -> dict[str, sqlite3.Row]:
         if not ids:
             return {}
-        q = ("SELECT id, title, body, occurred_on, learned_on, origin_session FROM memories "
+        q = ("SELECT id, title, body, occurred_on, origin_session FROM memories "
              f"WHERE id IN ({','.join('?' * len(ids))})")
         return {r["id"]: r for r in self._sql(q, tuple(ids))}
 
@@ -299,7 +306,7 @@ class CounterpartsAdapter:
             semantic.append({"source": ("counterparts:" if words else "semantic_vec:") + it["label"].replace(", ", "+"),
                              "key": it["id"], "content": content})
             if row is not None and str(row["origin_session"] or "").startswith(EPISODE_SESSION):
-                episodic.append({"created_at": str(own or row["learned_on"])[:10], "input_summary": title,
+                episodic.append({"created_at": str(own or "")[:10], "input_summary": title,
                                  "output_summary": body, "_fallback": not words})
         for ix in parse_index(answer):
             # a title delivered without its words, its date or a match label: delivered all the same, so it
@@ -327,9 +334,8 @@ class CounterpartsAdapter:
 
     # ── facts and their lifecycle ─────────────────────────────────────────
     def update_trace(self) -> dict:
-        live = self._sql("SELECT count(*) AS n FROM memories WHERE type='memory' AND archived=0")[0]["n"]
-        sup = self._sql("SELECT count(*) AS n FROM memories WHERE type='memory' AND archived=0 "
-                        "AND superseded_by IS NOT NULL")[0]["n"]
+        live = self._sql(f"SELECT count(*) AS n FROM memories WHERE {_LIVE}")[0]["n"]
+        sup = self._sql(f"SELECT count(*) AS n FROM memories WHERE {_LIVE} AND superseded_by IS NOT NULL")[0]["n"]
         out = {"superseded_live": int(sup), "memories_live": int(live)}
         try:
             out["contradictions"] = {f"{r['state']}": r["n"] for r in self._sql(
@@ -339,14 +345,14 @@ class CounterpartsAdapter:
         return out
 
     def event_date_share(self) -> tuple[int, int]:
-        r = self._sql("SELECT count(*) AS n, sum(occurred_on IS NOT NULL) AS d FROM memories "
-                      "WHERE type='memory' AND archived=0")[0]
+        r = self._sql(f"SELECT count(*) AS n, sum(occurred_on IS NOT NULL) AS d FROM memories WHERE {_LIVE}")[0]
         return (int(r["d"] or 0), int(r["n"] or 0))
 
     # ── episodes and time ─────────────────────────────────────────────────
     def recent_days(self, n: int) -> list[str]:
-        rows = self._sql("SELECT DISTINCT substr(coalesce(occurred_on, learned_on), 1, 10) AS d FROM memories "
-                         "WHERE type='memory' AND archived=0 AND origin_session LIKE ? ORDER BY d DESC",
+        rows = self._sql("SELECT DISTINCT substr(occurred_on, 1, 10) AS d FROM memories "
+                         "WHERE type='memory' AND archived=0 AND occurred_on IS NOT NULL AND origin_session LIKE ? "
+                         "ORDER BY d DESC",
                          (EPISODE_SESSION + "%",))
         return [r["d"] for r in rows][:n]
 
@@ -357,7 +363,7 @@ class CounterpartsAdapter:
         out = []
         for it in r["_items"][:limit]:
             row = rows.get(it["id"])
-            when = str((row["occurred_on"] or row["learned_on"]) if row is not None else "")[:10]
+            when = str((row["occurred_on"] or "") if row is not None else "")[:10]   # never the write date
             out.append({"created_at": when, "input_summary": it["title"], "output_summary": row["body"] if row else ""})
         return out
 
@@ -396,6 +402,7 @@ class CounterpartsAdapter:
     # ── report-only ───────────────────────────────────────────────────────
     def health_report(self) -> tuple[dict, list[str]]:
         measures: dict = {"door": "recall {question, mode: facts}, page 1",
+                          "server_time_zone": "UTC (fixed in the bridge)",
                           "embedder": "potion-base-8M@256 (local, static; the package default)",
                           "model_on_write": "none in the memory (the host model writes; none runs here)"}
         try:

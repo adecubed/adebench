@@ -20,6 +20,7 @@ import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve, sep } from "node:path";
 import { createInterface } from "node:readline";
+import { pathToFileURL } from "node:url";
 
 const [pkg, dirArg, session, scopeArg] = process.argv.slice(2);
 if (!pkg || !dirArg || !session || !scopeArg) throw new Error("usage: counterparts_bridge.ts <package root> <data dir> <session> <scope>");
@@ -30,9 +31,9 @@ for (const live of [".counterparts"].map((d) => resolve(homedir(), d))) {
 }
 mkdirSync(dir, { recursive: true });
 
-const { openServer } = await import(join(pkg, "src/adapters/mcp/index.ts"));
-const { openStaticEmbedder } = await import(join(pkg, "src/adapters/claude-code/embed-client.ts"));
-const { toolDefinitions } = await import(join(pkg, "src/adapters/mcp/tools.ts"));
+const { openServer } = await import(pathToFileURL(join(pkg, "src/adapters/mcp/index.ts")).href);
+const { openStaticEmbedder } = await import(pathToFileURL(join(pkg, "src/adapters/claude-code/embed-client.ts")).href);
+const { toolDefinitions } = await import(pathToFileURL(join(pkg, "src/adapters/mcp/tools.ts")).href);
 
 // the weights (npm `counterparts-model-potion`, the package's one dependency) are found the way the
 // package finds them, from its own module
@@ -46,7 +47,8 @@ const server = openServer({
   embedder,
   registryDir: dir,
   scopesFile: join(dir, "..", "scopes.json"),
-  timeZone: process.env["ADEBENCH_CP_TZ"] ?? "UTC",
+  // fixed, so a run reads the same wherever it runs (the set's dates are days, not times)
+  timeZone: "UTC",
 });
 
 const out = (o: unknown) => process.stdout.write(JSON.stringify(o) + "\n");

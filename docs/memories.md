@@ -431,7 +431,13 @@ page 1: the tool result as the client receives it, nothing re-rendered. The vers
 pinned once, `COUNTERPARTS_VERSION` in [`adebench/registry.py`](../adebench/registry.py),
 and the adapter refuses another one. Only the Core sections run. There is no key/value
 working memory, so `working_write` raises and live state would be ERROR rather than SKIP. A
-fresh store has no entity cards, and there are no files or graph to search.
+fresh store has no entity cards, and there are no files or graph to search. The server's
+time zone is fixed to UTC in the bridge. Recall prints this year's dates without the year
+("happened Sun 05-10"), so the `[YYYY-MM-DD]` prefix on an item is the adapter's, as for engram
+and gbrain: it is added only when the door printed "happened" for that item, with the date
+the memory holds. "Alex lives in Turin." is refused by `remember`'s content floor (20
+characters, 3 words), so it is not in the memory. The owner question still passes, from the
+owner card.
 
 ```bash
 mkdir -p ~/ade/bench_memories/counterparts && cd ~/ade/bench_memories/counterparts
@@ -439,9 +445,9 @@ npm install counterparts@0.3.54          # bun on PATH (or in ADEBENCH_BUN_DIR) 
 python -m adebench.builds --memory counterparts --set quick      # from the adebench checkout
 ```
 
-On the synthetic golden set Counterparts scores **36.2 of the 55 Core points**, and **37.4 on
-public2**, the same in three fresh builds on each (the board's rounding of the sections gives
-36.3 and 37.3). The reports are in [`examples/counterparts_report/`](../examples/counterparts_report/).
+On the synthetic golden set Counterparts scores **36.3 of the 55 Core points**, and **37.3 on
+public2**, the same in three fresh builds on each (`repeats.json`; the reports' own totals,
+before the sections are rounded, are 36.2 and 37.4). The reports are in [`examples/counterparts_report/`](../examples/counterparts_report/).
 It costs $0, with no model anywhere, and takes about 30 s a build. What the runs say:
 
 - **door 18.8 / 25 (public2 22.9).** On quick, the two misses are the dataset's deliberate
@@ -453,22 +459,23 @@ It costs $0, with no model anywhere, and takes about 30 s a build. What the runs
   the writer and marks it "unsettled, may be out of date". Settling is the writing
   model's call, and none runs, so 8000 stays served. Restating 9000 is refused as a
   duplicate, but the facts answer prints a short memory's title and then its body, so
-  "port 9000" is counted twice.
+  "port 9000" is counted twice. Copy counts on a JSON door are also an item in the README's
+  0.2.18 list; this is reported as measured.
 - **time 6.7 / 10.** Day filters and the signed episode pass. Aliases and undated facts
   come back marked "no event date", which counts against the dated share (quick 69%, public2
   80%; the bar is 95%). The imported canary fails "served with no date", although the
   door prints "happened Sun 2021-03-14". The check reads 60 characters past the first
   `<token>:`, and recall prints the memory's title line before the date line, 124
-  characters on. It costs 1.7 points (quick would be 37.9). It is reported as measured,
-  not adjusted.
+  characters on. It costs one time probe: on the board's basis, time would be 8.3 instead of
+  6.7 and quick 37.9 instead of 36.3. It is reported as measured, not adjusted.
 - **abstention 7.5 / 10 (public2 4.4).** Facts mode holds back weak matches, but it has no
   "unknown" line. A made-up name next to real words ("Does Vornak interface with the
   Nexus API?") brings the real neighbours, and a question with no shared word still gets
   items by meaning.
 
-Two more things to know. **The licence:** 0.3.54, measured here, is MIT. 0.4.0 and later are
-BUSL-1.1, with a grant that allows production use. Measuring is fine either way, but a page
-that names one licence should name the version too. **bun is required:** the runs here were
+Two more things to know. **The licence:** the npm package measured here, 0.3.54, is MIT (its
+package.json and LICENSE). The repository has since moved to BUSL-1.1 for later releases,
+with an Additional Use Grant for production use outside a Commercial Offering. **bun is required:** the runs here were
 on macOS. Counterparts under bun on Windows is untested, so the private holdout on Windows
 may need a check first.
 

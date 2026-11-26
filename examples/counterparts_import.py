@@ -34,11 +34,13 @@ REFUSED: list[dict] = []
 def remember(b: Bridge, args: dict) -> str | None:
     out = b.call("remember", args)
     data = out.get("structured") or {}
-    if not data.get("stored") and data.get("reason") == "gate-rejected":
-        # the tool's own gate refused it (e.g. the content floor, 20 characters / 3 words): it is not in
-        # the memory, and nothing here rewrites it to get it in. Said in the import log.
-        REFUSED.append({"args": args, "gate": data.get("gate")})
-        print(f"  REFUSED by remember ({data.get('gate')}): {args}")
+    if not data.get("stored") and data.get("reason") in ("gate-rejected", "duplicate-content"):
+        # the tool refused it: its gate (e.g. the content floor, 20 characters / 3 words), or the same
+        # words already stored. It is not written again, and nothing here rewrites it to get it in.
+        # Said in the import log and counted; the import goes on.
+        why = data.get("gate") if data.get("reason") == "gate-rejected" else "duplicate-content"
+        REFUSED.append({"args": args, "gate": why})
+        print(f"  REFUSED by remember ({why}): {args}")
         return None
     if not data.get("stored"):
         raise CounterpartsError(f"not stored: {args} -> {out.get('text', '')[:300]}")
@@ -79,7 +81,7 @@ def main() -> int:
             n += bool(remember(eb, {"text": f"{e['input_summary']} → {e['output_summary']}", "occurredOn": e["created_at"][:10]}))
         finally:
             eb.close()
-    print(f"set {w.name}: {n} memories written through remember, {len(REFUSED)} refused by its gate "
+    print(f"set {w.name}: {n} memories written through remember, {len(REFUSED)} refused by it "
           f"({len(c['CARDS'])} cards, {len(c['FACTS'])} facts, {len(c['ALIASES'])} aliases, {len(c['EPISODES'])} episodes)")
     return 0
 
