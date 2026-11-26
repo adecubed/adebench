@@ -441,13 +441,14 @@ owner card.
 
 ```bash
 mkdir -p ~/ade/bench_memories/counterparts && cd ~/ade/bench_memories/counterparts
-npm install counterparts@0.3.54          # bun on PATH (or in ADEBENCH_BUN_DIR) runs it
+npm install counterparts@0.4.0           # bun on PATH (or in ADEBENCH_BUN_DIR) runs it
 python -m adebench.builds --memory counterparts --set quick      # from the adebench checkout
 ```
 
 On the synthetic golden set Counterparts scores **36.3 of the 55 Core points**, and **37.3 on
 public2**, the same in three fresh builds on each (`repeats.json`; the reports' own totals,
-before the sections are rounded, are 36.2 and 37.4). The reports are in [`examples/counterparts_report/`](../examples/counterparts_report/).
+before the sections are rounded, are 36.2 and 37.4). Counterparts 0.3.54, the version before,
+gave the same in every section and every case. The reports are in [`examples/counterparts_report/`](../examples/counterparts_report/).
 It costs $0, with no model anywhere, and takes about 30 s a build. What the runs say:
 
 - **door 18.8 / 25 (public2 22.9).** On quick, the two misses are the dataset's deliberate
@@ -473,9 +474,11 @@ It costs $0, with no model anywhere, and takes about 30 s a build. What the runs
   Nexus API?") brings the real neighbours, and a question with no shared word still gets
   items by meaning.
 
-Two more things to know. **The licence:** the npm package measured here, 0.3.54, is MIT (its
-package.json and LICENSE). The repository has since moved to BUSL-1.1 for later releases,
-with an Additional Use Grant for production use outside a Commercial Offering. **bun is required:** the runs here were
+Two more things to know. **The licence:** the npm package measured here, 0.4.0, is BUSL-1.1
+(its package.json and LICENSE), with an Additional Use Grant for production use that is not
+part of a Commercial Offering (a product or service offered to others that includes it or
+needs it for a fee, or a hosted or API service). Each version becomes Apache-2.0 four years
+after it is published. 0.3.54 and earlier are MIT. **bun is required:** the runs here were
 on macOS. Counterparts under bun on Windows is untested, so the private holdout on Windows
 may need a check first.
 

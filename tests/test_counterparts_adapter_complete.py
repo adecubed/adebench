@@ -2,7 +2,7 @@
 sections, and reads its door as the tool prints it.
 
 The first tests are offline: methods read off the class, the registry entry, and a recall
-answer as Counterparts 0.3.54 printed it. The last two go through the real path (the npm
+answer as Counterparts printed it (0.3.54 and 0.4.0 alike). The last two go through the real path (the npm
 package under bun, a fresh store in a temp folder): a write through `remember`, the
 question through `recall`, and one whole build from the registry. They are skipped when
 bun or the pinned package is not installed (`npm install counterparts@<version>` in
@@ -62,7 +62,7 @@ def test_counterparts_version_is_pinned_once(tmp_path, monkeypatch):
 
 
 # The `answer` of recall {question: "When do backups run?", mode: "facts"} as Counterparts 0.3.54
-# printed it on the quick set: two items shown whole, each with its match label and event date
+# and 0.4.0 printed it on the quick set: two items shown whole, each with its match label and event date
 # (the first one marked unsettled by the later episode that restates it).
 RECORDED_ANSWER = (
     "2 match · showing 2\n"

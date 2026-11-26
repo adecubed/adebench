@@ -39,7 +39,7 @@ AGENTMEMORY_CLI = f"{BENCH}/agentmemory/node_modules/@agentmemory/agentmemory/di
 # Counterparts: the npm version this row measures, pinned here and nowhere else (the adapter refuses a
 # package of another version). Its TypeScript runs as published, under bun:
 # `npm install counterparts@<version>` in BENCH/counterparts
-COUNTERPARTS_VERSION = "0.3.54"
+COUNTERPARTS_VERSION = "0.4.0"
 COUNTERPARTS_PKG = (os.environ.get("ADEBENCH_COUNTERPARTS_PKG")
                     or f"{BENCH}/counterparts/node_modules/counterparts")
 # the flags of the published runs: every section, the write-back probe, no sandbox test

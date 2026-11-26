@@ -1,5 +1,5 @@
 {
- "when": "2026-11-26T11:30:00",
+ "when": "2026-11-26T15:55:43",
  "total": 36.2,
  "measured_weight": 55,
  "not_run_weight": 45,
@@ -67,7 +67,7 @@
      "position": 263,
      "margin": null,
      "chars": 1182,
-     "ms": 3,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -80,7 +80,7 @@
      "position": 568,
      "margin": null,
      "chars": 1186,
-     "ms": 3,
+     "ms": 6,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -93,7 +93,7 @@
      "position": 473,
      "margin": null,
      "chars": 1827,
-     "ms": 5,
+     "ms": 3,
      "stale": true,
      "duplicates": 0,
      "validated": true
@@ -198,7 +198,7 @@
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
      "status": "FAIL",
      "ok": false,
-     "note": "new value served in 4 ms; STALE: the old value is still delivered (31 reads with both)"
+     "note": "new value served in 7 ms; STALE: the old value is still delivered (31 reads with both)"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -226,8 +226,8 @@
      "unsettled": 1
     },
     "probe": true,
-    "probe_entity": "zetfcpbmi",
-    "probe_replace_ms": 4,
+    "probe_entity": "zetdahmnn",
+    "probe_replace_ms": 7,
     "probe_reads_with_both": 31,
     "probe_cleanup_ok": true
    },
@@ -285,7 +285,7 @@
    },
    "measures": {
     "share_of_memories_with_age": 0.69,
-    "facts_with_event_date": "15/23",
+    "facts_with_event_date": "15/20",
     "days_tried": [
      "2026-09-10",
      "2026-09-09",
@@ -349,11 +349,12 @@
    "counts": {},
    "measures": {
     "door": "recall {question, mode: facts}, page 1",
+    "server_time_zone": "UTC (fixed in the bridge)",
     "embedder": "potion-base-8M@256 (local, static; the package default)",
     "model_on_write": "none in the memory (the host model writes; none runs here)",
-    "package_version": "0.3.54",
+    "package_version": "0.4.0",
     "superseded_live": 0,
-    "memories_live": 24,
+    "memories_live": 20,
     "contradictions": {
      "unsettled": 2
     }
@@ -374,14 +375,14 @@
      "calls": 53,
      "http_errors": 0,
      "ms_p50": 5,
-     "ms_p95": 15,
-     "mean_chars": 1553
+     "ms_p95": 12,
+     "mean_chars": 1552
     },
     "recall meaning": {
      "calls": 8,
      "http_errors": 0,
-     "ms_p50": 4,
-     "ms_p95": 8,
+     "ms_p50": 3,
+     "ms_p95": 7,
      "mean_chars": 1125
     }
    },
@@ -389,13 +390,7 @@
   }
  ],
  "delta": {
-  "total": 0.0,
-  "sections": {
-   "door": 0.0,
-   "updates": 0.0,
-   "time": 0.0,
-   "abstention": 0.0
-  },
-  "against": "2026-11-26T11:29:27"
+  "total": null,
+  "sections": {}
  }
 }

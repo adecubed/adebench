@@ -1,5 +1,5 @@
 {
- "when": "2026-11-26T11:31:07",
+ "when": "2026-11-26T15:58:32",
  "total": 37.4,
  "measured_weight": 55,
  "not_run_weight": 45,
@@ -80,7 +80,7 @@
      "position": 634,
      "margin": null,
      "chars": 3464,
-     "ms": 6,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -119,7 +119,7 @@
      "position": 267,
      "margin": null,
      "chars": 2794,
-     "ms": 4,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -132,7 +132,7 @@
      "position": 265,
      "margin": null,
      "chars": 1867,
-     "ms": 3,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -236,7 +236,7 @@
      "position": 301,
      "margin": null,
      "chars": 2771,
-     "ms": 4,
+     "ms": 6,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -249,7 +249,7 @@
      "position": 267,
      "margin": null,
      "chars": 2063,
-     "ms": 4,
+     "ms": 6,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -272,10 +272,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 584,
+     "position": 590,
      "margin": null,
-     "chars": 1315,
-     "ms": 8,
+     "chars": 1327,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -288,7 +288,7 @@
      "position": 571,
      "margin": null,
      "chars": 1167,
-     "ms": 3,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -301,7 +301,7 @@
      "position": 292,
      "margin": null,
      "chars": 3464,
-     "ms": 4,
+     "ms": 5,
      "stale": true,
      "duplicates": 0,
      "validated": true
@@ -314,7 +314,7 @@
      "position": 337,
      "margin": null,
      "chars": 3909,
-     "ms": 4,
+     "ms": 7,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -327,7 +327,7 @@
      "position": 569,
      "margin": null,
      "chars": 2496,
-     "ms": 3,
+     "ms": 4,
      "stale": true,
      "duplicates": 0,
      "validated": true
@@ -337,10 +337,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 1096,
+     "position": 1102,
      "margin": null,
-     "chars": 2135,
-     "ms": 4,
+     "chars": 2147,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -385,7 +385,7 @@
     "questions": 24,
     "validated": 24,
     "mean_answer_position": 425,
-    "mean_door_text_chars": 2687,
+    "mean_door_text_chars": 2688,
     "min_margin_chars": null,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 3,
@@ -434,7 +434,7 @@
      "unsettled": 7
     },
     "probe": true,
-    "probe_entity": "zethflbpe",
+    "probe_entity": "zetjilhkl",
     "probe_replace_ms": 4,
     "probe_reads_with_both": 31,
     "probe_cleanup_ok": true
@@ -493,7 +493,7 @@
    },
    "measures": {
     "share_of_memories_with_age": 0.796,
-    "facts_with_event_date": "48/61",
+    "facts_with_event_date": "48/58",
     "days_tried": [
      "2026-09-30",
      "2026-09-29",
@@ -614,11 +614,12 @@
    "counts": {},
    "measures": {
     "door": "recall {question, mode: facts}, page 1",
+    "server_time_zone": "UTC (fixed in the bridge)",
     "embedder": "potion-base-8M@256 (local, static; the package default)",
     "model_on_write": "none in the memory (the host model writes; none runs here)",
-    "package_version": "0.3.54",
+    "package_version": "0.4.0",
     "superseded_live": 0,
-    "memories_live": 62,
+    "memories_live": 58,
     "contradictions": {
      "unsettled": 8
     }
@@ -638,15 +639,15 @@
     "recall facts": {
      "calls": 77,
      "http_errors": 0,
-     "ms_p50": 4,
-     "ms_p95": 14,
-     "mean_chars": 2258
+     "ms_p50": 5,
+     "ms_p95": 15,
+     "mean_chars": 2149
     },
     "recall meaning": {
      "calls": 10,
      "http_errors": 0,
-     "ms_p50": 5,
-     "ms_p95": 11,
+     "ms_p50": 4,
+     "ms_p95": 13,
      "mean_chars": 2121
     }
    },
@@ -654,7 +655,13 @@
   }
  ],
  "delta": {
-  "total": null,
-  "sections": {}
+  "total": 0.0,
+  "sections": {
+   "door": 0.0,
+   "updates": 0.0,
+   "time": 0.0,
+   "abstention": 0.0
+  },
+  "against": "2026-11-26T15:57:57"
  }
 }

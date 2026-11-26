@@ -1,9 +1,9 @@
-# adebench — 2026-11-26T11:30:00
+# adebench — 2026-11-26T15:56:16
 
 **Score: 36.2 / 55 (+0.0) — coverage 55/100: 45 not run (sections not selected)**
 Cases: 13 PASS · 8 FAIL · 0 ERROR · 0 SKIP
 Adapter `adebench.counterparts:CounterpartsAdapter` · door `facts` · cases `0f9a4640dc` · setup `e6189e517b` · sections door, updates, time, abstention
-Delta against the comparable run of 2026-11-26T11:29:27.
+Delta against the comparable run of 2026-11-26T15:55:43.
 
 | Section | Weight | Points | PASS/FAIL/ERROR/SKIP |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Not passed:
 - memories_live: `20`
 - contradictions: `{"unsettled": 1}`
 - probe: `true`
-- probe_entity: `"zetfcpbmi"`
+- probe_entity: `"zetoinmei"`
 - probe_replace_ms: `4`
 - probe_reads_with_both: `31`
 - probe_cleanup_ok: `true`
@@ -54,7 +54,7 @@ Not passed:
 ## time
 
 - share_of_memories_with_age: `0.69`
-- facts_with_event_date: `"15/23"`
+- facts_with_event_date: `"15/20"`
 - days_tried: `["2026-09-10", "2026-09-09", "2026-09-08"]`
 - signed_episodes: `1`
 - signed_question: `"what did pc2 do?"`
@@ -74,11 +74,12 @@ Not passed:
 ## health
 
 - door: `"recall {question, mode: facts}, page 1"`
+- server_time_zone: `"UTC (fixed in the bridge)"`
 - embedder: `"potion-base-8M@256 (local, static; the package default)"`
 - model_on_write: `"none in the memory (the host model writes; none runs here)"`
-- package_version: `"0.3.54"`
+- package_version: `"0.4.0"`
 - superseded_live: `0`
-- memories_live: `24`
+- memories_live: `20`
 - contradictions: `{"unsettled": 2}`
 
 - ⚠ cards, live state, files and entity graph are not features of this store: those sections are SKIP or not run
@@ -86,5 +87,5 @@ Not passed:
 
 ## doors
 
-- recall facts: `{"calls": 53, "http_errors": 0, "ms_p50": 5, "ms_p95": 15, "mean_chars": 1553}`
-- recall meaning: `{"calls": 8, "http_errors": 0, "ms_p50": 4, "ms_p95": 8, "mean_chars": 1125}`
+- recall facts: `{"calls": 53, "http_errors": 0, "ms_p50": 5, "ms_p95": 13, "mean_chars": 1553}`
+- recall meaning: `{"calls": 8, "http_errors": 0, "ms_p50": 3, "ms_p95": 6, "mean_chars": 1125}`

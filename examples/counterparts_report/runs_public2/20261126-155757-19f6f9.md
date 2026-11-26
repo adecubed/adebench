@@ -1,9 +1,9 @@
-# adebench — 2026-11-26T11:31:42
+# adebench — 2026-11-26T15:57:57
 
 **Score: 37.4 / 55 (+0.0) — coverage 55/100: 45 not run (sections not selected)**
 Cases: 27 PASS · 18 FAIL · 0 ERROR · 0 SKIP
 Adapter `adebench.counterparts:CounterpartsAdapter` · door `facts` · cases `a57efdf692` · setup `19f6f952e4` · sections door, updates, time, abstention
-Delta against the comparable run of 2026-11-26T11:31:07.
+Delta against the comparable run of 2026-11-26T15:57:23.
 
 | Section | Weight | Points | PASS/FAIL/ERROR/SKIP |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Not passed:
 - memories_live: `58`
 - contradictions: `{"unsettled": 7}`
 - probe: `true`
-- probe_entity: `"zetibenic"`
+- probe_entity: `"zetndpgoh"`
 - probe_replace_ms: `4`
 - probe_reads_with_both: `31`
 - probe_cleanup_ok: `true`
@@ -54,7 +54,7 @@ Not passed:
 ## time
 
 - share_of_memories_with_age: `0.796`
-- facts_with_event_date: `"48/61"`
+- facts_with_event_date: `"48/58"`
 - days_tried: `["2026-09-30", "2026-09-29", "2026-09-28"]`
 - signed_episodes: `3`
 - signed_question: `"what did pc2 do?"`
@@ -85,11 +85,12 @@ Not passed:
 ## health
 
 - door: `"recall {question, mode: facts}, page 1"`
+- server_time_zone: `"UTC (fixed in the bridge)"`
 - embedder: `"potion-base-8M@256 (local, static; the package default)"`
 - model_on_write: `"none in the memory (the host model writes; none runs here)"`
-- package_version: `"0.3.54"`
+- package_version: `"0.4.0"`
 - superseded_live: `0`
-- memories_live: `62`
+- memories_live: `58`
 - contradictions: `{"unsettled": 8}`
 
 - ⚠ cards, live state, files and entity graph are not features of this store: those sections are SKIP or not run
@@ -97,5 +98,5 @@ Not passed:
 
 ## doors
 
-- recall facts: `{"calls": 77, "http_errors": 0, "ms_p50": 4, "ms_p95": 10, "mean_chars": 2258}`
-- recall meaning: `{"calls": 10, "http_errors": 0, "ms_p50": 9, "ms_p95": 18, "mean_chars": 2121}`
+- recall facts: `{"calls": 77, "http_errors": 0, "ms_p50": 5, "ms_p95": 17, "mean_chars": 2258}`
+- recall meaning: `{"calls": 10, "http_errors": 0, "ms_p50": 6, "ms_p95": 10, "mean_chars": 2121}`
