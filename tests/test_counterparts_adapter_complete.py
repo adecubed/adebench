@@ -77,10 +77,11 @@ RECORDED_ANSWER = (
     "   learned 11-26 in /adebench/project · session adebench · CURRENT\n"
     "   Set backup schedule \u2192 Backups on Sundays at 03:00"
 )
-# A page with more matches than it shows whole ends with a titles-only index (not reached on the
-# public sets; the line below is in the format recall prints, the ids made up).
-INDEX_TAIL = ("\n\nnext 20, titles only (open any by id):\n"
-              "3. 'the brain' is another name for brain. · mem_123456abcdef · no event date\n")
+# A page with more matches than it shows whole ends with a titles-only index: the tail of
+# "What port does the Nexus API listen on?" on public2 (11 matched, 10 shown whole).
+INDEX_TAIL = ("\n\nnext 1, titles only (open any by id):\n"
+              "11. lyra_scheduler · mem_09114b5f2ed2 · 09-30\n\n"
+              "read any whole with ids: [...] (up to 10) · page: 2 for the next.")
 
 
 def test_counterparts_recall_answer_is_parsed_offline():
@@ -93,8 +94,7 @@ def test_counterparts_recall_answer_is_parsed_offline():
     with_index = RECORDED_ANSWER + INDEX_TAIL
     assert len(counterparts.parse_items(with_index)) == 2   # index lines are not items
     assert counterparts.parse_index(with_index) == [
-        {"rank": 3, "title": "'the brain' is another name for brain.", "id": "mem_123456abcdef",
-         "shown": "no event date"}]
+        {"rank": 11, "title": "lyra_scheduler", "id": "mem_09114b5f2ed2", "shown": "09-30"}]
 
 
 # ─── the real path: the npm package under bun, a fresh store ─────────────────
