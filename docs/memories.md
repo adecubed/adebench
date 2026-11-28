@@ -485,13 +485,19 @@ may need a check first.
 ## Counterparts, with Claude writing
 
 [`adebench/counterparts_claude.py`](../adebench/counterparts_claude.py) (registry entry
-`counterparts-claude`) measures the same memory the way its users run it: Claude writes.
+`counterparts-claude`) measures the same memory with Claude writing, as a user asks it in a
+session, with hooks and the dream off.
 Every history item, and every write the harness makes (the update probe, the import canary),
-is one `claude -p --model sonnet` turn. The user message is a plain request, `Please
+is one `claude -p --model sonnet` turn (claude-sonnet-5-5, Claude Code 2.1.332). The user message is a plain request, `Please
 remember this: <text>`, plus ` (it happened on <YYYY-MM-DD>)` when the item has a date,
-with the engine row's texts word for word and nothing about the benchmark. Counterparts is
+with the engine row's texts word for word and no wording of its own about the benchmark. A
+card goes in as its text alone, so it gets no entity-name title here, unlike the engine row:
+the title is Claude's. Counterparts is
 the only MCP server: its own `counterparts-mcp` bin, on the build's fresh store. So Claude
-sees the server's instructions and tool text as installed. It calls `remember` itself,
+sees the server's instructions and tool text as installed. The server is the bin's script
+run by bun as its own launcher line runs it (`--no-env-file`, the package's empty bunfig),
+with HOME and USERPROFILE inside the build. Claude calls `remember` itself (in some turns
+it also called `recall` first, once a nonexistent unprefixed tool name),
 chooses the title, tags and dates, and, when `remember` answers with neighbours and its
 hint to settle an older one, may settle it in the same turn. **The door is unchanged:** the
 engine row's `recall {mode: "facts"}`, through the same bridge and parser. Forgetting (the
@@ -510,11 +516,15 @@ The turn is sealed off from the user's own Claude Code setup:
 Every turn's init event is checked: exactly one MCP server, `counterparts`, connected;
 `apiKeySource: none`; only the memory's tools; no plugin but the CLI's built-in ones.
 **Hooks are off and the nightly dream does not run**, so there is no session start, no
-per-turn recall and no night's settling.
+per-turn recall and no night's settling. Hooks or settings imposed by an organisation's
+managed policy cannot be excluded by these flags and were not tested (there are none on the
+machine measured). The turn's working directory is refused when a CLAUDE.md, CLAUDE.local.md
+or `.claude` sits in it or above it (a `.claude` folder in the home folder excepted).
 
 ```bash
 # counterparts@0.4.0 installed as for the engine row, claude logged in, bun on PATH
 python -m adebench.builds --memory counterparts-claude --set quick     # 5 builds, 26 turns each
+python -m adebench.builds --memory counterparts-claude --set public2   # 5 builds, 63 turns each
 ```
 
 Over five fresh builds Counterparts with Claude writing scores **39.3 of the 55 Core
@@ -525,7 +535,7 @@ points on quick (36.3–41.3)**, against the engine's 36.3. On **public2** it sc
 Code subscription), 149k output tokens, 11.6M cache-read and 0.48M cache-write tokens:
 about 27k tokens, $0.01 and 4 s a turn. The whole row took about 37 minutes. What the runs say:
 
-- **updates 6.7 / 10 (public2 6.7; engine 3.3).** Claude settles the port change itself:
+- **updates 6.7 / 10 (one build 3.3; public2 6.7; engine 3.3).** Claude settles the port change itself:
   `settle {holds: 9000, over: 8000, how: changed}`, in the same turn as the write, after
   `remember` showed it the old memory. The door then shows 8000 only as an "earlier"
   line, without the value. **The replace check still fails in every build**, through a
@@ -538,7 +548,7 @@ about 27k tokens, $0.01 and 4 s a turn. The whole row took about 37 minutes. Wha
   passes in 4 of 5 quick builds: `remember` refuses the duplicate, and Claude's own title
   ("… connector port") does not repeat "port 9000". In one build it delivered 3 copies.
   It passes in all five public2 builds.
-- **door 18.8 / 25 (public2 21.9; engine 22.9).** On quick, the two misses are the dataset's,
+- **door 18.8 / 25 (engine 18.8; public2 21.9 against the engine's 22.9).** On quick, the two misses are the dataset's,
   as for the engine. On public2 a third value is now STALE in every build (Lyra Scheduler
   1.2), beside the engine's two (Nexus 8080, Z-Drive standby): Claude's own wording of
   the items changes what the write-time detector pairs.
@@ -555,8 +565,10 @@ about 27k tokens, $0.01 and 4 s a turn. The whole row took about 37 minutes. Wha
 - **abstention 7.5 / 10 (public2 4.4).** The same as the engine. The door has no "unknown"
   line, whoever writes.
 
-The design, the prediction and what would count as failure were registered before the
-first scored run. One unscored gate build (quick, 39.6) came first and is not one of the
+The design, the id rule and the message are in the adapter's docstring as committed before
+the gate build (commit a1b1be2, 20:16; the gate started 20:17). The prediction and what would
+count as failure were written in the project's tuning log before the gate too, but first
+committed after it (20:51). One unscored gate build (quick, 39.6) came first and is not one of the
 five. Builds vary a little, because the writer is a model: the quick range is 5 points (the
 one 36.3 build is the restate probe's 3 copies), and public2's is 1.7.
 
