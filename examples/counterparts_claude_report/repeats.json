@@ -1,0 +1,61 @@
+{
+ "builds": 5,
+ "runs": [
+  {
+   "when": "2026-11-27T20:53:28",
+   "core": 41.3,
+   "core_weight": 55,
+   "total": 41.2,
+   "measured": 55
+  },
+  {
+   "when": "2026-11-27T20:55:41",
+   "core": 39.7,
+   "core_weight": 55,
+   "total": 39.6,
+   "measured": 55
+  },
+  {
+   "when": "2026-11-27T20:57:55",
+   "core": 39.7,
+   "core_weight": 55,
+   "total": 39.6,
+   "measured": 55
+  },
+  {
+   "when": "2026-11-27T21:00:11",
+   "core": 36.3,
+   "core_weight": 55,
+   "total": 36.2,
+   "measured": 55
+  },
+  {
+   "when": "2026-11-27T21:02:29",
+   "core": 39.7,
+   "core_weight": 55,
+   "total": 39.6,
+   "measured": 55
+  }
+ ],
+ "core": {
+  "mean": 39.3,
+  "min": 36.3,
+  "max": 41.3,
+  "weight": 55
+ },
+ "total": {
+  "mean": 39.2,
+  "min": 36.2,
+  "max": 41.2,
+  "measured": 55
+ },
+ "reference": "2026-11-27T20:57:55",
+ "reference_file": "runs/20261127-205755-877acb.json",
+ "files": [
+  "runs/20261127-205328-877acb.json",
+  "runs/20261127-205541-877acb.json",
+  "runs/20261127-205755-877acb.json",
+  "runs/20261127-210011-877acb.json",
+  "runs/20261127-210229-877acb.json"
+ ]
+}
