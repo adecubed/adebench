@@ -134,6 +134,19 @@ REGISTRY: dict[str, dict] = {
                              "PATH": BUN_DIR + os.pathsep + os.environ.get("PATH", "")},
                      "flags": ["--sections", "door", "updates", "time", "abstention", "--no-sandbox-test"],
                      "folder": "counterparts_report", "file": "reference", "model": False},
+    # The same memory and door with Claude writing: every history item and every write the harness
+    # makes is one `claude -p --model sonnet` turn with Counterparts as its only MCP server, sealed
+    # off from the user's own setup (adebench/counterparts_claude.py). Hooks and the nightly dream
+    # do not run. A model writes, so model: True. Runs on the logged-in Claude Code account
+    "counterparts-claude": {"adapter": "adebench.counterparts_claude:CounterpartsClaudeAdapter",
+                            "import": "examples/counterparts_claude_import.py", "store_env": None,
+                            "env": {"COUNTERPARTS_PKG": COUNTERPARTS_PKG, "COUNTERPARTS_VERSION": COUNTERPARTS_VERSION,
+                                    "COUNTERPARTS_DATA": "{store}/store", "COUNTERPARTS_REQUIRE_EXPLICIT_DIR": "1",
+                                    "COUNTERPARTS_CLAUDE_MODEL": "sonnet",
+                                    "COUNTERPARTS_CLAUDE_LOG": "{store}/claude-turns.jsonl",
+                                    "PATH": BUN_DIR + os.pathsep + os.environ.get("PATH", "")},
+                            "flags": ["--sections", "door", "updates", "time", "abstention", "--no-sandbox-test"],
+                            "folder": "counterparts_claude_report", "file": "reference", "model": True},
 }
 
 

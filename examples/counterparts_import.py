@@ -50,6 +50,25 @@ def remember(b: Bridge, args: dict) -> str | None:
     return str(data["id"])
 
 
+def items(c: dict) -> list[tuple[str, dict]]:
+    """Every history item as (session, remember arguments), in the order they are written. Shared with
+    examples/counterparts_claude_import.py, where Claude is asked to remember the same texts."""
+    out: list[tuple[str, dict]] = []
+    for entity, text in c["CARDS"].items():
+        out.append(("adebench-import", {"text": text, "title": entity, "occurredOn": c["CARD_DATES"][entity]}))
+    for f in c["FACTS"]:
+        args = {"text": f["content"]}
+        if f["event_date"]:
+            args["occurredOn"] = f["event_date"]
+        out.append(("adebench-import", args))
+    for al in c["ALIASES"]:
+        out.append(("adebench-import", {"text": f"'{al['alias'].replace('_', ' ')}' is another name for {al['canonical']}."}))
+    for i, e in enumerate(c["EPISODES"], 1):
+        out.append((f"{EPISODE_SESSION}{i}", {"text": f"{e['input_summary']} → {e['output_summary']}",
+                                             "occurredOn": e["created_at"][:10]}))
+    return out
+
+
 def main() -> int:
     pkg, data = os.environ.get("COUNTERPARTS_PKG", ""), os.environ.get("COUNTERPARTS_DATA", "")
     scope = os.environ.get("COUNTERPARTS_SCOPE", "/adebench/project")
@@ -62,25 +81,17 @@ def main() -> int:
     w = sets.current()
     c = w.constants()
     n = 0
-    b = Bridge(pkg, data, "adebench-import", scope)
+    bridges: dict[str, Bridge] = {}
     try:
-        for entity, text in c["CARDS"].items():
-            n += bool(remember(b, {"text": text, "title": entity, "occurredOn": c["CARD_DATES"][entity]}))
-        for f in c["FACTS"]:
-            args = {"text": f["content"]}
-            if f["event_date"]:
-                args["occurredOn"] = f["event_date"]
-            n += bool(remember(b, args))
-        for al in c["ALIASES"]:
-            n += bool(remember(b, {"text": f"'{al['alias'].replace('_', ' ')}' is another name for {al['canonical']}."}))
+        for session, args in items(c):
+            if session not in bridges:   # one session at a time, as the sessions that wrote them
+                for old in bridges.values():
+                    old.close()
+                bridges = {session: Bridge(pkg, data, session, scope)}
+            n += bool(remember(bridges[session], args))
     finally:
-        b.close()
-    for i, e in enumerate(c["EPISODES"], 1):
-        eb = Bridge(pkg, data, f"{EPISODE_SESSION}{i}", scope)
-        try:
-            n += bool(remember(eb, {"text": f"{e['input_summary']} → {e['output_summary']}", "occurredOn": e["created_at"][:10]}))
-        finally:
-            eb.close()
+        for b in bridges.values():
+            b.close()
     print(f"set {w.name}: {n} memories written through remember, {len(REFUSED)} refused by it "
           f"({len(c['CARDS'])} cards, {len(c['FACTS'])} facts, {len(c['ALIASES'])} aliases, {len(c['EPISODES'])} episodes)")
     return 0
