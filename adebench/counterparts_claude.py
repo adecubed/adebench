@@ -19,17 +19,20 @@ The turn, sealed off from the user's own Claude Code setup (the pattern of the N
   --tools ""                   no built-in tools (no Bash, Read, Write...): the memory's tools only
   --allowedTools mcp__counterparts   every tool of that server allowed without a prompt
   no --system-prompt, thinking at the CLI's default: Claude Code's own print mode, as Nemp's row
-  ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, ANTHROPIC_BASE_URL, CLAUDE_CODE_USE_BEDROCK and
-  CLAUDE_CODE_USE_VERTEX removed, so the CLI bills the logged-in subscription (`apiKeySource: none`)
+  every ANTHROPIC_* variable, CLAUDE_CODE_USE_BEDROCK, CLAUDE_CODE_USE_VERTEX, MAX_THINKING_TOKENS and
+  CLAUDE_CODE_MAX_OUTPUT_TOKENS removed, so the CLI bills the logged-in subscription (`apiKeySource: none`)
   CLAUDE_CODE_DISABLE_AUTO_MEMORY=1   Claude Code's own auto memory off: no second memory beside this one
 Every turn's init event is checked: exactly one MCP server, `counterparts`, connected; no plugin;
 `apiKeySource` none. A turn that fails the check raises SealError and the run stops.
 
-The server is launched with --dir <store>, --config <store>/../claude-code.json ({"timeZone": "UTC"},
+The server is the bin's script run by bun the way its sh line runs it (bun --no-env-file
+--config=<pkg>/src/adapters/empty-bunfig.toml serve.mjs ...), with --dir <store>, --config <store>/../claude-code.json ({"timeZone": "UTC"},
 the zone the bridge fixes; the explicit-dir guard refuses an unnamed configuration), --session (the
 engine row's sessions: adebench-import for cards, facts and aliases, adebench-episode-<n> for each
 episode, the adapter's session for the harness's own writes) and --scope (the same neutral label).
-Its HOME is a folder inside the build, so the server reads no file of the user's.
+Its HOME (and USERPROFILE) is a folder inside the build, so the server reads no file of the user's.
+Not excluded, and not testable here: hooks or settings an organisation's managed policy imposes
+(none on the machine measured).
 
 Not run, and disclosed: hooks (so no wake, no per-turn recall, no session-end write-up) and the
 nightly dream. Forgetting (the probes' cleanup) goes through the bridge, as in the engine row; it is
@@ -38,13 +41,16 @@ not a write of the history.
 What write_fact / import_memory return (the harness needs an id; it uses it only to clean up):
   1. the live memories that are new after the turn (SQL diff of ids, read-only), several as a list
   2. else (Claude stored nothing new: a duplicate refusal, or it chose not to) the newest live
-     memory whose text contains the request's text (case, spacing and punctuation ignored)
+     memory whose text contains the request's text as whole words (case, spacing and punctuation ignored)
   3. else the memory named in the turn's tool results with the most word overlap with the
-     request's text, if it shares at least half its words
+     request's text, if it shares at least half its words. This can return a neighbour rather
+     than the memory the turn meant; the harness then removes that neighbour in its cleanup,
+     after scoring, so it can only lower a later score, never raise one
   4. else None (the harness then marks the probe ERROR)
 
     COUNTERPARTS_CLAUDE_MODEL   the model of the writing turn (default sonnet)
-    COUNTERPARTS_CLAUDE_LOG     the JSONL every turn is appended to (default <store>/../claude-turns.jsonl)
+    COUNTERPARTS_CLAUDE_LOG     the JSONL every turn is appended to (default: the system temp folder,
+                                adebench-counterparts-claude-turns-<build>.jsonl; never committed)
     CLAUDE_BIN                  the Claude Code CLI (default claude)
 Plus the engine adapter's COUNTERPARTS_PKG, COUNTERPARTS_DATA, COUNTERPARTS_SESSION, COUNTERPARTS_SCOPE.
 """
@@ -59,15 +65,17 @@ import subprocess
 import time
 from pathlib import Path
 
-from adebench.counterparts import CounterpartsAdapter, CounterpartsError, check_version
+import tempfile
+
+from adebench.counterparts import CounterpartsAdapter, CounterpartsError, bun_path, check_version
 
 MODEL = os.environ.get("COUNTERPARTS_CLAUDE_MODEL", "sonnet")
 SERVER = "counterparts"
 SEAL = ["--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--tools", ""]
 _LIMIT = re.compile(r"usage limit|hit your limit|limit reached|rate.?limit|overloaded|\b529\b|too many requests", re.I)
 # anything that would route the CLI to another account, an API key or another provider
-_BILLING = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK",
-            "CLAUDE_CODE_USE_VERTEX")
+# (every ANTHROPIC_* is dropped as well), and the knobs that would change the model's turn
+_BILLING = ("CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "MAX_THINKING_TOKENS", "CLAUDE_CODE_MAX_OUTPUT_TOKENS")
 _MEM = re.compile(r"mem_[0-9a-f]+")
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -99,8 +107,8 @@ def claude_env(base: dict | None = None) -> dict:
     nothing that names the calling session's project."""
     env = {}
     for k, v in (base if base is not None else os.environ).items():
-        if k in _BILLING or k.startswith("COUNTERPARTS_") or k == "CLAUDE_PROJECT_DIR" \
-                or k.startswith("CLAUDE_CODE_SESSION"):
+        if k.startswith("ANTHROPIC_") or k in _BILLING or k.startswith("COUNTERPARTS_") \
+                or k == "CLAUDE_PROJECT_DIR" or k.startswith("CLAUDE_CODE_SESSION"):
             continue
         env[k] = v
     env["COUNTERPARTS_REQUIRE_EXPLICIT_DIR"] = "1"
@@ -125,6 +133,8 @@ def check_init(init: dict | None) -> dict:
         raise SealError(f"plugins loaded: {users}")
     if init.get("apiKeySource") not in (None, "none"):
         raise SealError(f"apiKeySource {init.get('apiKeySource')!r}: an API key would bill")
+    if "sonnet" in MODEL and "sonnet" not in str(init.get("model") or ""):
+        raise SealError(f"model {init.get('model')!r}, asked for {MODEL}")
     tools = init.get("tools") or []
     other = [t for t in tools if not str(t).startswith(f"mcp__{SERVER}__")]
     if other:
@@ -181,7 +191,9 @@ class Turns:
         self.pkg, self.data, self.scope = pkg, os.path.abspath(data), scope
         self.base = Path(self.data).parent
         self.db = os.path.join(self.data, "counterparts.sqlite")
-        self.log = log or os.environ.get("COUNTERPARTS_CLAUDE_LOG") or str(self.base / "claude-turns.jsonl")
+        # outside the store and the repository: the system temp folder, beside the runner's build logs
+        self.log = log or os.environ.get("COUNTERPARTS_CLAUDE_LOG") or str(
+            Path(tempfile.gettempdir()) / f"adebench-counterparts-claude-turns-{self.base.name}.jsonl")
         live = Path.home() / ".counterparts"
         if Path(self.data) == live or live in Path(self.data).parents:
             raise CounterpartsError(f"refusing a user's own store: {self.data}")
@@ -198,14 +210,16 @@ class Turns:
         home = self.base / "server-home"
         home.mkdir(parents=True, exist_ok=True)
         serve = str(Path(self.pkg) / "src" / "adapters" / "mcp" / "bin" / "serve.mjs")
-        bun_dir = os.path.dirname(os.environ.get("COUNTERPARTS_BUN") or shutil.which("bun")
-                                  or str(Path.home() / ".bun" / "bin" / "bun"))
+        bunfig = str(Path(self.pkg) / "src" / "adapters" / "empty-bunfig.toml")
+        bun = bun_path()
+        # bun itself, as the bin's own sh line runs it (--no-env-file, the package's empty bunfig),
+        # so the launch does not depend on sh or on which bun PATH finds
         return {"mcpServers": {SERVER: {
-            "type": "stdio", "command": serve,
-            "args": ["--dir", self.data, "--config", str(self.config_path()), "--session", session,
+            "type": "stdio", "command": bun,
+            "args": ["--no-env-file", f"--config={bunfig}", serve, "--dir", self.data, "--config", str(self.config_path()), "--session", session,
                      "--scope", self.scope],
-            "env": {"COUNTERPARTS_REQUIRE_EXPLICIT_DIR": "1", "HOME": str(home), "TZ": "UTC",
-                    "PATH": bun_dir + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin")}}}}
+            "env": {"COUNTERPARTS_REQUIRE_EXPLICIT_DIR": "1", "HOME": str(home), "USERPROFILE": str(home),
+                    "TZ": "UTC", "PATH": os.path.dirname(bun) + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin")}}}}
 
     def command(self, session: str) -> list[str]:
         cfg = self.base / f"mcp-{re.sub(r'[^A-Za-z0-9_.-]+', '-', session)}.json"
@@ -239,7 +253,7 @@ class Turns:
         for r in self._sql("SELECT id, coalesce(title,'') AS title, body FROM memories WHERE type='memory' "
                            "AND archived=0 AND id NOT IN (SELECT memory_id FROM removal_record) "
                            "ORDER BY created_at DESC"):
-            if want and want in _norm(r["body"]):
+            if want and f" {want} " in f" {_norm(r['body'])} ":
                 return r["id"], "contains-text"
         named = []
         for c in calls:
@@ -268,7 +282,7 @@ class Turns:
         cwd.mkdir(parents=True, exist_ok=True)
         for d in [cwd, *cwd.resolve().parents]:
             for name in ("CLAUDE.md", "CLAUDE.local.md", ".claude"):
-                if (d / name).exists() and d != Path.home():
+                if (d / name).exists() and not (name == ".claude" and d == Path.home()):
                     raise SealError(f"{d / name} is above the turn's working directory")
         return cwd
 
@@ -329,6 +343,7 @@ class Turns:
 
     def totals(self) -> dict:
         n, cost, tin, tout, tcr, tcc, ms, calls = 0, 0.0, 0, 0, 0, 0, 0, {}
+        models, versions, rules = set(), set(), {}
         try:
             lines = Path(self.log).read_text(encoding="utf-8").splitlines()
         except OSError:
@@ -347,8 +362,13 @@ class Turns:
             ms += int(r.get("ms") or 0)
             for c in r.get("calls") or []:
                 calls[c.get("name")] = calls.get(c.get("name"), 0) + 1
+            seal = r.get("seal") or {}
+            models.add(str(seal.get("model")))
+            versions.add(str(seal.get("claude_code_version")))
+            rules[r.get("id_rule")] = rules.get(r.get("id_rule"), 0) + 1
         return {"turns": n, "cost_usd": round(cost, 4), "input_tokens": tin, "output_tokens": tout,
-                "cache_read_tokens": tcr, "cache_creation_tokens": tcc, "turn_ms": ms, "tool_calls": calls}
+                "cache_read_tokens": tcr, "cache_creation_tokens": tcc, "turn_ms": ms, "tool_calls": calls,
+                "models": sorted(models), "claude_code_versions": sorted(versions), "id_rules": rules}
 
 
 class CounterpartsClaudeAdapter(CounterpartsAdapter):

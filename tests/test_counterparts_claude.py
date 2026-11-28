@@ -48,7 +48,9 @@ def test_the_request_is_plain():
 def test_environment_bills_the_subscription_and_names_no_session():
     base = {"ANTHROPIC_API_KEY": "x", "ANTHROPIC_AUTH_TOKEN": "x", "ANTHROPIC_BASE_URL": "x",
             "CLAUDE_CODE_USE_BEDROCK": "1", "CLAUDE_CODE_USE_VERTEX": "1", "COUNTERPARTS_DATA": "/x",
-            "CLAUDE_PROJECT_DIR": "/p", "CLAUDE_CODE_SESSION_ID": "s", "PATH": "/bin"}
+            "CLAUDE_PROJECT_DIR": "/p", "CLAUDE_CODE_SESSION_ID": "s", "PATH": "/bin",
+            "ANTHROPIC_MODEL": "x", "ANTHROPIC_CUSTOM_HEADERS": "x", "MAX_THINKING_TOKENS": "0",
+            "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "9"}
     env = cc.claude_env(base)
     assert set(env) == {"PATH", "COUNTERPARTS_REQUIRE_EXPLICIT_DIR", "CLAUDE_CODE_DISABLE_AUTO_MEMORY"}
 
@@ -66,8 +68,11 @@ def test_command_is_sealed(tmp_path, monkeypatch):
     cfg = json.loads(Path(cmd[cmd.index("--mcp-config") + 1]).read_text())
     assert list(cfg["mcpServers"]) == ["counterparts"]
     s = cfg["mcpServers"]["counterparts"]
-    assert s["command"].endswith("src/adapters/mcp/bin/serve.mjs")
     a = s["args"]
+    assert Path(s["command"]).name.startswith("bun")
+    assert a[0] == "--no-env-file" and a[1] == "--config=/pkg/src/adapters/empty-bunfig.toml"
+    assert a[2] == "/pkg/src/adapters/mcp/bin/serve.mjs"
+    assert s["env"]["USERPROFILE"] == s["env"]["HOME"]
     assert a[a.index("--dir") + 1] == str(tmp_path / "store")
     assert a[a.index("--session") + 1] == "adebench-import" and a[a.index("--scope") + 1] == "/adebench/project"
     assert json.loads(Path(a[a.index("--config") + 1]).read_text()) == {"timeZone": "UTC"}
@@ -88,6 +93,7 @@ def test_a_live_store_is_refused(tmp_path):
     {"apiKeySource": "ANTHROPIC_API_KEY"},
     {"tools": ["Bash", "mcp__counterparts__remember"]},
     {"tools": ["mcp__counterparts__recall"]},
+    {"model": "claude-opus-5-5"},
 ])
 def test_init_event_breaks_the_seal(change):
     cc.check_init(GOOD_INIT)
@@ -134,13 +140,16 @@ def test_id_rule(tmp_path):
     calls = [{"result": "duplicate of mem_02; neighbours mem_01"}]
     assert t.resolve("zeta connector, port 9000 now!", [], calls)[0] == "mem_02"
     assert t.resolve("Something else entirely here", [], calls) == (None, "none")
+    # whole words only: "port 900" is not inside "port 9000"
+    assert t.resolve("listens on port 900", [], []) == (None, "none")
 
 
 STUB = r'''#!PYTHON
 import json, sqlite3, sys, os
 args = sys.argv[1:]
 cfg = json.load(open(args[args.index("--mcp-config") + 1]))
-store = cfg["mcpServers"]["counterparts"]["args"][1]
+sa = cfg["mcpServers"]["counterparts"]["args"]
+store = sa[sa.index("--dir") + 1]
 prompt = sys.stdin.read()
 open(os.path.join(os.path.dirname(store), "stub-seen.json"), "w").write(json.dumps({"args": args, "prompt": prompt,
     "env_key": "ANTHROPIC_API_KEY" in os.environ, "cwd": os.getcwd()}))
@@ -169,6 +178,7 @@ def test_one_turn_against_a_stub_cli(tmp_path, monkeypatch):
     assert seen["env_key"] is False
     assert Path(seen["cwd"]).resolve() == (tmp_path / "b" / "cwd").resolve()
     tot = t.totals()
+    assert tot["models"] == ["claude-sonnet"] and tot["id_rules"] == {"new": 1}
     assert tot["turns"] == 1 and tot["tool_calls"] == {"mcp__counterparts__remember": 1} and tot["output_tokens"] == 50
     # a turn whose init shows a second server stops the run, logged
     stub.write_text(STUB.replace("PYTHON", sys.executable).replace("STREAM", repr(_stream(
@@ -176,6 +186,12 @@ def test_one_turn_against_a_stub_cli(tmp_path, monkeypatch):
     with pytest.raises(cc.SealError):
         t.turn("Another fact to keep here.", None, "adebench-import", "import")
     assert "seal_error" in json.loads(Path(t.log).read_text().splitlines()[-1])
+
+
+def test_default_turn_log_is_outside_the_build(tmp_path, monkeypatch):
+    monkeypatch.delenv("COUNTERPARTS_CLAUDE_LOG", raising=False)
+    t = cc.Turns("/pkg", str(tmp_path / "b" / "store"), "/s")
+    assert tmp_path not in Path(t.log).parents and Path(t.log).name.endswith("-b.jsonl")
 
 
 def test_claude_md_above_the_turn_is_refused(tmp_path):

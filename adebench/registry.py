@@ -143,7 +143,6 @@ REGISTRY: dict[str, dict] = {
                             "env": {"COUNTERPARTS_PKG": COUNTERPARTS_PKG, "COUNTERPARTS_VERSION": COUNTERPARTS_VERSION,
                                     "COUNTERPARTS_DATA": "{store}/store", "COUNTERPARTS_REQUIRE_EXPLICIT_DIR": "1",
                                     "COUNTERPARTS_CLAUDE_MODEL": "sonnet",
-                                    "COUNTERPARTS_CLAUDE_LOG": "{store}/claude-turns.jsonl",
                                     "PATH": BUN_DIR + os.pathsep + os.environ.get("PATH", "")},
                             "flags": ["--sections", "door", "updates", "time", "abstention", "--no-sandbox-test"],
                             "folder": "counterparts_claude_report", "file": "reference", "model": True},
