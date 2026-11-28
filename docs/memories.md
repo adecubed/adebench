@@ -419,8 +419,8 @@ static embedder (potion-base-8M, local, no key). There is no model inside the me
 host's Claude decides what to keep and settles an old value when it sees a newer one, and
 a nightly "dream" (also a model run) settles what is left. **Neither runs here.** Every
 write is the `remember` tool with the set's text word for word, the date in `occurredOn`.
-So this row measures the engine alone, not Counterparts as its users run it. A row with
-Claude writing, the way Nemp was measured, would be a separate row.
+So this row measures the engine alone, not Counterparts as its users run it. The row with
+Claude writing, the way Nemp was measured, is the next section.
 
 The package is TypeScript run as published, under bun, with no build step. adebench does
 not import it: the adapter starts
@@ -481,6 +481,84 @@ needs it for a fee, or a hosted or API service). Each version becomes Apache-2.0
 after it is published. 0.3.54 and earlier are MIT. **bun is required:** the runs here were
 on macOS. Counterparts under bun on Windows is untested, so the private holdout on Windows
 may need a check first.
+
+## Counterparts, with Claude writing
+
+[`adebench/counterparts_claude.py`](../adebench/counterparts_claude.py) (registry entry
+`counterparts-claude`) measures the same memory the way its users run it: Claude writes.
+Every history item, and every write the harness makes (the update probe, the import canary),
+is one `claude -p --model sonnet` turn. The user message is a plain request, `Please
+remember this: <text>`, plus ` (it happened on <YYYY-MM-DD>)` when the item has a date,
+with the engine row's texts word for word and nothing about the benchmark. Counterparts is
+the only MCP server: its own `counterparts-mcp` bin, on the build's fresh store. So Claude
+sees the server's instructions and tool text as installed. It calls `remember` itself,
+chooses the title, tags and dates, and, when `remember` answers with neighbours and its
+hint to settle an older one, may settle it in the same turn. **The door is unchanged:** the
+engine row's `recall {mode: "facts"}`, through the same bridge and parser. Forgetting (the
+probes' cleanup) also goes through the bridge. Only who writes differs.
+
+The turn is sealed off from the user's own Claude Code setup:
+- `--setting-sources ""` loads no settings, so there are no hooks or plugins.
+- `--strict-mcp-config` with one server, and `--no-session-persistence`.
+- `--tools ""`: no built-in tools, only the memory's.
+- `--allowedTools mcp__counterparts`.
+- No `--system-prompt`, and thinking at the CLI default.
+- The API key variables are removed, so the logged-in subscription is billed.
+- Claude Code's own auto memory is off (`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`). Without that,
+  the CLI makes a memory folder for the turn's cwd even with `--no-session-persistence`.
+
+Every turn's init event is checked: exactly one MCP server, `counterparts`, connected;
+`apiKeySource: none`; only the memory's tools; no plugin but the CLI's built-in ones.
+**Hooks are off and the nightly dream does not run**, so there is no session start, no
+per-turn recall and no night's settling.
+
+```bash
+# counterparts@0.4.0 installed as for the engine row, claude logged in, bun on PATH
+python -m adebench.builds --memory counterparts-claude --set quick     # 5 builds, 26 turns each
+```
+
+Over five fresh builds Counterparts with Claude writing scores **39.3 of the 55 Core
+points on quick (36.3–41.3)**, against the engine's 36.3. On **public2** it scores **38.3
+(38.0–39.7)**, against 37.3 (`repeats.json`, `repeats_public2.json`; reports in
+[`examples/counterparts_claude_report/`](../examples/counterparts_claude_report/)). It took
+**445 model turns (130 on quick, 315 on public2), $4.60 at API prices** (run on a Claude
+Code subscription), 149k output tokens, 11.6M cache-read and 0.48M cache-write tokens:
+about 27k tokens, $0.01 and 4 s a turn. The whole row took about 37 minutes. What the runs say:
+
+- **updates 6.7 / 10 (public2 6.7; engine 3.3).** Claude settles the port change itself:
+  `settle {holds: 9000, over: 8000, how: changed}`, in the same turn as the write, after
+  `remember` showed it the old memory. The door then shows 8000 only as an "earlier"
+  line, without the value. **The replace check still fails in every build**, through a
+  product flaw. Claude put a `text` on its settle call ("Port … is now 9000, replacing the
+  earlier 8000"), and a settle call that carries text also stores that text as a new
+  memory. That note, with "8000" in it, is what the door delivers. A settle call without
+  text stores nothing, and the tool's hint doesn't say to leave the text out. This was read
+  in the gate build's transcript; the five scored builds fail the same check the same way
+  (31 reads with both), but their turn logs went with their stores. The restate check
+  passes in 4 of 5 quick builds: `remember` refuses the duplicate, and Claude's own title
+  ("… connector port") does not repeat "port 9000". In one build it delivered 3 copies.
+  It passes in all five public2 builds.
+- **door 18.8 / 25 (public2 21.9; engine 22.9).** On quick, the two misses are the dataset's,
+  as for the engine. On public2 a third value is now STALE in every build (Lyra Scheduler
+  1.2), beside the engine's two (Nexus 8080, Z-Drive standby): Claude's own wording of
+  the items changes what the write-time detector pairs.
+- **time 6.7 / 10 on quick (one build 8.3), 5.0 on public2 (one build 6.7; engine 6.7 on
+  both).**
+  - The imported canary now passes: Claude keeps `<token>:` verbatim, puts 2021-03-14 in
+    `occurredOn`, and its shorter title puts the date inside the check's window.
+  - "What did pc2 do?" fails in 9 of 10 builds. The door delivers the episode, whose text starts
+    "[pc2]", but the adapter fills an episode's `input_summary` from the memory's title. The
+    engine's derived title kept "[pc2"; Claude's titles mostly don't ("pc2 calendar cache
+    sync refreshed"). This is a mapping choice, kept as pre-registered and reported as found.
+  - On public2, the 2026-09-30 day filter returns 9 episodes in four of five builds.
+  - The dated share stays under the bar: quick 63–65%, public2 69–73%.
+- **abstention 7.5 / 10 (public2 4.4).** The same as the engine. The door has no "unknown"
+  line, whoever writes.
+
+The design, the prediction and what would count as failure were registered before the
+first scored run. One unscored gate build (quick, 39.6) came first and is not one of the
+five. Builds vary a little, because the writer is a model: the quick range is 5 points (the
+one 36.3 build is the restate probe's 3 copies), and public2's is 1.7.
 
 ## The ADE Brain on the same set
 
