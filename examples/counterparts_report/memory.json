@@ -1,0 +1,10 @@
+{
+ "version": "counterparts 0.4.0 from npm, run as published under bun 1.3. The package is BUSL-1.1 (its package.json and LICENSE), with an Additional Use Grant for production use outside a Commercial Offering; each version becomes Apache-2.0 four years after publication. 0.3.54 and earlier are MIT; 0.3.54 gave the same scores",
+ "mode": "the package's own MCP server (openServer) in process through adebench/counterparts_bridge.ts, one session per writer: the tool code Claude Code reaches over stdio. Writes through the remember tool, word for word, dates in occurredOn; no model on write",
+ "door": "recall {question, mode: \"facts\"}, page 1: the tool result's text as the client receives it (JSON, the ranked list in its answer field); nothing re-rendered",
+ "results": "recall pages its answer (page 1 here) and holds back weak matches itself; the adapter adds no cut, floor or unknown-terms line",
+ "model": "none (the engine only: the host's Claude writes and settles in real use, and the night's dream is a model run; neither runs here)",
+ "embeddings": "potion-base-8M@256, local and static (npm counterparts-model-potion, the package default; no key)",
+ "storage": "SQLite in a fresh folder per build",
+ "not_default": "no writing model: an update is a second remember with no settle, so the old value stays served, labelled 'unsettled - may be out of date'. An episode is one memory \"<request> → <result>\" in its own session (a bare result is under remember's content floor of 20 characters / 3 words). 'Alex lives in Turin.' is refused by that floor and is not in the memory. Core sections only: no key/value working memory (live_state), no entity cards in a fresh store, no files or graph. The server's time zone is fixed to UTC in the bridge (the set's dates are days), and recall prints this year's dates without the year, so the [YYYY-MM-DD] prefix on an item is the adapter's: added only when the door printed \"happened\" for it, from that memory's stored occurredOn"
+}

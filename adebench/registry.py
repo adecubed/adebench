@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # (ADEBENCH_DOOR, ADEBENCH_PRESSURE, BRAIN_URL...): every run, public or private, starts
 # without them and gets only what its entry sets
 DROP_ENV = ("ADEBENCH_", "BRAIN_", "SUPERMEMORY_", "MEM0_", "COGNEE_", "MEMU_", "ENGRAM_", "AGENTMEMORY_",
-            "DAKERA_", "HINDSIGHT_", "AIONFORGE_", "GBRAIN_", "MEMOOSE_", "JEVMEM_", "NEMP_", "TOKENMIZER_")
+            "DAKERA_", "HINDSIGHT_", "AIONFORGE_", "GBRAIN_", "MEMOOSE_", "JEVMEM_", "NEMP_", "TOKENMIZER_",
+            "COUNTERPARTS_")
 
 # where each memory is installed; the defaults are relative to the home folder
 BENCH = os.environ.get("ADEBENCH_BENCH_DIR") or (Path.home() / "ade" / "bench_memories").as_posix()
@@ -35,6 +36,12 @@ GBRAIN = os.environ.get("ADEBENCH_GBRAIN_BIN") or (Path.home() / ".bun" / "bin" 
 BUN_DIR = os.environ.get("ADEBENCH_BUN_DIR") or (Path.home() / "AppData" / "Roaming" / "npm" / "node_modules"
                                                  / "bun" / "bin").as_posix()
 AGENTMEMORY_CLI = f"{BENCH}/agentmemory/node_modules/@agentmemory/agentmemory/dist/cli.mjs"
+# Counterparts: the npm version this row measures, pinned here and nowhere else (the adapter refuses a
+# package of another version). Its TypeScript runs as published, under bun:
+# `npm install counterparts@<version>` in BENCH/counterparts
+COUNTERPARTS_VERSION = "0.4.0"
+COUNTERPARTS_PKG = (os.environ.get("ADEBENCH_COUNTERPARTS_PKG")
+                    or f"{BENCH}/counterparts/node_modules/counterparts")
 # the flags of the published runs: every section, the write-back probe, no sandbox test
 FULL = ["--write-back", "--no-sandbox-test"]
 
@@ -116,6 +123,29 @@ REGISTRY: dict[str, dict] = {
                    "flags": ["--sections", "door", "cards", "updates", "time", "abstention", "file_search", "graph",
                              "--write-back", "--no-sandbox-test"],
                    "folder": "tokenmizer_report", "file": "reference", "model": True},
+    # Counterparts has no model inside (the host's Claude writes, and none runs here): the engine-only
+    # row. Core sections only: there is no key/value working memory (working_write raises, so
+    # live_state would be ERROR), no entity cards in a fresh store, no files or graph. The store is
+    # a folder inside the build's, because the server keeps its scopes file beside the store
+    "counterparts": {"adapter": "adebench.counterparts:CounterpartsAdapter",
+                     "import": "examples/counterparts_import.py", "store_env": None,
+                     "env": {"COUNTERPARTS_PKG": COUNTERPARTS_PKG, "COUNTERPARTS_VERSION": COUNTERPARTS_VERSION,
+                             "COUNTERPARTS_DATA": "{store}/store", "COUNTERPARTS_REQUIRE_EXPLICIT_DIR": "1",
+                             "PATH": BUN_DIR + os.pathsep + os.environ.get("PATH", "")},
+                     "flags": ["--sections", "door", "updates", "time", "abstention", "--no-sandbox-test"],
+                     "folder": "counterparts_report", "file": "reference", "model": False},
+    # The same memory and door with Claude writing: every history item and every write the harness
+    # makes is one `claude -p --model sonnet` turn with Counterparts as its only MCP server, sealed
+    # off from the user's own setup (adebench/counterparts_claude.py). Hooks and the nightly dream
+    # do not run. A model writes, so model: True. Runs on the logged-in Claude Code account
+    "counterparts-claude": {"adapter": "adebench.counterparts_claude:CounterpartsClaudeAdapter",
+                            "import": "examples/counterparts_claude_import.py", "store_env": None,
+                            "env": {"COUNTERPARTS_PKG": COUNTERPARTS_PKG, "COUNTERPARTS_VERSION": COUNTERPARTS_VERSION,
+                                    "COUNTERPARTS_DATA": "{store}/store", "COUNTERPARTS_REQUIRE_EXPLICIT_DIR": "1",
+                                    "COUNTERPARTS_CLAUDE_MODEL": "sonnet",
+                                    "PATH": BUN_DIR + os.pathsep + os.environ.get("PATH", "")},
+                            "flags": ["--sections", "door", "updates", "time", "abstention", "--no-sandbox-test"],
+                            "folder": "counterparts_claude_report", "file": "reference", "model": True},
 }
 
 
