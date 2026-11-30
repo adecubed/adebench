@@ -1,12 +1,12 @@
 {
- "when": "2026-11-26T15:56:16",
- "total": 36.2,
+ "when": "2026-11-30T10:56:33",
+ "total": 39.6,
  "measured_weight": 55,
  "not_run_weight": 45,
  "total_weight": 100,
  "counts": {
-  "PASS": 13,
-  "FAIL": 8,
+  "PASS": 14,
+  "FAIL": 7,
   "ERROR": 0,
   "SKIP": 0
  },
@@ -66,7 +66,7 @@
      "note": "",
      "position": 263,
      "margin": null,
-     "chars": 1182,
+     "chars": 1103,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -79,7 +79,7 @@
      "note": "",
      "position": 568,
      "margin": null,
-     "chars": 1186,
+     "chars": 1105,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -92,7 +92,7 @@
      "note": "STALE value delivered next to the current one: 1.3.0",
      "position": 473,
      "margin": null,
-     "chars": 1827,
+     "chars": 1679,
      "ms": 3,
      "stale": true,
      "duplicates": 0,
@@ -103,9 +103,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 146,
+     "position": 533,
      "margin": null,
-     "chars": 1537,
+     "chars": 1440,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -116,10 +116,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 267,
+     "position": 266,
      "margin": null,
-     "chars": 1422,
-     "ms": 2,
+     "chars": 1283,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -131,8 +131,8 @@
      "note": "",
      "position": 410,
      "margin": null,
-     "chars": 1401,
-     "ms": 2,
+     "chars": 1316,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -144,7 +144,7 @@
      "note": "",
      "position": -1,
      "margin": null,
-     "chars": 863,
+     "chars": 772,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -157,8 +157,8 @@
      "note": "missing +39",
      "position": -1,
      "margin": null,
-     "chars": 1450,
-     "ms": 2,
+     "chars": 1365,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -176,13 +176,13 @@
     "pressure_chars": 0,
     "questions": 8,
     "validated": 8,
-    "mean_answer_position": 354,
-    "mean_door_text_chars": 1358,
+    "mean_answer_position": 419,
+    "mean_door_text_chars": 1258,
     "min_margin_chars": null,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 1,
     "stale_values_delivered": 1,
-    "chars_before_answer_mean": 354,
+    "chars_before_answer_mean": 419,
     "duplicate_chunks_total": 0
    },
    "warnings": [
@@ -192,13 +192,13 @@
   {
    "name": "updates",
    "weight": 10,
-   "score": 0.3333,
+   "score": 0.6667,
    "cases": [
     {
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
      "status": "FAIL",
      "ok": false,
-     "note": "new value served in 4 ms; STALE: the old value is still delivered (31 reads with both)"
+     "note": "new value served in 8 ms; STALE: the old value is still delivered (31 reads with both)"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -208,14 +208,14 @@
     },
     {
      "case": "restating the current value does not pile up a second copy",
-     "status": "FAIL",
-     "ok": false,
-     "note": "2 copies delivered"
+     "status": "PASS",
+     "ok": true,
+     "note": "1 copies delivered"
     }
    ],
    "counts": {
-    "PASS": 1,
-    "FAIL": 2,
+    "PASS": 2,
+    "FAIL": 1,
     "ERROR": 0,
     "SKIP": 0
    },
@@ -226,8 +226,8 @@
      "unsettled": 1
     },
     "probe": true,
-    "probe_entity": "zetoinmei",
-    "probe_replace_ms": 4,
+    "probe_entity": "zetimdpeo",
+    "probe_replace_ms": 8,
     "probe_reads_with_both": 31,
     "probe_cleanup_ok": true
    },
@@ -352,7 +352,7 @@
     "server_time_zone": "UTC (fixed in the bridge)",
     "embedder": "potion-base-8M@256 (local, static; the package default)",
     "model_on_write": "none in the memory (the host model writes; none runs here)",
-    "package_version": "0.4.0",
+    "package_version": "0.4.1",
     "superseded_live": 0,
     "memories_live": 20,
     "contradictions": {
@@ -374,15 +374,15 @@
     "recall facts": {
      "calls": 53,
      "http_errors": 0,
-     "ms_p50": 5,
-     "ms_p95": 13,
-     "mean_chars": 1553
+     "ms_p50": 4,
+     "ms_p95": 16,
+     "mean_chars": 1391
     },
     "recall meaning": {
      "calls": 8,
      "http_errors": 0,
-     "ms_p50": 3,
-     "ms_p95": 6,
+     "ms_p50": 4,
+     "ms_p95": 8,
      "mean_chars": 1125
     }
    },
@@ -397,6 +397,6 @@
    "time": 0.0,
    "abstention": 0.0
   },
-  "against": "2026-11-26T15:55:43"
+  "against": "2026-11-30T10:56:00"
  }
 }

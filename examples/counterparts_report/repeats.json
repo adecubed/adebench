@@ -2,44 +2,44 @@
  "builds": 3,
  "runs": [
   {
-   "when": "2026-11-26T15:55:43",
-   "core": 36.3,
+   "when": "2026-11-30T10:56:00",
+   "core": 39.7,
    "core_weight": 55,
-   "total": 36.2,
+   "total": 39.6,
    "measured": 55
   },
   {
-   "when": "2026-11-26T15:56:16",
-   "core": 36.3,
+   "when": "2026-11-30T10:56:33",
+   "core": 39.7,
    "core_weight": 55,
-   "total": 36.2,
+   "total": 39.6,
    "measured": 55
   },
   {
-   "when": "2026-11-26T15:56:49",
-   "core": 36.3,
+   "when": "2026-11-30T10:57:06",
+   "core": 39.7,
    "core_weight": 55,
-   "total": 36.2,
+   "total": 39.6,
    "measured": 55
   }
  ],
  "core": {
-  "mean": 36.3,
-  "min": 36.3,
-  "max": 36.3,
+  "mean": 39.7,
+  "min": 39.7,
+  "max": 39.7,
   "weight": 55
  },
  "total": {
-  "mean": 36.2,
-  "min": 36.2,
-  "max": 36.2,
+  "mean": 39.6,
+  "min": 39.6,
+  "max": 39.6,
   "measured": 55
  },
- "reference": "2026-11-26T15:56:16",
- "reference_file": "runs/20261126-155616-e6189e.json",
+ "reference": "2026-11-30T10:56:33",
+ "reference_file": "runs/20261130-105633-e6189e.json",
  "files": [
-  "runs/20261126-155543-e6189e.json",
-  "runs/20261126-155616-e6189e.json",
-  "runs/20261126-155649-e6189e.json"
+  "runs/20261130-105600-e6189e.json",
+  "runs/20261130-105633-e6189e.json",
+  "runs/20261130-105706-e6189e.json"
  ]
 }

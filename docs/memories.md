@@ -441,14 +441,15 @@ owner card.
 
 ```bash
 mkdir -p ~/ade/bench_memories/counterparts && cd ~/ade/bench_memories/counterparts
-npm install counterparts@0.4.0           # bun on PATH (or in ADEBENCH_BUN_DIR) runs it
+npm install counterparts@0.4.1           # bun on PATH (or in ADEBENCH_BUN_DIR) runs it
 python -m adebench.builds --memory counterparts --set quick      # from the adebench checkout
 ```
 
-On the synthetic golden set Counterparts scores **36.3 of the 55 Core points**, and **37.3 on
-public2**, the same in three fresh builds on each (`repeats.json`; the reports' own totals,
-before the sections are rounded, are 36.2 and 37.4). Counterparts 0.3.54, the version before,
-gave the same in every section and every case. The reports are in [`examples/counterparts_report/`](../examples/counterparts_report/).
+On the synthetic golden set Counterparts 0.4.1 scores **39.7 of the 55 Core points**, and
+**40.7 on public2**, the same in three fresh builds on each (`repeats.json`; the reports' own
+totals, before the sections are rounded, are 39.6 and 40.7). Previously, 0.4.0 scored 36.3 and
+37.3 (0.3.54 the same). The difference is one case on each set, the restate probe in updates;
+every other case is as on 0.4.0. The reports are in [`examples/counterparts_report/`](../examples/counterparts_report/).
 It costs $0, with no model anywhere, and takes about 30 s a build. What the runs say:
 
 - **door 18.8 / 25 (public2 22.9).** On quick, the two misses are the dataset's deliberate
@@ -456,25 +457,30 @@ It costs $0, with no model anywhere, and takes about 30 s a build. What the runs
   the phone number. On public2 there are two STALE values. "port is 8080" and "listens on
   port 8443" are worded differently, and both stay CURRENT. For Z-Drive, the write-time
   detector marked the current status as possibly out of date, not the old one.
-- **updates 3.3 / 10.** `remember` replaces nothing by itself. It shows the old memory to
-  the writer and marks it "unsettled, may be out of date". Settling is the writing
-  model's call, and none runs, so 8000 stays served. Restating 9000 is refused as a
-  duplicate, but the facts answer prints a short memory's title and then its body, so
-  "port 9000" is counted twice. Copy counts on a JSON door are also an item in the README's
-  0.2.18 list; this is reported as measured.
+- **updates 6.7 / 10 (0.4.0: 3.3).** `remember` replaces nothing by itself. It shows the old
+  memory to the writer and marks it "unsettled, may be out of date". Settling is the writing
+  model's call, and none runs, so 8000 stays served and the replace check fails. Restating
+  9000 is refused as a duplicate, and the restate check now passes with 1 copy delivered.
+  On 0.4.0 it failed with 2: the facts answer printed a short memory's text under its own
+  head line, so "port 9000" appeared twice. 0.4.1 no longer repeats it. This probe found
+  that duplication, and fixing it is what changed the score. The README's 0.2.18 list also
+  changes how copies are counted on a JSON door, so on 0.2.18 this check may read 0.4.0 the
+  same way. The same change shortens the facts answers: in door logs from a separate run of
+  the same builds (not in this PR) the mean answer is 1,092 characters on quick (0.4.0:
+  1,249) and 1,677 on public2 (0.4.0: 1,828).
 - **time 6.7 / 10.** Day filters and the signed episode pass. Aliases and undated facts
   come back marked "no event date", which counts against the dated share (quick 69%, public2
   80%; the bar is 95%). The imported canary fails "served with no date", although the
   door prints "happened Sun 2021-03-14". The check reads 60 characters past the first
   `<token>:`, and recall prints the memory's title line before the date line, 124
-  characters on. It costs one time probe: on the board's basis, time would be 8.3 instead of
-  6.7 and quick 37.9 instead of 36.3. It is reported as measured, not adjusted.
+  characters on, as on 0.4.0. It costs one time probe: on the board's basis, time would be
+  8.3 instead of 6.7 and quick 41.3 instead of 39.7. It is reported as measured, not adjusted.
 - **abstention 7.5 / 10 (public2 4.4).** Facts mode holds back weak matches, but it has no
   "unknown" line. A made-up name next to real words ("Does Vornak interface with the
   Nexus API?") brings the real neighbours, and a question with no shared word still gets
   items by meaning.
 
-Two more things to know. **The licence:** the npm package measured here, 0.4.0, is BUSL-1.1
+Two more things to know. **The licence:** the npm package measured here, 0.4.1, is BUSL-1.1
 (its package.json and LICENSE), with an Additional Use Grant for production use that is not
 part of a Commercial Offering (a product or service offered to others that includes it or
 needs it for a fee, or a hosted or API service). Each version becomes Apache-2.0 four years
@@ -522,55 +528,70 @@ machine measured). The turn's working directory is refused when a CLAUDE.md, CLA
 or `.claude` sits in it or above it (a `.claude` folder in the home folder excepted).
 
 ```bash
-# counterparts@0.4.0 installed as for the engine row, claude logged in, bun on PATH
+# counterparts@0.4.1 installed as for the engine row, claude logged in, bun on PATH
 python -m adebench.builds --memory counterparts-claude --set quick     # 5 builds, 26 turns each
 python -m adebench.builds --memory counterparts-claude --set public2   # 5 builds, 63 turns each
 ```
 
-Over five fresh builds Counterparts with Claude writing scores **39.3 of the 55 Core
-points on quick (36.3–41.3)**, against the engine's 36.3. On **public2** it scores **38.3
-(38.0–39.7)**, against 37.3 (`repeats.json`, `repeats_public2.json`; reports in
-[`examples/counterparts_claude_report/`](../examples/counterparts_claude_report/)). It took
-**445 model turns (130 on quick, 315 on public2), $4.60 at API prices** (run on a Claude
-Code subscription), 149k output tokens, 11.6M cache-read and 0.48M cache-write tokens:
-about 27k tokens, $0.01 and 4 s a turn. The whole row took about 37 minutes. What the runs say:
+Over five fresh builds Counterparts 0.4.1 with Claude writing scores **43.0 of the 55 Core
+points on quick (43.0 in all five)**, against the engine's 39.7. On **public2** it scores
+**41.2 (39.0–42.3)**, against 40.7 (`repeats.json`, `repeats_public2.json`; reports in
+[`examples/counterparts_claude_report/`](../examples/counterparts_claude_report/)).
+Previously, 0.4.0 scored 39.3 (36.3–41.3) and 38.3 (38.0–39.7). The gain is mostly in updates: see
+below. It took **445 model turns (130 on quick, 315 on public2), $4.68 at API prices** (run on
+a Claude Code subscription), 150k output tokens, 11.8M cache-read and 0.50M cache-write
+tokens: about 28k tokens, $0.01 and 4.7 s a turn. The whole row took about 36 minutes. What
+the runs say:
 
-- **updates 6.7 / 10 (one build 3.3; public2 6.7; engine 3.3).** Claude settles the port change itself:
-  `settle {holds: 9000, over: 8000, how: changed}`, in the same turn as the write, after
-  `remember` showed it the old memory. The door then shows 8000 only as an "earlier"
-  line, without the value. **The replace check still fails in every build**, through a
-  product flaw. Claude put a `text` on its settle call ("Port … is now 9000, replacing the
-  earlier 8000"), and a settle call that carries text also stores that text as a new
-  memory. That note, with "8000" in it, is what the door delivers. A settle call without
-  text stores nothing, and the tool's hint doesn't say to leave the text out. This was read
-  in the gate build's transcript; the five scored builds fail the same check the same way
-  (31 reads with both), but their turn logs went with their stores. The restate check
-  passes in 4 of 5 quick builds: `remember` refuses the duplicate, and Claude's own title
-  ("… connector port") does not repeat "port 9000". In one build it delivered 3 copies.
-  It passes in all five public2 builds.
-- **door 18.8 / 25 (engine 18.8; public2 21.9 against the engine's 22.9).** On quick, the two misses are the dataset's,
-  as for the engine. On public2 a third value is now STALE in every build (Lyra Scheduler
-  1.2), beside the engine's two (Nexus 8080, Z-Drive standby): Claude's own wording of
-  the items changes what the write-time detector pairs.
-- **time 6.7 / 10 on quick (one build 8.3), 5.0 on public2 (one build 6.7; engine 6.7 on
-  both).**
-  - The imported canary now passes: Claude keeps `<token>:` verbatim, puts 2021-03-14 in
-    `occurredOn`, and its shorter title puts the date inside the check's window.
-  - "What did pc2 do?" fails in 9 of 10 builds. The door delivers the episode, whose text starts
-    "[pc2]", but the adapter fills an episode's `input_summary` from the memory's title. The
-    engine's derived title kept "[pc2"; Claude's titles mostly don't ("pc2 calendar cache
-    sync refreshed"). This is a mapping choice, kept as pre-registered and reported as found.
-  - On public2, the 2026-09-30 day filter returns 9 episodes in four of five builds.
-  - The dated share stays under the bar: quick 63–65%, public2 69–73%.
-- **abstention 7.5 / 10 (public2 4.4).** The same as the engine. The door has no "unknown"
-  line, whoever writes.
+- **updates 10 / 10 on quick in every build, 10 on public2 in four of five (one build 6.7;
+  engine 6.7; 0.4.0: 6.7 and one build 3.3).** Claude settles the port change itself, in
+  the same turn as the write, after `remember` showed it the old memory:
+  `settle {holds: 9000, over: 8000, how: changed, why}`, with no `text` beside it, in all
+  ten builds. In a $0 reproduction through the bridge, the door then shows the old memory
+  only as an "earlier" line quoting its title; the replace check passes. On 0.4.0 it failed in every build. Claude put a
+  `text` on its settle call, a settle call that carries text also stores that text as a new
+  memory, and that note, with "8000" in it, is what the door delivered. adebench found this,
+  and 0.4.1's tool text and hints now say to send settle alone, the reason in `why`. Across
+  the ten builds Claude made 47 settle calls, none with a text. 17 were refused
+  ("pair-unknown"), every one a call that had also filled the settle's `pair` field: 3 on
+  the port probe, where Claude sent it again without that field in the same turn and it
+  went through, and 14 during the public2 import.
+  - **The one public2 build that fails the replace check** (39.0) is the only build where
+    Claude saved the 8000 memory with no title, so the stored title is its text. After the
+    settle, the "earlier" line quotes that title, "The … connector listens on port 8000.",
+    and the check reads the old value (31 reads with both). This comes from that build's
+    turn log and was reproduced through the bridge at $0; that build's own door texts were
+    not logged.
+  - The restate check passes in all ten builds with 1 copy: `remember` refuses the
+    duplicate. On 0.4.0 one quick build delivered 3 copies.
+- **door 18.8 / 25 on quick (engine 18.8), public2 22.9 in three builds and 21.9 in two
+  (engine 22.9).** On quick, the two misses are the dataset's, as for the engine. On public2
+  Lyra Scheduler 1.2 and Z-Drive standby are STALE in every build, and Nexus 8080 in two of
+  five; the engine has Nexus and Z-Drive. Claude words the items itself, and during the
+  import it settles some of these pairs. These builds' door texts were not logged, so the
+  cause of each case is not traced here.
+- **time 6.7 / 10 on quick and 5.0 on public2, in every build (engine 6.7 on both).**
+  - The imported canary passes in all ten builds. Claude keeps `<token>:` verbatim and puts
+    2021-03-14 in `occurredOn`.
+  - "What did pc2 do?" fails in all ten builds. The door delivers the episode, whose text
+    starts "[pc2]", but the adapter fills an episode's `input_summary` from the memory's
+    title. The engine's derived title kept "[pc2"; Claude's titles don't ("pc2 calendar
+    cache sync done", "Calendar cache synced (pc2)"). This is a mapping choice, kept as
+    pre-registered and reported as found.
+  - On public2, the 2026-09-30 day filter returns 9 episodes in all five builds.
+  - The dated share stays under the bar: quick 61–67%, public2 78–83% (engine 69% and 80%).
+- **abstention 7.5 / 10 (public2 4.4).** The same cases fail as for the engine. The door has
+  no "unknown" line, whoever writes.
 
 The design, the id rule and the message are in the adapter's docstring as committed before
-the gate build (commit a1b1be2, 20:16; the gate started 20:17). The prediction and what would
-count as failure were written in the project's tuning log before the gate too, but first
-committed after it (20:51). One unscored gate build (quick, 39.6) came first and is not one of the
-five. Builds vary a little, because the writer is a model: the quick range is 5 points (the
-one 36.3 build is the restate probe's 3 copies), and public2's is 1.7.
+the first gate build on 0.4.0 (commit a1b1be2, 20:16; the gate started 20:17). The
+prediction and what would count as failure were written in the project's tuning log before
+the gate too, but first committed after it (20:51). One unscored gate build (quick, 39.6)
+came first and is not one of the five. The 0.4.1 builds use the same adapter behaviour,
+message and flags. The expected quick figure (about 43.0, measured on the fix before release)
+was written in the tuning log before the quick builds ran (first committed after the runs).
+The public2 builds were not pre-registered. Builds vary because the writer is a model. On
+0.4.1 quick gave the same score in all five builds. public2's range is 3.3: two builds lose the Nexus door case (41.3), and one loses the replace check (39.0).
 
 ## The ADE Brain on the same set
 

@@ -2,7 +2,7 @@
 sections, and reads its door as the tool prints it.
 
 The first tests are offline: methods read off the class, the registry entry, and a recall
-answer as Counterparts printed it (0.3.54 and 0.4.0 alike). The last two go through the real path (the npm
+answer as Counterparts 0.4.1 printed it. The last two go through the real path (the npm
 package under bun, a fresh store in a temp folder): a write through `remember`, the
 question through `recall`, and one whole build from the registry. They are skipped when
 bun or the pinned package is not installed (`npm install counterparts@<version>` in
@@ -61,40 +61,39 @@ def test_counterparts_version_is_pinned_once(tmp_path, monkeypatch):
         counterparts.check_version(str(tmp_path))
 
 
-# The `answer` of recall {question: "When do backups run?", mode: "facts"} as Counterparts 0.3.54
-# and 0.4.0 printed it on the quick set: two items shown whole, each with its match label and event date
-# (the first one marked unsettled by the later episode that restates it).
+# The `answer` of recall {question: "When do backups run?", mode: "facts"} as Counterparts 0.4.1
+# printed it on the quick set: two items, each with its match label and event date (the first one
+# marked unsettled by the later episode that restates it). Each memory's text equals its head line,
+# so 0.4.1 prints no body line under it (0.3.54 and 0.4.0 printed the text again below the head).
 RECORDED_ANSWER = (
     "2 match · showing 2\n"
     "may not be everything: 7 weak matches not shown\n\n"
-    "1. Backups run on Sundays at 03:00. · mem_883c962ea925 · words, meaning\n"
+    "1. Backups run on Sundays at 03:00. · mem_3d57e078cb3e · words, meaning\n"
     "   speaker unknown · status unknown · happened Sun 03-01\n"
-    "   learned 11-26 in /adebench/project · session adebench · CURRENT · unsettled \u2014 may be out of date, "
-    "see mem_6575b463cb3c\n"
-    "   Backups run on Sundays at 03:00.\n\n"
-    "2. Set backup schedule \u2192 Backups on Sundays at 03:00 · mem_6575b463cb3c · words, meaning\n"
+    "   learned 11-30 in /adebench/project · session adebench · CURRENT · unsettled \u2014 may be out of date, "
+    "see mem_b56ff9a34dd0\n\n"
+    "2. Set backup schedule \u2192 Backups on Sundays at 03:00 · mem_b56ff9a34dd0 · words, meaning\n"
     "   speaker unknown · status unknown · happened Thu 09-10\n"
-    "   learned 11-26 in /adebench/project · session adebench · CURRENT\n"
-    "   Set backup schedule \u2192 Backups on Sundays at 03:00"
+    "   learned 11-30 in /adebench/project · session adebench · CURRENT"
 )
 # A page with more matches than it shows whole ends with a titles-only index: the tail of
 # "What port does the Nexus API listen on?" on public2 (11 matched, 10 shown whole).
 INDEX_TAIL = ("\n\nnext 1, titles only (open any by id):\n"
-              "11. lyra_scheduler · mem_09114b5f2ed2 · 09-30\n\n"
+              "11. lyra_scheduler · mem_543b8238f9ea · 09-30\n\n"
               "read any whole with ids: [...] (up to 10) · page: 2 for the next.")
 
 
 def test_counterparts_recall_answer_is_parsed_offline():
     items = counterparts.parse_items(RECORDED_ANSWER)
     assert [(i["rank"], i["id"], i["label"], i["happened"]) for i in items] == [
-        (1, "mem_883c962ea925", "words, meaning", True), (2, "mem_6575b463cb3c", "words, meaning", True)]
+        (1, "mem_3d57e078cb3e", "words, meaning", True), (2, "mem_b56ff9a34dd0", "words, meaning", True)]
     assert items[0]["title"] == "Backups run on Sundays at 03:00."
     assert "unsettled" in items[0]["block"] and "Set backup schedule" not in items[0]["block"]
     assert counterparts.parse_index(RECORDED_ANSWER) == []
     with_index = RECORDED_ANSWER + INDEX_TAIL
     assert len(counterparts.parse_items(with_index)) == 2   # index lines are not items
     assert counterparts.parse_index(with_index) == [
-        {"rank": 11, "title": "lyra_scheduler", "id": "mem_09114b5f2ed2", "shown": "09-30"}]
+        {"rank": 11, "title": "lyra_scheduler", "id": "mem_543b8238f9ea", "shown": "09-30"}]
 
 
 # ─── the real path: the npm package under bun, a fresh store ─────────────────
