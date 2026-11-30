@@ -463,8 +463,10 @@ It costs $0, with no model anywhere, and takes about 30 s a build. What the runs
   9000 is refused as a duplicate, and the restate check now passes with 1 copy delivered.
   On 0.4.0 it failed with 2: the facts answer printed a short memory's text under its own
   head line, so "port 9000" appeared twice. 0.4.1 no longer repeats it. This probe found
-  that duplication, and fixing it is what changed the score. The same change shortens the
-  facts answers: in logged door texts the mean answer is 1,092 characters on quick (0.4.0:
+  that duplication, and fixing it is what changed the score. The README's 0.2.18 list also
+  changes how copies are counted on a JSON door, so on 0.2.18 this check may read 0.4.0 the
+  same way. The same change shortens the facts answers: in door logs from a separate run of
+  the same builds (not in this PR) the mean answer is 1,092 characters on quick (0.4.0:
   1,249) and 1,677 on public2 (0.4.0: 1,828).
 - **time 6.7 / 10.** Day filters and the signed episode pass. Aliases and undated facts
   come back marked "no event date", which counts against the dated share (quick 69%, public2
@@ -535,7 +537,7 @@ Over five fresh builds Counterparts 0.4.1 with Claude writing scores **43.0 of t
 points on quick (43.0 in all five)**, against the engine's 39.7. On **public2** it scores
 **41.2 (39.0–42.3)**, against 40.7 (`repeats.json`, `repeats_public2.json`; reports in
 [`examples/counterparts_claude_report/`](../examples/counterparts_claude_report/)).
-Previously, 0.4.0 scored 39.3 (36.3–41.3) and 38.3 (38.0–39.7). The gain is in updates: see
+Previously, 0.4.0 scored 39.3 (36.3–41.3) and 38.3 (38.0–39.7). The gain is mostly in updates: see
 below. It took **445 model turns (130 on quick, 315 on public2), $4.68 at API prices** (run on
 a Claude Code subscription), 150k output tokens, 11.8M cache-read and 0.50M cache-write
 tokens: about 28k tokens, $0.01 and 4.7 s a turn. The whole row took about 36 minutes. What
@@ -545,14 +547,15 @@ the runs say:
   engine 6.7; 0.4.0: 6.7 and one build 3.3).** Claude settles the port change itself, in
   the same turn as the write, after `remember` showed it the old memory:
   `settle {holds: 9000, over: 8000, how: changed, why}`, with no `text` beside it, in all
-  ten builds. The door then shows the old memory only as an "earlier" line quoting its
-  title, and the replace check passes. On 0.4.0 it failed in every build. Claude put a
+  ten builds. In a $0 reproduction through the bridge, the door then shows the old memory
+  only as an "earlier" line quoting its title; the replace check passes. On 0.4.0 it failed in every build. Claude put a
   `text` on its settle call, a settle call that carries text also stores that text as a new
   memory, and that note, with "8000" in it, is what the door delivered. adebench found this,
   and 0.4.1's tool text and hints now say to send settle alone, the reason in `why`. Across
   the ten builds Claude made 47 settle calls, none with a text. 17 were refused
-  ("pair-unknown"): in each, Claude had also filled the settle's `pair` field. On the port
-  probe it then sent the settle again without that field, and it went through.
+  ("pair-unknown"), every one a call that had also filled the settle's `pair` field: 3 on
+  the port probe, where Claude sent it again without that field in the same turn and it
+  went through, and 14 during the public2 import.
   - **The one public2 build that fails the replace check** (39.0) is the only build where
     Claude saved the 8000 memory with no title, so the stored title is its text. After the
     settle, the "earlier" line quotes that title, "The … connector listens on port 8000.",
@@ -586,9 +589,9 @@ prediction and what would count as failure were written in the project's tuning 
 the gate too, but first committed after it (20:51). One unscored gate build (quick, 39.6)
 came first and is not one of the five. The 0.4.1 builds use the same adapter behaviour,
 message and flags. The expected quick figure (about 43.0, measured on the fix before release)
-was written in the tuning log before the quick builds ran. The public2 builds were not
-pre-registered. Builds vary because the writer is a model. On 0.4.1 quick gave the same score in all five builds. public2's range is
-3.3: two builds lose the Nexus door case (41.3), and one loses the replace check (39.0).
+was written in the tuning log before the quick builds ran (first committed after the runs).
+The public2 builds were not pre-registered. Builds vary because the writer is a model. On
+0.4.1 quick gave the same score in all five builds. public2's range is 3.3: two builds lose the Nexus door case (41.3), and one loses the replace check (39.0).
 
 ## The ADE Brain on the same set
 
