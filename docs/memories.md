@@ -538,7 +538,7 @@ points on quick (43.0 in all five)**, against the engine's 39.7. On **public2** 
 Previously, 0.4.0 scored 39.3 (36.3–41.3) and 38.3 (38.0–39.7). The gain is in updates: see
 below. It took **445 model turns (130 on quick, 315 on public2), $4.68 at API prices** (run on
 a Claude Code subscription), 150k output tokens, 11.8M cache-read and 0.50M cache-write
-tokens: about 28k tokens, $0.01 and 3.5 s a turn. The whole row took about 36 minutes. What
+tokens: about 28k tokens, $0.01 and 4.7 s a turn. The whole row took about 36 minutes. What
 the runs say:
 
 - **updates 10 / 10 on quick in every build, 10 on public2 in four of five (one build 6.7;
@@ -551,9 +551,8 @@ the runs say:
   memory, and that note, with "8000" in it, is what the door delivered. adebench found this,
   and 0.4.1's tool text and hints now say to send settle alone, the reason in `why`. Across
   the ten builds Claude made 47 settle calls, none with a text. 17 were refused
-  ("pair-unknown") because Claude also filled the settle's `pair` field, which takes the id
-  of a recorded contradiction, with the two memory ids. On the port probe it then sent the
-  settle again without that field, and it went through.
+  ("pair-unknown"): in each, Claude had also filled the settle's `pair` field. On the port
+  probe it then sent the settle again without that field, and it went through.
   - **The one public2 build that fails the replace check** (39.0) is the only build where
     Claude saved the 8000 memory with no title, so the stored title is its text. After the
     settle, the "earlier" line quotes that title, "The … connector listens on port 8000.",
@@ -585,10 +584,10 @@ The design, the id rule and the message are in the adapter's docstring as commit
 the first gate build on 0.4.0 (commit a1b1be2, 20:16; the gate started 20:17). The
 prediction and what would count as failure were written in the project's tuning log before
 the gate too, but first committed after it (20:51). One unscored gate build (quick, 39.6)
-came first and is not one of the five. For 0.4.1 the adapter is unchanged. The expected quick
-figure (about 43.0, measured on the fix before release) was written in the tuning log before
-the quick builds ran. The public2 builds were not pre-registered. Builds vary because the
-writer is a model. On 0.4.1 quick gave the same score in all five builds. public2's range is
+came first and is not one of the five. The 0.4.1 builds use the same adapter behaviour,
+message and flags. The expected quick figure (about 43.0, measured on the fix before release)
+was written in the tuning log before the quick builds ran. The public2 builds were not
+pre-registered. Builds vary because the writer is a model. On 0.4.1 quick gave the same score in all five builds. public2's range is
 3.3: two builds lose the Nexus door case (41.3), and one loses the replace check (39.0).
 
 ## The ADE Brain on the same set
