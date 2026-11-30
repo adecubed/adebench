@@ -1,6 +1,6 @@
 {
- "when": "2026-11-27T20:53:28",
- "total": 41.2,
+ "when": "2026-11-30T10:20:28",
+ "total": 42.9,
  "measured_weight": 55,
  "not_run_weight": 45,
  "total_weight": 100,
@@ -50,7 +50,7 @@
    "time",
    "abstention"
   ],
-  "duration_s": 52,
+  "duration_s": 26,
   "fingerprint": "877acba9e9"
  },
  "sections": [
@@ -64,10 +64,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 255,
+     "position": 253,
      "margin": null,
-     "chars": 1201,
-     "ms": 4,
+     "chars": 1196,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -77,9 +77,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 588,
+     "position": 585,
      "margin": null,
-     "chars": 1213,
+     "chars": 1172,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -90,9 +90,9 @@
      "status": "FAIL",
      "ok": false,
      "note": "STALE value delivered next to the current one: 1.3.0",
-     "position": 487,
+     "position": 262,
      "margin": null,
-     "chars": 1696,
+     "chars": 1748,
      "ms": 3,
      "stale": true,
      "duplicates": 0,
@@ -103,9 +103,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 547,
+     "position": 561,
      "margin": null,
-     "chars": 1438,
+     "chars": 1484,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -116,10 +116,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 270,
+     "position": 439,
      "margin": null,
-     "chars": 1429,
-     "ms": 3,
+     "chars": 1412,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -131,8 +131,8 @@
      "note": "",
      "position": 254,
      "margin": null,
-     "chars": 2031,
-     "ms": 3,
+     "chars": 1718,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -157,7 +157,7 @@
      "note": "missing +39",
      "position": -1,
      "margin": null,
-     "chars": 2596,
+     "chars": 2315,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -176,13 +176,13 @@
     "pressure_chars": 0,
     "questions": 8,
     "validated": 8,
-    "mean_answer_position": 400,
-    "mean_door_text_chars": 1549,
+    "mean_answer_position": 392,
+    "mean_door_text_chars": 1479,
     "min_margin_chars": null,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 1,
     "stale_values_delivered": 1,
-    "chars_before_answer_mean": 400,
+    "chars_before_answer_mean": 392,
     "duplicate_chunks_total": 0
    },
    "warnings": [
@@ -192,13 +192,13 @@
   {
    "name": "updates",
    "weight": 10,
-   "score": 0.6667,
+   "score": 1.0,
    "cases": [
     {
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
-     "status": "FAIL",
-     "ok": false,
-     "note": "new value served in 144 ms; STALE: the old value is still delivered (31 reads with both)"
+     "status": "PASS",
+     "ok": true,
+     "note": "new value served in 137 ms"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -214,8 +214,8 @@
     }
    ],
    "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
@@ -224,9 +224,9 @@
     "memories_live": 21,
     "contradictions": {},
     "probe": true,
-    "probe_entity": "zetmaijfb",
-    "probe_replace_ms": 144,
-    "probe_reads_with_both": 31,
+    "probe_entity": "zetoapepa",
+    "probe_replace_ms": 137,
+    "probe_reads_with_both": 0,
     "probe_cleanup_ok": true
    },
    "warnings": [
@@ -236,13 +236,13 @@
   {
    "name": "time",
    "weight": 10,
-   "score": 0.8333,
+   "score": 0.6667,
    "cases": [
     {
-     "case": "semantic memories carry their age (22/35)",
+     "case": "semantic memories carry their age (22/33)",
      "status": "FAIL",
      "ok": false,
-     "note": "63%"
+     "note": "67%"
     },
     {
      "case": "day filter 2026-09-10 returns only that day's episodes",
@@ -270,19 +270,19 @@
     },
     {
      "case": "«what did pc2 do?» finds the episodes signed [pc2]",
-     "status": "PASS",
-     "ok": true,
+     "status": "FAIL",
+     "ok": false,
      "note": "1 episodes in the answer"
     }
    ],
    "counts": {
-    "PASS": 5,
-    "FAIL": 1,
+    "PASS": 4,
+    "FAIL": 2,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
-    "share_of_memories_with_age": 0.629,
+    "share_of_memories_with_age": 0.667,
     "facts_with_event_date": "16/21",
     "days_tried": [
      "2026-09-10",
@@ -350,21 +350,31 @@
     "server_time_zone": "UTC (fixed in the bridge)",
     "embedder": "potion-base-8M@256 (local, static; the package default)",
     "model_on_write": "claude -p --model sonnet (Claude Code print mode), one turn per write",
-    "package_version": "0.4.0",
+    "package_version": "0.4.1",
     "superseded_live": 0,
     "memories_live": 21,
     "contradictions": {
      "settled": 1
     },
     "claude_turns": 26,
-    "claude_cost_usd": 0.2467,
+    "claude_cost_usd": 0.243,
     "claude_input_tokens": 108,
-    "claude_output_tokens": 7985,
-    "claude_cache_read_tokens": 665013,
-    "claude_cache_creation_tokens": 25043,
-    "claude_turn_ms": 102022,
+    "claude_output_tokens": 7911,
+    "claude_cache_read_tokens": 667811,
+    "claude_cache_creation_tokens": 24218,
+    "claude_turn_ms": 111183,
     "claude_tool_calls": {
      "mcp__counterparts__remember": 28
+    },
+    "claude_models": [
+     "claude-sonnet-5-5"
+    ],
+    "claude_claude_code_versions": [
+     "2.1.332"
+    ],
+    "claude_id_rules": {
+     "new": 25,
+     "contains-text": 1
     }
    },
    "warnings": [
@@ -381,25 +391,31 @@
    "counts": {},
    "measures": {
     "recall facts": {
-     "calls": 53,
+     "calls": 25,
      "http_errors": 0,
      "ms_p50": 4,
-     "ms_p95": 18,
-     "mean_chars": 1795
+     "ms_p95": 15,
+     "mean_chars": 1256
     },
     "recall meaning": {
      "calls": 8,
      "http_errors": 0,
-     "ms_p50": 6,
-     "ms_p95": 11,
-     "mean_chars": 1167
+     "ms_p50": 3,
+     "ms_p95": 6,
+     "mean_chars": 1104
     }
    },
    "warnings": []
   }
  ],
  "delta": {
-  "total": null,
-  "sections": {}
+  "total": 0.0,
+  "sections": {
+   "door": 0.0,
+   "updates": 0.0,
+   "time": 0.0,
+   "abstention": 0.0
+  },
+  "against": "2026-11-30T10:18:32"
  }
 }

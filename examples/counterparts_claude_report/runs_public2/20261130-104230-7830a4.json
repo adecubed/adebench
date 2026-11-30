@@ -1,6 +1,6 @@
 {
- "when": "2026-11-27T21:07:50",
- "total": 39.7,
+ "when": "2026-11-30T10:42:30",
+ "total": 41.3,
  "measured_weight": 55,
  "not_run_weight": 45,
  "total_weight": 100,
@@ -50,7 +50,7 @@
    "time",
    "abstention"
   ],
-  "duration_s": 54,
+  "duration_s": 27,
   "fingerprint": "7830a439f6"
  },
  "sections": [
@@ -66,8 +66,8 @@
      "note": "",
      "position": 269,
      "margin": null,
-     "chars": 2528,
-     "ms": 19,
+     "chars": 2472,
+     "ms": 9,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -77,10 +77,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 301,
+     "position": 275,
      "margin": null,
-     "chars": 3488,
-     "ms": 7,
+     "chars": 3162,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -90,10 +90,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 260,
+     "position": 424,
      "margin": null,
-     "chars": 2232,
-     "ms": 12,
+     "chars": 2181,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -105,8 +105,8 @@
      "note": "",
      "position": 105,
      "margin": null,
-     "chars": 1689,
-     "ms": 14,
+     "chars": 1598,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -118,8 +118,8 @@
      "note": "",
      "position": 435,
      "margin": null,
-     "chars": 2803,
-     "ms": 9,
+     "chars": 2472,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -131,8 +131,8 @@
      "note": "",
      "position": 265,
      "margin": null,
-     "chars": 1689,
-     "ms": 5,
+     "chars": 1598,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -142,10 +142,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 264,
+     "position": 433,
      "margin": null,
-     "chars": 3144,
-     "ms": 6,
+     "chars": 1600,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -155,9 +155,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 285,
+     "position": 449,
      "margin": null,
-     "chars": 3416,
+     "chars": 2745,
      "ms": 4,
      "stale": false,
      "duplicates": 0,
@@ -168,10 +168,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 533,
+     "position": 499,
      "margin": null,
-     "chars": 3799,
-     "ms": 5,
+     "chars": 3431,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -181,10 +181,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 270,
+     "position": 450,
      "margin": null,
-     "chars": 2132,
-     "ms": 6,
+     "chars": 2100,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -194,10 +194,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 286,
+     "position": 441,
      "margin": null,
-     "chars": 3416,
-     "ms": 6,
+     "chars": 2745,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -207,10 +207,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 507,
+     "position": 496,
      "margin": null,
-     "chars": 2936,
-     "ms": 5,
+     "chars": 2880,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -220,10 +220,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 318,
+     "position": 313,
      "margin": null,
-     "chars": 3440,
-     "ms": 6,
+     "chars": 2642,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -235,8 +235,8 @@
      "note": "",
      "position": 262,
      "margin": null,
-     "chars": 2132,
-     "ms": 4,
+     "chars": 2100,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -246,10 +246,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 265,
+     "position": 434,
      "margin": null,
-     "chars": 1867,
-     "ms": 3,
+     "chars": 1830,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -261,7 +261,7 @@
      "note": "",
      "position": 271,
      "margin": null,
-     "chars": 2077,
+     "chars": 1949,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -272,9 +272,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 487,
+     "position": 274,
      "margin": null,
-     "chars": 2021,
+     "chars": 1947,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -287,7 +287,7 @@
      "note": "",
      "position": 466,
      "margin": null,
-     "chars": 1344,
+     "chars": 1351,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -298,10 +298,10 @@
      "status": "FAIL",
      "ok": false,
      "note": "STALE value delivered next to the current one: 8080",
-     "position": 546,
+     "position": 259,
      "margin": null,
-     "chars": 3520,
-     "ms": 4,
+     "chars": 2979,
+     "ms": 3,
      "stale": true,
      "duplicates": 0,
      "validated": true
@@ -313,7 +313,7 @@
      "note": "STALE value delivered next to the current one: 1.2",
      "position": 330,
      "margin": null,
-     "chars": 3723,
+     "chars": 3427,
      "ms": 4,
      "stale": true,
      "duplicates": 0,
@@ -324,10 +324,10 @@
      "status": "FAIL",
      "ok": false,
      "note": "STALE value delivered next to the current one: standby",
-     "position": 263,
+     "position": 260,
      "margin": null,
-     "chars": 3513,
-     "ms": 4,
+     "chars": 1951,
+     "ms": 3,
      "stale": true,
      "duplicates": 0,
      "validated": true
@@ -337,9 +337,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 904,
+     "position": 896,
      "margin": null,
-     "chars": 2004,
+     "chars": 1994,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -350,10 +350,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 543,
+     "position": 522,
      "margin": null,
-     "chars": 3825,
-     "ms": 4,
+     "chars": 2640,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -363,9 +363,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 476,
+     "position": 789,
      "margin": null,
-     "chars": 3518,
+     "chars": 3326,
      "ms": 4,
      "stale": false,
      "duplicates": 0,
@@ -384,13 +384,13 @@
     "pressure_chars": 0,
     "questions": 24,
     "validated": 24,
-    "mean_answer_position": 371,
-    "mean_door_text_chars": 2761,
+    "mean_answer_position": 401,
+    "mean_door_text_chars": 2380,
     "min_margin_chars": null,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 3,
     "stale_values_delivered": 3,
-    "chars_before_answer_mean": 371,
+    "chars_before_answer_mean": 401,
     "duplicate_chunks_total": 0
    },
    "warnings": [
@@ -400,13 +400,13 @@
   {
    "name": "updates",
    "weight": 10,
-   "score": 0.6667,
+   "score": 1.0,
    "cases": [
     {
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
-     "status": "FAIL",
-     "ok": false,
-     "note": "new value served in 160 ms; STALE: the old value is still delivered (31 reads with both)"
+     "status": "PASS",
+     "ok": true,
+     "note": "new value served in 149 ms"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -422,21 +422,21 @@
     }
    ],
    "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
     "superseded_live": 0,
-    "memories_live": 65,
+    "memories_live": 58,
     "contradictions": {
-     "settled": 6
+     "settled": 4
     },
     "probe": true,
-    "probe_entity": "zetkhlhfm",
-    "probe_replace_ms": 160,
-    "probe_reads_with_both": 31,
+    "probe_entity": "zetbachkf",
+    "probe_replace_ms": 149,
+    "probe_reads_with_both": 0,
     "probe_cleanup_ok": true
    },
    "warnings": [
@@ -446,18 +446,18 @@
   {
    "name": "time",
    "weight": 10,
-   "score": 0.6667,
+   "score": 0.5,
    "cases": [
     {
-     "case": "semantic memories carry their age (144/208)",
+     "case": "semantic memories carry their age (148/179)",
      "status": "FAIL",
      "ok": false,
-     "note": "69%"
+     "note": "83%"
     },
     {
      "case": "day filter 2026-09-30 returns only that day's episodes",
-     "status": "PASS",
-     "ok": true,
+     "status": "FAIL",
+     "ok": false,
      "note": "9 episodes"
     },
     {
@@ -482,24 +482,24 @@
      "case": "«what did pc2 do?» finds the episodes signed [pc2]",
      "status": "FAIL",
      "ok": false,
-     "note": "3 episodes in the answer"
+     "note": "2 episodes in the answer"
     }
    ],
    "counts": {
-    "PASS": 4,
-    "FAIL": 2,
+    "PASS": 3,
+    "FAIL": 3,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
-    "share_of_memories_with_age": 0.692,
-    "facts_with_event_date": "48/65",
+    "share_of_memories_with_age": 0.827,
+    "facts_with_event_date": "48/58",
     "days_tried": [
      "2026-09-30",
      "2026-09-29",
      "2026-09-28"
     ],
-    "signed_episodes": 3,
+    "signed_episodes": 2,
     "signed_question": "what did pc2 do?"
    },
    "warnings": []
@@ -520,7 +520,7 @@
      "case": "Does Vornak interface with the Nexus API?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 11 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 9 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     },
     {
@@ -534,21 +534,21 @@
      "case": "Is Brakit compatible with Lyra Scheduler?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 10 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 8 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     },
     {
      "case": "Who designed the Krelin processor?",
      "status": "FAIL",
      "ok": false,
-     "note": "9 keyword facts for something that does not exist",
+     "note": "7 keyword facts for something that does not exist",
      "fraction": 0.6666666666666666
     },
     {
      "case": "When was the Duxo firmware last updated?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 5 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     },
     {
@@ -562,21 +562,21 @@
      "case": "What is the encryption level of Moxie?",
      "status": "FAIL",
      "ok": false,
-     "note": "4 keyword facts for something that does not exist",
+     "note": "5 keyword facts for something that does not exist",
      "fraction": 0.6666666666666666
     },
     {
      "case": "Is the Plynth sensor calibrated?",
      "status": "FAIL",
      "ok": false,
-     "note": "30 keyword facts for something that does not exist",
+     "note": "28 keyword facts for something that does not exist",
      "fraction": 0.6666666666666666
     },
     {
      "case": "Where is the Quarx server located?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 5 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 6 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     },
     {
@@ -590,7 +590,7 @@
      "case": "Is Skalo active in the West Wing?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 6 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     }
    ],
@@ -617,23 +617,32 @@
     "server_time_zone": "UTC (fixed in the bridge)",
     "embedder": "potion-base-8M@256 (local, static; the package default)",
     "model_on_write": "claude -p --model sonnet (Claude Code print mode), one turn per write",
-    "package_version": "0.4.0",
+    "package_version": "0.4.1",
     "superseded_live": 0,
-    "memories_live": 65,
+    "memories_live": 58,
     "contradictions": {
-     "settled": 7
+     "settled": 5
     },
     "claude_turns": 63,
-    "claude_cost_usd": 0.7539,
-    "claude_input_tokens": 278,
-    "claude_output_tokens": 22891,
-    "claude_cache_read_tokens": 1710429,
-    "claude_cache_creation_tokens": 88346,
-    "claude_turn_ms": 287349,
+    "claude_cost_usd": 0.6636,
+    "claude_input_tokens": 272,
+    "claude_output_tokens": 21991,
+    "claude_cache_read_tokens": 1689840,
+    "claude_cache_creation_tokens": 68545,
+    "claude_turn_ms": 298855,
     "claude_tool_calls": {
      "mcp__counterparts__remember": 71,
-     "mcp__counterparts__recall": 4,
-     "recall": 1
+     "mcp__counterparts__recall": 2
+    },
+    "claude_models": [
+     "claude-sonnet-5-5"
+    ],
+    "claude_claude_code_versions": [
+     "2.1.332"
+    ],
+    "claude_id_rules": {
+     "new": 62,
+     "contains-text": 1
     }
    },
    "warnings": [
@@ -650,25 +659,31 @@
    "counts": {},
    "measures": {
     "recall facts": {
-     "calls": 77,
+     "calls": 49,
      "http_errors": 0,
-     "ms_p50": 6,
-     "ms_p95": 19,
-     "mean_chars": 2194
+     "ms_p50": 3,
+     "ms_p95": 21,
+     "mean_chars": 2045
     },
     "recall meaning": {
      "calls": 10,
      "http_errors": 0,
-     "ms_p50": 6,
-     "ms_p95": 10,
-     "mean_chars": 1816
+     "ms_p50": 5,
+     "ms_p95": 9,
+     "mean_chars": 1767
     }
    },
    "warnings": []
   }
  ],
  "delta": {
-  "total": null,
-  "sections": {}
+  "total": 2.3,
+  "sections": {
+   "door": -1.0,
+   "updates": 3.3,
+   "time": 0.0,
+   "abstention": 0.0
+  },
+  "against": "2026-11-30T10:37:27"
  }
 }

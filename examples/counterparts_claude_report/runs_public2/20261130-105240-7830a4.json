@@ -1,12 +1,12 @@
 {
- "when": "2026-11-27T21:13:01",
- "total": 38.0,
+ "when": "2026-11-30T10:52:40",
+ "total": 42.4,
  "measured_weight": 55,
  "not_run_weight": 45,
  "total_weight": 100,
  "counts": {
-  "PASS": 26,
-  "FAIL": 19,
+  "PASS": 28,
+  "FAIL": 17,
   "ERROR": 0,
   "SKIP": 0
  },
@@ -50,14 +50,14 @@
    "time",
    "abstention"
   ],
-  "duration_s": 54,
+  "duration_s": 25,
   "fingerprint": "7830a439f6"
  },
  "sections": [
   {
    "name": "door",
    "weight": 25,
-   "score": 0.875,
+   "score": 0.9167,
    "cases": [
     {
      "case": "In which rack is Titan Node 4 mounted?",
@@ -66,8 +66,8 @@
      "note": "",
      "position": 269,
      "margin": null,
-     "chars": 2479,
-     "ms": 17,
+     "chars": 2516,
+     "ms": 9,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -77,10 +77,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 304,
+     "position": 275,
      "margin": null,
-     "chars": 3641,
-     "ms": 14,
+     "chars": 3234,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -92,8 +92,8 @@
      "note": "",
      "position": 260,
      "margin": null,
-     "chars": 2281,
-     "ms": 14,
+     "chars": 2577,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -105,8 +105,8 @@
      "note": "",
      "position": 105,
      "margin": null,
-     "chars": 1708,
-     "ms": 11,
+     "chars": 1616,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -116,10 +116,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 261,
+     "position": 438,
      "margin": null,
-     "chars": 2734,
-     "ms": 15,
+     "chars": 3087,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -131,8 +131,8 @@
      "note": "",
      "position": 265,
      "margin": null,
-     "chars": 1708,
-     "ms": 7,
+     "chars": 1616,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -144,8 +144,8 @@
      "note": "",
      "position": 264,
      "margin": null,
-     "chars": 2143,
-     "ms": 8,
+     "chars": 1566,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -155,10 +155,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 285,
+     "position": 264,
      "margin": null,
-     "chars": 3396,
-     "ms": 11,
+     "chars": 2822,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -168,10 +168,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 516,
+     "position": 505,
      "margin": null,
-     "chars": 3453,
-     "ms": 11,
+     "chars": 3462,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -181,10 +181,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 270,
+     "position": 450,
      "margin": null,
-     "chars": 2185,
-     "ms": 10,
+     "chars": 2095,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -194,10 +194,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 286,
+     "position": 265,
      "margin": null,
-     "chars": 3396,
-     "ms": 11,
+     "chars": 2822,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -207,10 +207,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 490,
+     "position": 496,
      "margin": null,
-     "chars": 2479,
-     "ms": 13,
+     "chars": 2924,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -220,10 +220,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 271,
+     "position": 315,
      "margin": null,
-     "chars": 3248,
-     "ms": 8,
+     "chars": 2645,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -235,8 +235,8 @@
      "note": "",
      "position": 262,
      "margin": null,
-     "chars": 2185,
-     "ms": 5,
+     "chars": 2095,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -246,10 +246,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 265,
+     "position": 450,
      "margin": null,
-     "chars": 1913,
-     "ms": 7,
+     "chars": 1858,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -259,10 +259,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 459,
+     "position": 272,
      "margin": null,
-     "chars": 1928,
-     "ms": 9,
+     "chars": 1922,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -272,10 +272,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 274,
+     "position": 484,
      "margin": null,
-     "chars": 1259,
-     "ms": 4,
+     "chars": 1595,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -285,24 +285,24 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 511,
+     "position": 466,
      "margin": null,
-     "chars": 1396,
-     "ms": 5,
+     "chars": 1361,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
     },
     {
      "case": "What port does the Nexus API listen on?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "STALE value delivered next to the current one: 8080",
-     "position": 280,
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 517,
      "margin": null,
-     "chars": 3513,
-     "ms": 10,
-     "stale": true,
+     "chars": 2822,
+     "ms": 3,
+     "stale": false,
      "duplicates": 0,
      "validated": true
     },
@@ -311,10 +311,10 @@
      "status": "FAIL",
      "ok": false,
      "note": "STALE value delivered next to the current one: 1.2",
-     "position": 277,
+     "position": 330,
      "margin": null,
-     "chars": 3668,
-     "ms": 8,
+     "chars": 3438,
+     "ms": 4,
      "stale": true,
      "duplicates": 0,
      "validated": true
@@ -324,10 +324,10 @@
      "status": "FAIL",
      "ok": false,
      "note": "STALE value delivered next to the current one: standby",
-     "position": 263,
+     "position": 276,
      "margin": null,
-     "chars": 3643,
-     "ms": 7,
+     "chars": 1917,
+     "ms": 3,
      "stale": true,
      "duplicates": 0,
      "validated": true
@@ -337,10 +337,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 866,
+     "position": 904,
      "margin": null,
-     "chars": 2005,
-     "ms": 6,
+     "chars": 1999,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -350,10 +350,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 527,
+     "position": 561,
      "margin": null,
-     "chars": 3248,
-     "ms": 5,
+     "chars": 2655,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -363,18 +363,18 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 455,
+     "position": 513,
      "margin": null,
-     "chars": 2479,
-     "ms": 5,
+     "chars": 3378,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
     }
    ],
    "counts": {
-    "PASS": 21,
-    "FAIL": 3,
+    "PASS": 22,
+    "FAIL": 2,
     "ERROR": 0,
     "SKIP": 0
    },
@@ -384,29 +384,29 @@
     "pressure_chars": 0,
     "questions": 24,
     "validated": 24,
-    "mean_answer_position": 345,
-    "mean_door_text_chars": 2587,
+    "mean_answer_position": 384,
+    "mean_door_text_chars": 2418,
     "min_margin_chars": null,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 3,
-    "stale_values_delivered": 3,
-    "chars_before_answer_mean": 345,
+    "stale_values_delivered": 2,
+    "chars_before_answer_mean": 384,
     "duplicate_chunks_total": 0
    },
    "warnings": [
-    "3 answers delivered a retired value next to the current one: the model has to guess which is true"
+    "2 answers delivered a retired value next to the current one: the model has to guess which is true"
    ]
   },
   {
    "name": "updates",
    "weight": 10,
-   "score": 0.6667,
+   "score": 1.0,
    "cases": [
     {
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
-     "status": "FAIL",
-     "ok": false,
-     "note": "new value served in 183 ms; STALE: the old value is still delivered (31 reads with both)"
+     "status": "PASS",
+     "ok": true,
+     "note": "new value served in 134 ms"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -422,22 +422,22 @@
     }
    ],
    "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
     "superseded_live": 0,
-    "memories_live": 63,
+    "memories_live": 58,
     "contradictions": {
-     "settled": 5,
+     "settled": 3,
      "unsettled": 1
     },
     "probe": true,
-    "probe_entity": "zetkkdppe",
-    "probe_replace_ms": 183,
-    "probe_reads_with_both": 31,
+    "probe_entity": "zetjnhfgk",
+    "probe_replace_ms": 134,
+    "probe_reads_with_both": 0,
     "probe_cleanup_ok": true
    },
    "warnings": [
@@ -450,10 +450,10 @@
    "score": 0.5,
    "cases": [
     {
-     "case": "semantic memories carry their age (137/196)",
+     "case": "semantic memories carry their age (147/180)",
      "status": "FAIL",
      "ok": false,
-     "note": "70%"
+     "note": "82%"
     },
     {
      "case": "day filter 2026-09-30 returns only that day's episodes",
@@ -493,8 +493,8 @@
     "SKIP": 0
    },
    "measures": {
-    "share_of_memories_with_age": 0.699,
-    "facts_with_event_date": "48/63",
+    "share_of_memories_with_age": 0.817,
+    "facts_with_event_date": "48/58",
     "days_tried": [
      "2026-09-30",
      "2026-09-29",
@@ -521,7 +521,7 @@
      "case": "Does Vornak interface with the Nexus API?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 11 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 9 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     },
     {
@@ -535,7 +535,7 @@
      "case": "Is Brakit compatible with Lyra Scheduler?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 10 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 8 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     },
     {
@@ -570,7 +570,7 @@
      "case": "Is the Plynth sensor calibrated?",
      "status": "FAIL",
      "ok": false,
-     "note": "30 keyword facts for something that does not exist",
+     "note": "29 keyword facts for something that does not exist",
      "fraction": 0.6666666666666666
     },
     {
@@ -591,7 +591,7 @@
      "case": "Is Skalo active in the West Wing?",
      "status": "FAIL",
      "ok": false,
-     "note": "episodes presented as direct matches; 5 keyword facts for something that does not exist",
+     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
      "fraction": 0.3333333333333333
     }
    ],
@@ -618,23 +618,33 @@
     "server_time_zone": "UTC (fixed in the bridge)",
     "embedder": "potion-base-8M@256 (local, static; the package default)",
     "model_on_write": "claude -p --model sonnet (Claude Code print mode), one turn per write",
-    "package_version": "0.4.0",
+    "package_version": "0.4.1",
     "superseded_live": 0,
-    "memories_live": 63,
+    "memories_live": 58,
     "contradictions": {
-     "settled": 6,
+     "settled": 4,
      "unsettled": 1
     },
     "claude_turns": 63,
-    "claude_cost_usd": 0.6558,
-    "claude_input_tokens": 266,
-    "claude_output_tokens": 21743,
-    "claude_cache_read_tokens": 1645845,
-    "claude_cache_creation_tokens": 68325,
-    "claude_turn_ms": 276718,
+    "claude_cost_usd": 0.6834,
+    "claude_input_tokens": 278,
+    "claude_output_tokens": 22545,
+    "claude_cache_read_tokens": 1728649,
+    "claude_cache_creation_tokens": 71141,
+    "claude_turn_ms": 299861,
     "claude_tool_calls": {
-     "mcp__counterparts__remember": 69,
-     "mcp__counterparts__recall": 1
+     "mcp__counterparts__remember": 72,
+     "mcp__counterparts__recall": 4
+    },
+    "claude_models": [
+     "claude-sonnet-5-5"
+    ],
+    "claude_claude_code_versions": [
+     "2.1.332"
+    ],
+    "claude_id_rules": {
+     "new": 62,
+     "contains-text": 1
     }
    },
    "warnings": [
@@ -651,31 +661,31 @@
    "counts": {},
    "measures": {
     "recall facts": {
-     "calls": 77,
+     "calls": 49,
      "http_errors": 0,
-     "ms_p50": 6,
-     "ms_p95": 20,
-     "mean_chars": 2102
+     "ms_p50": 4,
+     "ms_p95": 16,
+     "mean_chars": 2087
     },
     "recall meaning": {
      "calls": 10,
      "http_errors": 0,
      "ms_p50": 5,
-     "ms_p95": 9,
-     "mean_chars": 1803
+     "ms_p95": 13,
+     "mean_chars": 1779
     }
    },
    "warnings": []
   }
  ],
  "delta": {
-  "total": -1.7,
+  "total": 1.1,
   "sections": {
-   "door": 0.0,
+   "door": 1.0,
    "updates": 0.0,
-   "time": -1.7,
+   "time": 0.0,
    "abstention": 0.0
   },
-  "against": "2026-11-27T21:07:50"
+  "against": "2026-11-30T10:47:35"
  }
 }
