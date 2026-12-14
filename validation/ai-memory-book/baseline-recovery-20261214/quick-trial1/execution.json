@@ -1,0 +1,62 @@
+{
+  "set": "quick",
+  "trial": 1,
+  "import": {
+    "exit_code": 0,
+    "seconds": 0.16964997600007337,
+    "log_sha256": "65ded18669c25d873883fe3326377b0fd4da81f15c6775759eac3667f0102e92"
+  },
+  "evaluation": {
+    "exit_code": 0,
+    "seconds": 32.127942188999896,
+    "log_sha256": "c515b3c8d61a911b01bfddf24a2c3327f2b3f1ba62c1b697193fefdbefba0cc5"
+  },
+  "report": "quick-trial1/reports/20261214-053549-8d3957.json",
+  "report_sha256": "57c2c6f05e42354273ce8a2011ede16c817d1a33d55ea64d97294badc0790592",
+  "original_sources_after_probe_cleanup": 23,
+  "core": {
+    "points": 37.9,
+    "denominator": 55,
+    "percentage": 68.9090909090909,
+    "calculation": "unchanged adebench.site.core (upstream board rounding)",
+    "sections": {
+      "door": {
+        "score": 0.75,
+        "counts": {
+          "PASS": 6,
+          "FAIL": 2,
+          "ERROR": 0,
+          "SKIP": 0
+        }
+      },
+      "updates": {
+        "score": 0.3333,
+        "counts": {
+          "PASS": 1,
+          "FAIL": 2,
+          "ERROR": 0,
+          "SKIP": 0
+        }
+      },
+      "time": {
+        "score": 0.8333,
+        "counts": {
+          "PASS": 5,
+          "FAIL": 1,
+          "ERROR": 0,
+          "SKIP": 0
+        }
+      },
+      "abstention": {
+        "score": 0.75,
+        "counts": {
+          "PASS": 2,
+          "FAIL": 2,
+          "ERROR": 0,
+          "SKIP": 0
+        }
+      }
+    },
+    "door_characters_mean": 744
+  }
+}

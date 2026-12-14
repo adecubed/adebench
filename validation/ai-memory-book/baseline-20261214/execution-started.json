@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-12-14T13:28:46.894727+00:00",
+  "plan_sha256": "40a0ed2f38b0130d08b79ba4b21f548b6862a062d476a8f02354dc93ddbd1fc2",
+  "scheduled_runs": [
+    {
+      "set": "quick",
+      "trial": 1
+    },
+    {
+      "set": "public2",
+      "trial": 1
+    },
+    {
+      "set": "quick",
+      "trial": 2
+    },
+    {
+      "set": "public2",
+      "trial": 2
+    },
+    {
+      "set": "quick",
+      "trial": 3
+    },
+    {
+      "set": "public2",
+      "trial": 3
+    }
+  ],
+  "no_automatic_retry": true
+}

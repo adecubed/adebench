@@ -1,0 +1,39 @@
+{
+  "world_sha256": "94530c4246d3f359ebf82e2e0be97d4ea9a496e06987c3e3b967f2478cac256d",
+  "records": 23,
+  "source_ids": [
+    "source-000000",
+    "source-000001",
+    "source-000002",
+    "source-000003",
+    "source-000004",
+    "source-000005",
+    "source-000006",
+    "source-000007",
+    "source-000008",
+    "source-000009",
+    "source-000010",
+    "source-000011",
+    "source-000012",
+    "source-000013",
+    "source-000014",
+    "source-000015",
+    "source-000016",
+    "source-000017",
+    "source-000018",
+    "source-000019",
+    "source-000020",
+    "source-000021",
+    "source-000022"
+  ],
+  "groups": {
+    "cards": 4,
+    "facts": 10,
+    "corrections": 2,
+    "aliases": 3,
+    "episodes": 4
+  },
+  "native_export_sha256": "227b45742a9b72676e7d765d104de494f2a4f008b64e40b5d0a9711c5efb5642",
+  "question_or_gold_inputs": false,
+  "provider_defaults_unchanged": true
+}

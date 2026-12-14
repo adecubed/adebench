@@ -1,0 +1,25 @@
+adebench — adapter adebench.ai_memory_book:AiMemoryBookAdapter on ai-memory-book:local — door: recall — sections: door, updates, time, abstention
+  warm-up: 6 ms
+  door… 6 PASS 2 FAIL 0 ERROR 0 SKIP (0s)
+  updates… 1 PASS 2 FAIL 0 ERROR 0 SKIP (31s)
+  time… 5 PASS 1 FAIL 0 ERROR 0 SKIP (0s)
+  abstention… 2 PASS 2 FAIL 0 ERROR 0 SKIP (0s)
+  write-back… 0 PASS 2 FAIL 0 ERROR 0 SKIP
+  health… ok
+  doors… ok
+
+adebench — score 37.9 / 55 — coverage 55/100: 45 not run (sections not selected)
+  cases: 14 PASS · 7 FAIL · 0 ERROR · 0 SKIP
+  door          18.8/25          6 PASS 2 FAIL 0 ERROR 0 SKIP
+  updates        3.3/10          1 PASS 2 FAIL 0 ERROR 0 SKIP
+  time           8.3/10          5 PASS 1 FAIL 0 ERROR 0 SKIP
+  abstention     7.5/10          2 PASS 2 FAIL 0 ERROR 0 SKIP
+  write_back         report-only   0 PASS 2 FAIL 0 ERROR 0 SKIP
+  warnings:
+    [door] 1 answers delivered a retired value next to the current one: the model has to guess which is true
+    [updates] no trace of updates in live memory: the dedup has not worked yet or found no pairs
+    [write_back] 2 of 2 degraded answers written back reached the door or pushed the real answer out: the memory learns from its own bad answers
+    [health] Core-only evaluation; entity cards, graph, file search and TTL working memory are not implemented.
+    [health] Day/date inspection uses native exported metadata; recall text is not re-rendered.
+    [health] No separate event-date coverage registry; source created_at values are retained.
+  report: <worktree>/validation/ai-memory-book/baseline-recovery-20261214/quick-trial1/reports/20261214-053549-8d3957.md

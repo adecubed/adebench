@@ -1,0 +1,8 @@
+{
+  "finished_utc": "2026-12-14T13:38:32.926945+00:00",
+  "exit_code": 0,
+  "stopped_for_low_disk": false,
+  "minimum_free_bytes_observed": 4717633536,
+  "automatic_retry": false,
+  "old_cohort_included_in_mean": false
+}
