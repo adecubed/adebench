@@ -15,6 +15,7 @@ import time
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
+PROVENANCE = ROOT / "examples/ai_memory_book_report/provenance.json"
 sys.path.insert(0, str(ROOT))
 
 
@@ -63,7 +64,7 @@ def preflight(plan: dict) -> dict:
             "provider_source_files": len(plan["provider_sources"]),
             "native_sha256": digest(Path(NATIVE.__file__)),
             "native_bytes": Path(NATIVE.__file__).stat().st_size,
-            "plan_sha256": digest(ROOT / "validation/ai-memory-book/plan.json"),
+            "plan_sha256": digest(PROVENANCE),
             "model_calls": 0, "external_service_calls": 0}
 
 
@@ -105,7 +106,7 @@ def main() -> int:
     require(not args.output.exists(), "Output directory must be new")
     args.output.mkdir(parents=True)
     output = args.output.resolve()
-    plan = json.loads((ROOT / "validation/ai-memory-book/plan.json").read_text())
+    plan = json.loads(PROVENANCE.read_text(encoding="utf-8"))["reproduction"]
     before = preflight(plan)
     write_new(output / "preflight.json", before)
     if args.preflight_only:
@@ -123,7 +124,7 @@ def main() -> int:
         require(name in {"quick", "public2"}, "Only the two public sets are authorized")
         run_dir = output / f"{name}-trial{trial}"
         run_dir.mkdir()
-        runtime = ROOT / "validation/ai-memory-book/runtime" / output.name / f"{name}-trial{trial}"
+        runtime = run_dir / "runtime"
         runtime.mkdir(parents=True, exist_ok=False)
         database = runtime / "memory.sqlite"
         env = dict(environment, ADEBENCH_AI_MEMORY_BOOK_DB=str(database))

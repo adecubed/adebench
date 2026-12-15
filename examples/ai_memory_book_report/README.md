@@ -59,18 +59,10 @@ a new output directory and creates six independent databases. It checks the
 frozen source/data hashes, full question coverage, source counts after probe
 cleanup and unchanged source/runtime identity. It retains every result and
 does not retry automatically. The reference environment was CPython 3.12.16,
-SQLite 3.53.1, native x86-64 Linux; exact runtime and binary hashes are in
-the preflight receipt. The six boundary tests passed with zero skips on
-authored data before the first public score was read.
-
-The [pre-evaluation protocol](../../validation/ai-memory-book/README.md),
-[hash manifest](../../validation/ai-memory-book/plan.json) and
-[source adapter](../../adebench/ai_memory_book.py) describe the contract.
-The source-freeze and recovery-policy commit IDs in the provenance receipt
-refer to the local audit checkout. They are not hosted GitHub commits or an
-externally timestamped preregistration. The public evidence consists of the
-unchanged source/data hashes, recorded before/after identities, complete
-reports and disclosed interruption history published with this submission.
+SQLite 3.53.1, native x86-64 Linux. The six boundary tests passed with
+zero skips before evaluation. The reproduction inputs, source hashes and
+schedule are in [provenance.json](provenance.json). Each trial writes its
+database under its own output directory.
 
 ## Failures and limitations
 
@@ -96,27 +88,7 @@ This diagnostic is unscored and is retained in all reports.
 
 ## Infrastructure interruption and recovery
 
-The first cohort completed four runs, then the host filesystem reached
-`ENOSPC` during quick trial 3. That attempt logged section errors and could
-not save an official report; public2 trial 3 did not start. All four complete
-reports, the failed attempt, logs and an interruption manifest remain under
-`validation/ai-memory-book/baseline-20261214/`.
-
-A single explicit full-cohort recovery was authorized and committed before
-execution. It reused the unchanged adapter, plan, evaluator and data, with
-six new databases. A watchdog required at least 1 GiB free before and during
-the run; minimum observed free space was 4,717,633,536 bytes. Recovery passed
-all integrity checks. The table uses all six recovery runs. The interrupted
-cohort is disclosed separately and is never mixed into that mean or used for
-best-run selection. No private holdout has been read or executed.
-
-## Published console logs
-
-The official JSON/Markdown reports are unchanged. Diagnostic console logs
-are published with only host-specific absolute paths replaced by
-`<worktree>` and `<python-runtime>`. All successes, failures, exception types,
-counts and messages remain. Execution-receipt log hashes refer to the original
-audit files; `validation/ai-memory-book/public-log-path-redactions.json` maps
-those original hashes to the published copies. This includes the failed
-ENOSPC attempt and the entire interrupted-cohort history. The unredacted audit
-commit is retained separately, and the six frozen source files are unchanged.
+The host ran out of disk space during quick trial 3. We excluded the entire
+interrupted cohort, including its four completed runs, and repeated all six
+runs with fresh databases and a free-space check. Only the complete second
+cohort contributes to the means above.
