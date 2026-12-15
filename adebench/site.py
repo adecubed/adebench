@@ -112,6 +112,18 @@ MEMORIES = [
      "cfg": "0.6.0 on public2 and the private set, chat and extraction gemini-3-flash-preview on its own defaults; the quick number is main at 3c1a19f, extraction pinned to gemini-3.5-flash-lite (then the extraction call had 800 output tokens and Gemini 3 Flash spent them thinking); door = resume block + the MCP tool why_decision; no live state",
      "access": "HTTP proxy / MCP", "model_on_write": "yes: the chat model answers, an LLM extracts the graph", "key": "LLM provider",
      "where": "local", "license": "MIT", "deterministic": "yes in five builds"},
+    {"name": "Counterparts", "folder": "counterparts_report", "repo": "https://github.com/mlapeter/counterparts",
+     "what": "local MCP memory for Claude Code: remember and recall over SQLite, an old value settled by the host's model",
+     "cfg": "npm 0.4.1 under bun, the engine alone (no model writes or settles), local potion-base-8M embeddings, door = recall in facts mode; adapter by its author",
+     "access": "MCP", "model_on_write": "no (engine only)", "key": "none",
+     "where": "local", "license": "BUSL-1.1 (Apache-2.0 after four years)", "deterministic": "yes"},
+    {"name": "Counterparts (Claude writing)", "folder": "counterparts_claude_report",
+     "repo": "https://github.com/mlapeter/counterparts",
+     "what": "the same memory and door, with Claude deciding what to store and settling old values",
+     "cfg": "npm 0.4.1, every write one claude -p turn (sonnet) with Counterparts as its only MCP server; hooks and the nightly dream off",
+     "access": "inside Claude Code", "model_on_write": "yes: every write is a model turn (Claude)", "key": "Claude Code",
+     "where": "local", "license": "BUSL-1.1 (Apache-2.0 after four years)", "deterministic": "no: every write is a model turn",
+     "note": "run by Counterparts' author with Claude Sonnet, where the maintainers' runs use Gemini Flash: it lives inside Claude Code, like Nemp"},
 ]
 REFERENCE = "gbrain"
 PUBLIC = "public2"   # the set the board ranks on; the first set, quick, is the column beside it

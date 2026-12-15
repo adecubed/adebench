@@ -589,9 +589,14 @@ def _import_date(ada) -> dict:
         where = text if needle in text else summary
         if needle not in where:
             return _case(name, False, f"imported memory not served within {CFG.write_to_serve_max_s} s")
-        i = where.find(needle)
-        window = where[max(0, i - 240): i + len(needle) + 60]
-        dates = iso_dates(window)
+        # around every copy of the canary, not only the first: a door that prints the stored
+        # text as a title line, then the date line, then the body has the date near the body's
+        # copy but far after the title's (#6; until 0.2.17 only the first copy was read)
+        dates = []
+        for m in re.finditer(re.escape(needle), where):
+            for d in iso_dates(where[max(0, m.start() - 240): m.end() + 60]):
+                if d not in dates:
+                    dates.append(d)
         note = f"served with {', '.join(dates) if dates else 'no date'}"
         if needle not in text:
             note += " (in the uncut answer only: lost through the door's cut)"

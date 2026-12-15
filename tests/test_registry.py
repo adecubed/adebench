@@ -10,7 +10,7 @@ from adebench import builds, registry, site
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = {"engram", "memoose", "gbrain", "jevmem", "agentmemory", "agentmemory_gemini", "supermemory", "mem0",
-        "cognee", "memu", "tokenmizer"}
+        "cognee", "memu", "tokenmizer", "counterparts", "counterparts-claude"}
 
 
 def test_every_memory_run_here_has_an_entry_for_its_row():
