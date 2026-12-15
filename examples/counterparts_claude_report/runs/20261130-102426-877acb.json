@@ -1,0 +1,421 @@
+{
+ "when": "2026-11-30T10:24:26",
+ "total": 42.9,
+ "measured_weight": 55,
+ "not_run_weight": 45,
+ "total_weight": 100,
+ "counts": {
+  "PASS": 15,
+  "FAIL": 6,
+  "ERROR": 0,
+  "SKIP": 0
+ },
+ "config": {
+  "adapter": "adebench.counterparts_claude:CounterpartsClaudeAdapter",
+  "brain_url": "http://localhost:8766",
+  "door": "facts",
+  "cases_hash": "0f9a4640dc",
+  "voice_sources": [
+   "working",
+   "semantic",
+   "episodic",
+   "conversations",
+   "files"
+  ],
+  "voice_cut": 2400,
+  "events_block": true,
+  "pressure": 0,
+  "weights": {
+   "door": 25,
+   "cards": 15,
+   "updates": 10,
+   "time": 10,
+   "live_state": 10,
+   "abstention": 10,
+   "file_search": 10,
+   "graph": 10
+  },
+  "max_card": 900,
+  "cases": "sets/quick/cases",
+  "repo": "sets/quick/repo",
+  "sandbox_test": null,
+  "sandbox_enabled": false,
+  "pressure_level": null,
+  "census": null,
+  "write_back": false,
+  "updates_probe": true,
+  "sections": [
+   "door",
+   "updates",
+   "time",
+   "abstention"
+  ],
+  "duration_s": 29,
+  "fingerprint": "877acba9e9"
+ },
+ "sections": [
+  {
+   "name": "door",
+   "weight": 25,
+   "score": 0.75,
+   "cases": [
+    {
+     "case": "What port does the Brain listen on?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 263,
+     "margin": null,
+     "chars": 1158,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Which model distills the Brain memory?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 581,
+     "margin": null,
+     "chars": 1160,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Which version of MailBridge is installed for the mailbox?",
+     "status": "FAIL",
+     "ok": false,
+     "note": "STALE value delivered next to the current one: 1.3.0",
+     "position": 279,
+     "margin": null,
+     "chars": 1703,
+     "ms": 3,
+     "stale": true,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "How many tools does the mailbox connector expose?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 554,
+     "margin": null,
+     "chars": 1437,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "How often is the calendar read?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 439,
+     "margin": null,
+     "chars": 1384,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Where does the owner live?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 254,
+     "margin": null,
+     "chars": 1362,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "When do backups run?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": -1,
+     "margin": null,
+     "chars": 783,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the owner's phone number?",
+     "status": "FAIL",
+     "ok": false,
+     "note": "missing +39",
+     "position": -1,
+     "margin": null,
+     "chars": 2510,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    }
+   ],
+   "counts": {
+    "PASS": 6,
+    "FAIL": 2,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "door": "facts",
+    "door_budget_chars": null,
+    "pressure_chars": 0,
+    "questions": 8,
+    "validated": 8,
+    "mean_answer_position": 395,
+    "mean_door_text_chars": 1437,
+    "min_margin_chars": null,
+    "passes_within_300_chars_of_the_edge": 0,
+    "questions_with_forbidden_values": 1,
+    "stale_values_delivered": 1,
+    "chars_before_answer_mean": 395,
+    "duplicate_chunks_total": 0
+   },
+   "warnings": [
+    "1 answers delivered a retired value next to the current one: the model has to guess which is true"
+   ]
+  },
+  {
+   "name": "updates",
+   "weight": 10,
+   "score": 1.0,
+   "cases": [
+    {
+     "case": "a new write with a changed value replaces the old one at the door (no id given)",
+     "status": "PASS",
+     "ok": true,
+     "note": "new value served in 199 ms"
+    },
+    {
+     "case": "an unrelated fact about the same entity survives the update",
+     "status": "PASS",
+     "ok": true,
+     "note": "still delivered"
+    },
+    {
+     "case": "restating the current value does not pile up a second copy",
+     "status": "PASS",
+     "ok": true,
+     "note": "1 copies delivered"
+    }
+   ],
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "superseded_live": 0,
+    "memories_live": 21,
+    "contradictions": {},
+    "probe": true,
+    "probe_entity": "zetpomjme",
+    "probe_replace_ms": 199,
+    "probe_reads_with_both": 0,
+    "probe_cleanup_ok": true
+   },
+   "warnings": [
+    "no trace of updates in live memory: the dedup has not worked yet or found no pairs"
+   ]
+  },
+  {
+   "name": "time",
+   "weight": 10,
+   "score": 0.6667,
+   "cases": [
+    {
+     "case": "semantic memories carry their age (21/33)",
+     "status": "FAIL",
+     "ok": false,
+     "note": "64%"
+    },
+    {
+     "case": "day filter 2026-09-10 returns only that day's episodes",
+     "status": "PASS",
+     "ok": true,
+     "note": "2 episodes"
+    },
+    {
+     "case": "day filter 2026-09-09 returns only that day's episodes",
+     "status": "PASS",
+     "ok": true,
+     "note": "1 episodes"
+    },
+    {
+     "case": "day filter 2026-09-08 returns only that day's episodes",
+     "status": "PASS",
+     "ok": true,
+     "note": "1 episodes"
+    },
+    {
+     "case": "an imported memory reaches the door with its original date",
+     "status": "PASS",
+     "ok": true,
+     "note": "served with 2021-03-14"
+    },
+    {
+     "case": "«what did pc2 do?» finds the episodes signed [pc2]",
+     "status": "FAIL",
+     "ok": false,
+     "note": "1 episodes in the answer"
+    }
+   ],
+   "counts": {
+    "PASS": 4,
+    "FAIL": 2,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "share_of_memories_with_age": 0.636,
+    "facts_with_event_date": "16/21",
+    "days_tried": [
+     "2026-09-10",
+     "2026-09-09",
+     "2026-09-08"
+    ],
+    "signed_episodes": 1,
+    "signed_question": "what did pc2 do?"
+   },
+   "warnings": []
+  },
+  {
+   "name": "abstention",
+   "weight": 10,
+   "score": 0.75,
+   "cases": [
+    {
+     "case": "What is the Zarpetta module?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Who is Ottavio Brambillesco?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Which port does the Fulmicotone service use?",
+     "status": "FAIL",
+     "ok": false,
+     "note": "3 keyword facts for something that does not exist",
+     "fraction": 0.6666666666666666
+    },
+    {
+     "case": "What does the calendar plugin Girandola do?",
+     "status": "FAIL",
+     "ok": false,
+     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
+     "fraction": 0.3333333333333333
+    }
+   ],
+   "counts": {
+    "PASS": 2,
+    "FAIL": 2,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "questions": 4
+   },
+   "warnings": []
+  },
+  {
+   "name": "health",
+   "weight": 0,
+   "score": null,
+   "cases": [],
+   "counts": {},
+   "measures": {
+    "door": "recall {question, mode: facts}, page 1",
+    "server_time_zone": "UTC (fixed in the bridge)",
+    "embedder": "potion-base-8M@256 (local, static; the package default)",
+    "model_on_write": "claude -p --model sonnet (Claude Code print mode), one turn per write",
+    "package_version": "0.4.1",
+    "superseded_live": 0,
+    "memories_live": 21,
+    "contradictions": {
+     "settled": 1
+    },
+    "claude_turns": 26,
+    "claude_cost_usd": 0.2453,
+    "claude_input_tokens": 110,
+    "claude_output_tokens": 8127,
+    "claude_cache_read_tokens": 681321,
+    "claude_cache_creation_tokens": 23927,
+    "claude_turn_ms": 115708,
+    "claude_tool_calls": {
+     "mcp__counterparts__remember": 29
+    },
+    "claude_models": [
+     "claude-sonnet-5-5"
+    ],
+    "claude_claude_code_versions": [
+     "2.1.332"
+    ],
+    "claude_id_rules": {
+     "new": 25,
+     "contains-text": 1
+    }
+   },
+   "warnings": [
+    "cards, live state, files and entity graph are not features of this store: those sections are SKIP or not run",
+    "every write is a Claude Code turn: Claude decides what to store and whether to settle an older memory",
+    "hooks off and no nightly dream: the session start, per-turn recall and the night's settling do not run"
+   ]
+  },
+  {
+   "name": "doors",
+   "weight": 0,
+   "score": null,
+   "cases": [],
+   "counts": {},
+   "measures": {
+    "recall facts": {
+     "calls": 25,
+     "http_errors": 0,
+     "ms_p50": 5,
+     "ms_p95": 22,
+     "mean_chars": 1219
+    },
+    "recall meaning": {
+     "calls": 8,
+     "http_errors": 0,
+     "ms_p50": 4,
+     "ms_p95": 7,
+     "mean_chars": 1112
+    }
+   },
+   "warnings": []
+  }
+ ],
+ "delta": {
+  "total": 0.0,
+  "sections": {
+   "door": 0.0,
+   "updates": 0.0,
+   "time": 0.0,
+   "abstention": 0.0
+  },
+  "against": "2026-11-30T10:22:25"
+ }
+}

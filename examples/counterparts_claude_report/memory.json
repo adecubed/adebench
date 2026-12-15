@@ -1,5 +1,5 @@
 {
- "version": "counterparts 0.4.0 from npm, run as published under bun 1.3 (BUSL-1.1 with an Additional Use Grant; see examples/counterparts_report/memory.json)",
+ "version": "counterparts 0.4.1 from npm, run as published under bun 1.3 (BUSL-1.1 with an Additional Use Grant; see examples/counterparts_report/memory.json)",
  "mode": "inside Claude Code: every write is one claude -p turn (sonnet) with Counterparts as the only MCP server (its counterparts-mcp bin on the build's store); Claude calls remember itself and may settle an older memory. The questions go through the engine row's bridge (adebench/counterparts_bridge.ts)",
  "door": "recall {question, mode: \"facts\"}, page 1: the tool result's text as the client receives it, the same door as the engine row",
  "results": "recall pages its answer (page 1 here) and holds back weak matches itself; the adapter adds no cut, floor or unknown-terms line",

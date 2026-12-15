@@ -1,5 +1,5 @@
 {
- "version": "counterparts 0.4.0 from npm, run as published under bun 1.3. The package is BUSL-1.1 (its package.json and LICENSE), with an Additional Use Grant for production use outside a Commercial Offering; each version becomes Apache-2.0 four years after publication. 0.3.54 and earlier are MIT; 0.3.54 gave the same scores",
+ "version": "counterparts 0.4.1 from npm, run as published under bun 1.3. The package is BUSL-1.1 (its package.json and LICENSE), with an Additional Use Grant for production use outside a Commercial Offering; each version becomes Apache-2.0 four years after publication. 0.3.54 and earlier are MIT; 0.4.0 scored 36.3 quick / 37.3 public2 (it printed a short memory's text twice in the facts answer, which failed the restate probe), 0.3.54 the same as 0.4.0",
  "mode": "the package's own MCP server (openServer) in process through adebench/counterparts_bridge.ts, one session per writer: the tool code Claude Code reaches over stdio. Writes through the remember tool, word for word, dates in occurredOn; no model on write",
  "door": "recall {question, mode: \"facts\"}, page 1: the tool result's text as the client receives it (JSON, the ranked list in its answer field); nothing re-rendered",
  "results": "recall pages its answer (page 1 here) and holds back weak matches itself; the adapter adds no cut, floor or unknown-terms line",
