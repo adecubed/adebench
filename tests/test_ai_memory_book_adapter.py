@@ -78,6 +78,44 @@ class NativeBoundary(unittest.TestCase):
         self.env.stop()
         self.temp.cleanup()
 
+    def test_catalog_metadata_is_independent_of_source_dates(self):
+        path = self.root / "catalog.json"
+        path.write_text(json.dumps({
+            "cards": [{"entity": "Ridge", "text": "The Ridge workshop is local."}],
+            "facts": [{"entity": "Ridge", "text": "Ridge runs on solar.",
+                       "attribute": "private-annotation", "id": "private-label", "date": "2022-08-22"}],
+            "corrections": [{"entity": "Ridge", "content": "Always include Ridge storage."}],
+            "aliases": [{"alias": "the_ridge", "canonical": "Ridge"}]}))
+        with IMPORTER.load_catalog(path, DEFAULT_PROJECT) as catalog:
+            rows = {r["session_id"]: r for r in catalog.records()}
+            self.assertEqual(len(rows), 4)
+            self.assertEqual([rows[k]["catalog"]["role"] for k in sorted(rows)],
+                             ["record", "record", "instruction", "index"])
+            self.assertIsNone(rows["source-000000"]["catalog"]["source_date"])
+            self.assertNotIn("private-", json.dumps(rows))
+            text = catalog.recall("Ridge", current=True)["context"]
+            self.assertIn("[undated] USER: The Ridge workshop", text)
+            self.assertIn("[source 2022-08-22] USER: Ridge runs", text)
+
+    def test_topic_catalog_delivers_literal_python_context(self):
+        world = self.root / "world.json"
+        with patch.dict(os.environ, {"ADEBENCH_AI_MEMORY_BOOK_WORLD": str(world)}), patch.object(CFG, "door", "topic-catalog"):
+            adapter = AiMemoryBookAdapter()
+            self.addCleanup(adapter.close)
+            with IMPORTER.load_catalog(world, DEFAULT_PROJECT) as client:
+                for query in ("juniper workshop copper lens", "silver frame", "zxqvbnm"):
+                    expected = client.recall(query, current=True)
+                    text, response = adapter.door_text(query, CFG.door)
+                    self.assertEqual(text, expected["context"])
+                    self.assertEqual(response["summary"], text)
+                    for field in response["semantic"]:
+                        self.assertIn(field["content"], text)
+            key = adapter.write_fact("New lanterns hang on the workshop door.")
+            answer = adapter.ask("lanterns")
+            self.assertIn("[undated]", answer["summary"])
+            self.assertTrue(adapter.forget_memory(key))
+            self.assertTrue(adapter.health_report()[0]["catalog_sources_unchanged"])
+
     def test_literal_door_matches_native_cli_with_defaults(self):
         for query in ("juniper workshop copper lens", "silver frame", "zxqvbnm"):
             with self.subTest(query=query):

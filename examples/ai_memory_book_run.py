@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -101,8 +102,10 @@ def core_result(run: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--door", choices=("recall", "current-snapshot"),
+    parser.add_argument("--door", choices=("recall", "current-snapshot", "topic-catalog"),
                         help="Override the recorded door for a separate control run")
+    parser.add_argument("--workers", type=int, choices=range(1, 7), default=1,
+                        help="Concurrent isolated runs. Do not compare timings across worker counts.")
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
     require(not args.output.exists(), "Output directory must be new")
@@ -112,7 +115,7 @@ def main() -> int:
     if args.door:
         plan["door"] = args.door
     door = plan["door"]
-    require(door in {"recall", "current-snapshot"}, "Unknown door")
+    require(door in {"recall", "current-snapshot", "topic-catalog"}, "Unknown door")
     before = preflight(plan)
     write_new(output / "preflight.json", before)
     if args.preflight_only:
@@ -123,9 +126,9 @@ def main() -> int:
                         "ADEBENCH_LIVE_STATE_KEY": "", "PYTHONHASHSEED": "0"})
     started = utc()
     write_new(output / "execution-started.json", {"started_utc": started, "plan_sha256": before["plan_sha256"],
-                                                 "door": door, "scheduled_runs": plan["runs"], "no_automatic_retry": True})
-    all_results = []
-    for spec in plan["runs"]:
+                                                 "door": door, "scheduled_runs": plan["runs"], "workers": args.workers, "no_automatic_retry": True})
+
+    def evaluate(spec):
         name, trial = spec["set"], spec["trial"]
         require(name in {"quick", "public2"}, "Only the two public sets are authorized")
         run_dir = output / f"{name}-trial{trial}"
@@ -133,10 +136,18 @@ def main() -> int:
         runtime = run_dir / "runtime"
         runtime.mkdir(parents=True, exist_ok=False)
         database = runtime / "memory.sqlite"
-        env = dict(environment, ADEBENCH_AI_MEMORY_BOOK_DB=str(database))
-        imported = run_child([sys.executable, "-B", "examples/ai_memory_book_import.py", "--set", f"sets/{name}",
-                              "--database", str(database), "--receipt", str(run_dir / "import.json")],
-                             env, run_dir / "import.log")
+        if door == "topic-catalog":
+            world = ROOT / "sets" / name / "world.json"
+            data = json.loads(world.read_bytes())
+            original_count = sum(len(data.get(k, [])) for k in ("cards", "facts", "corrections", "aliases", "episodes"))
+            env = dict(environment, ADEBENCH_AI_MEMORY_BOOK_WORLD=str(world))
+            imported = {"world_sha256": digest(world), "records": original_count, "mode": "in-process"}
+            write_new(run_dir / "import.json", imported)
+        else:
+            env = dict(environment, ADEBENCH_AI_MEMORY_BOOK_DB=str(database))
+            imported = run_child([sys.executable, "-B", "examples/ai_memory_book_import.py", "--set", f"sets/{name}",
+                                  "--database", str(database), "--receipt", str(run_dir / "import.json")],
+                                 env, run_dir / "import.log")
         evaluated = run_child([sys.executable, "-B", "-m", "adebench", "--adapter", "adebench.ai_memory_book:AiMemoryBookAdapter",
                               "--brain", "ai-memory-book:local", "--door", door, "--cases", f"sets/{name}/cases",
                               "--history", str(run_dir / "reports"), "--sections", "door", "updates", "time", "abstention",
@@ -156,16 +167,24 @@ def main() -> int:
                 "Provider door differs from the requested configuration")
         from memory_book import MemoryBook
         from adebench.ai_memory_book import DEFAULT_PROJECT
-        with MemoryBook(database) as book:
-            original_count = json.loads((run_dir / "import.json").read_text())["records"]
-            remaining = len(book.export(project=DEFAULT_PROJECT))
+        if door == "topic-catalog":
+            health = sections["health"]["measures"]
+            require(health["catalog_sources_unchanged"], "Probe cleanup changed catalog sources")
+            remaining = health["source_sessions"]
+        else:
+            with MemoryBook(database) as book:
+                original_count = json.loads((run_dir / "import.json").read_text())["records"]
+                remaining = len(book.export(project=DEFAULT_PROJECT))
         require(remaining == original_count, "Benchmark probe cleanup changed source count")
         result = {"set": name, "trial": trial, "import": imported, "evaluation": evaluated,
                   "report": report_path.relative_to(output).as_posix(), "report_sha256": digest(report_path),
                   "original_sources_after_probe_cleanup": remaining, "core": core_result(report)}
         write_new(run_dir / "execution.json", result)
-        all_results.append(result)
         print(json.dumps({"completed": f"{name}-{trial}", "core": result["core"]}), flush=True)
+        return result
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        all_results = list(pool.map(evaluate, plan["runs"]))
     final_plan = json.loads(PROVENANCE.read_text(encoding="utf-8"))["reproduction"]
     if args.door:
         final_plan["door"] = args.door

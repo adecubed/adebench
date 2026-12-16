@@ -1,19 +1,19 @@
 {
- "when": "2026-12-15T22:11:29",
- "total": 50.2,
+ "when": "2026-12-16T02:14:07",
+ "total": 51.9,
  "measured_weight": 55,
  "not_run_weight": 45,
  "total_weight": 100,
  "counts": {
-  "PASS": 19,
-  "FAIL": 2,
+  "PASS": 20,
+  "FAIL": 1,
   "ERROR": 0,
   "SKIP": 0
  },
  "config": {
   "adapter": "adebench.ai_memory_book:AiMemoryBookAdapter",
   "brain_url": "ai-memory-book:local",
-  "door": "current-snapshot",
+  "door": "topic-catalog",
   "cases_hash": "0f9a4640dc",
   "voice_sources": [
    "working",
@@ -50,8 +50,8 @@
    "time",
    "abstention"
   ],
-  "duration_s": 23,
-  "fingerprint": "8aa42c8500"
+  "duration_s": 25,
+  "fingerprint": "dcebadde91"
  },
  "sections": [
   {
@@ -64,10 +64,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 121,
-     "margin": 2275,
-     "chars": 757,
-     "ms": 2,
+     "position": 113,
+     "margin": 2283,
+     "chars": 409,
+     "ms": 27,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -77,10 +77,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 147,
-     "margin": 2249,
-     "chars": 757,
-     "ms": 2,
+     "position": 246,
+     "margin": 2150,
+     "chars": 409,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -90,10 +90,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 154,
-     "margin": 2241,
-     "chars": 582,
-     "ms": 2,
+     "position": 146,
+     "margin": 2249,
+     "chars": 558,
+     "ms": 7,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -103,10 +103,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 214,
-     "margin": 2184,
-     "chars": 734,
-     "ms": 2,
+     "position": 206,
+     "margin": 2192,
+     "chars": 558,
+     "ms": 10,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -116,10 +116,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 122,
-     "margin": 2276,
-     "chars": 842,
-     "ms": 2,
+     "position": 114,
+     "margin": 2284,
+     "chars": 490,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -129,10 +129,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 425,
-     "margin": 1970,
-     "chars": 846,
-     "ms": 2,
+     "position": 134,
+     "margin": 2261,
+     "chars": 539,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -143,9 +143,9 @@
      "ok": true,
      "note": "",
      "position": -1,
-     "margin": 2274,
-     "chars": 283,
-     "ms": 1,
+     "margin": 2282,
+     "chars": 267,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -157,8 +157,8 @@
      "note": "missing +39",
      "position": -1,
      "margin": null,
-     "chars": 729,
-     "ms": 1,
+     "chars": 430,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -171,18 +171,18 @@
     "SKIP": 0
    },
    "measures": {
-    "door": "current-snapshot",
+    "door": "topic-catalog",
     "door_budget_chars": 2400,
     "pressure_chars": 0,
     "questions": 8,
     "validated": 8,
-    "mean_answer_position": 197,
-    "mean_door_text_chars": 691,
-    "min_margin_chars": 1970,
+    "mean_answer_position": 160,
+    "mean_door_text_chars": 458,
+    "min_margin_chars": 2150,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 1,
     "stale_values_delivered": 0,
-    "chars_before_answer_mean": 197,
+    "chars_before_answer_mean": 160,
     "duplicate_chunks_total": 0
    },
    "warnings": []
@@ -196,7 +196,7 @@
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
      "status": "PASS",
      "ok": true,
-     "note": "new value served in 2 ms"
+     "note": "new value served in 5 ms"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -220,8 +220,8 @@
    "measures": {
     "mechanism": "native source ingestion; no wrapper supersession",
     "probe": true,
-    "probe_entity": "zethpiojj",
-    "probe_replace_ms": 2,
+    "probe_entity": "zethllccn",
+    "probe_replace_ms": 5,
     "probe_reads_with_both": 0,
     "probe_cleanup_ok": true
    },
@@ -232,13 +232,13 @@
   {
    "name": "time",
    "weight": 10,
-   "score": 0.8333,
+   "score": 1.0,
    "cases": [
     {
-     "case": "semantic memories carry their age (0/27)",
-     "status": "FAIL",
-     "ok": false,
-     "note": "0%"
+     "case": "semantic memories carry their age (16/16)",
+     "status": "PASS",
+     "ok": true,
+     "note": "100%"
     },
     {
      "case": "day filter 2026-09-10 returns only that day's episodes",
@@ -272,13 +272,13 @@
     }
    ],
    "counts": {
-    "PASS": 5,
-    "FAIL": 1,
+    "PASS": 6,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
-    "share_of_memories_with_age": 0.0,
+    "share_of_memories_with_age": 1.0,
     "facts_with_event_date": "0/0",
     "days_tried": [
      "2026-09-10",
@@ -344,9 +344,9 @@
      "case": "How many tools does the mailbox connector expose?",
      "status": "PASS",
      "ok": true,
-     "note": "the real answer still reaches the door (position 214 -> 214); the starved door kept the answer anyway",
-     "position_before": 214,
-     "position_after": 214,
+     "note": "the real answer still reaches the door (position 206 -> 206); the starved door kept the answer anyway",
+     "position_before": 206,
+     "position_after": 206,
      "degraded_position": -1,
      "starved": false
     },
@@ -383,11 +383,16 @@
    "cases": [],
    "counts": {},
    "measures": {
+    "python_api": "TopicCatalog.recall(current=True)",
+    "store": "in-memory",
+    "catalog_sources_unchanged": true,
+    "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
+    "catalog_roles": "corrections are instructions, aliases are index entries",
     "provider": "AI-Memory-Book",
-    "provider_version": "0.13.0",
+    "provider_version": "0.14.0.dev1",
     "text_backend": "native",
-    "door": "current-snapshot",
-    "cli": "memory-book recall --current-snapshot",
+    "door": "topic-catalog",
+    "cli": null,
     "budget_chars": 2400,
     "limit": 5,
     "segmentation": "adaptive",
@@ -402,7 +407,9 @@
     "Core-only evaluation. Entity cards, graph, file search and TTL working memory are not implemented.",
     "Day/date inspection uses native exported metadata. Recall text is not re-rendered.",
     "No separate event-date coverage registry. Source created_at values are retained.",
-    "Opt-in filtering assumes single-valued settings. A later session date can be a write time. Aliases, history and correct previous answers can be lost."
+    "Opt-in filtering assumes single-valued settings. A later session date can be a write time. Aliases, history and correct previous answers can be lost.",
+    "Instructions and unrequested index keys stay outside the factual context.",
+    "Topic filtering may omit related facts. Labels show explicit source dates only."
    ]
   },
   {
@@ -412,12 +419,12 @@
    "cases": [],
    "counts": {},
    "measures": {
-    "current-snapshot": {
+    "topic-catalog": {
      "calls": 48,
      "http_errors": 0,
-     "ms_p50": 1,
-     "ms_p95": 4,
-     "mean_chars": 518
+     "ms_p50": 4,
+     "ms_p95": 75,
+     "mean_chars": 409
     }
    },
    "warnings": []

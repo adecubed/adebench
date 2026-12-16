@@ -1,12 +1,12 @@
-"""Import a world unchanged into a fresh native AI-Memory-Book database.
+"""Import a world unchanged into a fresh native AI-Memory-Book store.
 
 Only world.json is read. Cards, original fact text, correction text and episode
 messages pass through unchanged. Aliases have no prose field; their two original
 fields are serialized as JSON. No question, expected answer, forbidden value,
 case ID, set-specific name or supersession annotation reaches the retriever.
 Original fact/card IDs are replaced by neutral sequential native source IDs.
-Dates use the provider's existing created_at path. A fact's attribute,
-supersedes and entity metadata is not interpreted by this text-only provider.
+Dates use the provider's existing created_at path. Only the optional catalog
+also consumes topic labels and the original source group.
 """
 from __future__ import annotations
 
@@ -42,6 +42,31 @@ def payloads(world: dict, project: str):
         if date:
             payload["created_at"] = date
         yield payload
+
+
+def load_catalog(world_path: Path, project: str):
+    """Load the same text, session IDs and dates into a fresh in-memory catalog.
+
+    Map the publisher's source group and topic to provider metadata. Facts and
+    cards remain records regardless of age or topic. No fact ID, supersession,
+    attribute or case is inspected.
+    """
+    from memory_book.topic_catalog import TopicCatalog
+
+    world = json.loads(world_path.read_bytes())
+    tags = ((role, (item.get(key) or "") if key else "")
+            for group, role, key in [("cards", "record", "entity"), ("facts", "record", "entity"),
+                                     ("corrections", "instruction", "entity"), ("aliases", "index", "alias"),
+                                     ("episodes", "record", None)]
+            for item in world.get(group, []))
+    book = TopicCatalog(project)
+    try:
+        for row, (role, topic) in zip(payloads(world, project), tags, strict=True):
+            book.ingest(row, role=role, topic=topic)
+    except Exception:
+        book.close()
+        raise
+    return book
 
 
 def import_world(world_path: Path, database: Path, project: str = DEFAULT_PROJECT) -> dict:
