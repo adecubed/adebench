@@ -1,94 +1,81 @@
-# AI-Memory-Book 0.13.0: native lexical baseline
+# AI-Memory-Book 0.13.0 with current-snapshot recall
 
-This is a proposed adapter and reproducible public baseline for the community
-adebench board. The organizer has not accepted this submission or run its
-private holdout. No leaderboard position is claimed.
+This updates the existing AI-Memory-Book entry with a public, opt-in retrieval
+setting. The provider's author ran both public sets during development. These
+results measure exposed data. The organizers control registration, private
+evaluation and publication.
 
 | Public set | Fresh builds | Core mean / 55 | Range | Door | Updates | Time | Abstention |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| quick | 3 | 37.9 | 37.9–37.9 | 18.8 / 25 | 3.3 / 10 | 8.3 / 10 | 7.5 / 10 |
-| public2 | 3 | 38.8 | 38.8–38.8 | 21.9 / 25 | 3.3 / 10 | 8.3 / 10 | 5.3 / 10 |
+| quick | 3 | 50.2 | 50.2–50.2 | 21.9 / 25 | 10 / 10 | 8.3 / 10 | 10 / 10 |
+| public2 | 3 | 53.3 | 53.3–53.3 | 25 / 25 | 10 / 10 | 8.3 / 10 | 10 / 10 |
 
-Points and median reference selection use the unchanged upstream
-`adebench.site.core` and `adebench.repeats.write`. Every original JSON and
-Markdown report is retained in `runs/` or `runs_public2/`; copies are byte
-identical to the controller outputs, recorded in `provenance.json`. Each set
-has all its door and abstention questions. The six runs contain 129 PASS,
-69 FAIL, zero ERROR and zero SKIP scored checks. Failed checks are part of
-the score. These are Core results with coverage **55 / 100**, not Full scores.
+The six builds contain 189 scored passes, nine failures, zero errors and zero
+skips. Core covers 55 of 100 points. Entity cards, the graph, file search and
+TTL working memory remain unmeasured. `adebench.site.core` scores each run
+and `adebench.repeats.write` selects the median reference report for each set.
+All raw JSON and Markdown reports for this setting are in [runs](runs/) and
+[runs_public2](runs_public2/).
 
-## What was measured
+## What changed
 
-- Provider: [AI-Memory-Book](https://github.com/Afloat16/AI-Memory-Book) at
-  `54b9f8b5e46ddbbaf9710fc5673bf009577af4b8`; adebench at
-  `2ef759546acca3a54c803da0aad80f537ac1dafc`.
-- Ordinary native lexical recall, in process: 2,400-character budget, five
-  results, adaptive segmentation, temporal auto mode and default cache.
-- The door is the normal CLI's context verbatim, or its ordinary no-evidence
-  sentence, excluding only stdout's final newline. No wrapper re-ranking,
-  query rewriting, timestamp prefix or answer expansion is used.
-- All original world records are imported through native ingestion: 23 for
-  quick, 61 for public2. Original strings, role pairs and supplied dates are
-  retained. Aliases are serialized from their original two JSON fields.
-  Original record IDs and supersedes/attribute annotations do not reach the
-  ranker. Undated records use the native write timestamp.
-- Updates, imported-date and write-back probes use the normal native write
-  and delete paths. No benchmark-specific supersession rule is implemented.
-- Entity cards, graph, repository file search and TTL working memory are
-  unsupported and unmeasured. Date/day inspection reads native source
-  metadata; it does not invent a date-filtered recall route.
-- No language model, embedding model, external service, API account or GPU
-  was used. Timing is in-process and does not include CLI startup.
+The adapter still defaults to the `recall` door. These reports select
+`--door current-snapshot`, equivalent to `memory-book recall QUERY --project
+PROJECT --current-snapshot`. Both doors deliver verbatim CLI stdout excluding
+the final newline. The optional setting filters the provider's returned
+excerpts by literal names, recency of single-valued declarations, corroborated
+version changes and past answers to an identical prompt.
+The adapter applies no rewriting, ranking or filtering. The 2,400-character
+budget, five-result cap, adaptive segmentation, temporal inference and cache
+stay at provider defaults. No model, API key or GPU was used.
+
+The importer is unchanged. It sends 23 original records for quick and 61 for
+public2. It preserves source text, role pairs and supplied dates, serializes
+the original alias fields, and passes no original IDs, supersession labels,
+attribute hints or questions into retrieval. Writes append new sources.
+Filtering at read time leaves the archive intact.
+
+The [earlier default reports](https://github.com/adecubed/adebench/tree/02784f2b66ee4b1632850fd0142fa6c64c5ccaac/examples/ai_memory_book_report)
+measured 37.9 and 38.8. A separate six-build control with the default door
+on the same revisions as this update reproduced those means. The new setting
+gained 12.3 and 14.5 Core points respectively. The control runs are excluded
+from the current-snapshot averages.
 
 ## Reproduce
 
-Use a CPython 3.11+ environment with a C compiler. Install the pinned provider
-and require its native extension:
+From this checkout, use CPython 3.11+ and a C compiler. The provider is
+[49d37db5](https://github.com/Afloat16/AI-Memory-Book/commit/49d37db58b62ff2ef0e165b1b4e89fa4419a7ddb).
+The evaluator and public inputs are from
+[02784f2b](https://github.com/adecubed/adebench/commit/02784f2b66ee4b1632850fd0142fa6c64c5ccaac).
 
 ```bash
 MEMORY_BOOK_BUILD_NATIVE=1 python -m pip install \
-  "git+https://github.com/Afloat16/AI-Memory-Book.git@54b9f8b5e46ddbbaf9710fc5673bf009577af4b8"
-MEMORY_BOOK_TEXT_BACKEND=native python -B -m unittest \
-  tests.test_ai_memory_book_adapter -v
-MEMORY_BOOK_TEXT_BACKEND=native python -B examples/ai_memory_book_run.py \
-  --output reports/ai-memory-book-native-new-run
+  "git+https://github.com/Afloat16/AI-Memory-Book.git@49d37db58b62ff2ef0e165b1b4e89fa4419a7ddb"
+export MEMORY_BOOK_TEXT_BACKEND=native
+python -B -m unittest tests.test_ai_memory_book_adapter -v
+python -B examples/ai_memory_book_run.py --output reports/current-snapshot
+python -B examples/ai_memory_book_run.py --door recall --output reports/default-control
 ```
 
-Run the last two commands from this adebench checkout. The controller requires
-a new output directory and creates six independent databases. It checks the
-frozen source/data hashes, full question coverage, source counts after probe
-cleanup and unchanged source/runtime identity. It retains every result and
-does not retry automatically. The reference environment was CPython 3.12.16,
-SQLite 3.53.1, native x86-64 Linux. The six boundary tests passed with
-zero skips before evaluation. The reproduction inputs, source hashes and
-schedule are in [provenance.json](provenance.json). Each trial writes its
-database under its own output directory.
+Each controller run needs a fresh output directory. The controller checks the
+[plan and source hashes](provenance.json), creates six separate databases,
+runs every scheduled trial without retries, checks question and source counts
+and verifies source and runtime identity again. The two commands select
+different doors and produce distinct setup fingerprints. The original runs
+used CPython 3.12.16, SQLite 3.55.0 and the native x86-64 Linux extension.
+Report filenames use host local time (UTC−08:00). The evaluation uses UTC.
+Timings are in process and exclude CLI startup.
 
-## Failures and limitations
+## Remaining failures and risks
 
-The native append-only write path serves a newly written value quickly but
-also returns the previous value; restating a value produces a second copy.
-This fails two of the three update checks in every run. Old values also reach
-one quick door answer and three public2 door answers. Quick has one additional
-missing requested value.
-
-Only two of four quick abstention questions and two of twelve public2
-abstention questions pass every check. The fractional points also count
-individual card, episodic and semantic checks. Queries with an unknown
-entity can still retrieve lexical matches for shared words or other entities.
-
-The time failure concerns the scorer's bracketed-date prefix in raw semantic
-snippets. Original source timestamps and the imported-date probe pass. The
-adapter does not prepend a date to satisfy that representation convention.
-The provider has no separate fact-event-date registry, reported as unmeasured.
-
-The optional write-back diagnostic fails **2 / 2** checks in every run: an
-assistant's degraded answer is ingested and later returned as evidence.
-This diagnostic is unscored and is retained in all reports.
-
-## Infrastructure interruption and recovery
-
-The host ran out of disk space during quick trial 3. We excluded the entire
-interrupted cohort, including its four completed runs, and repeated all six
-runs with fresh databases and a free-space check. Only the complete second
-cohort contributes to the means above.
+- The phone-number question in quick still fails. Both sets fail the age
+  check on raw semantic snippets. The adapter preserves supplied dates
+  without adding a bracketed date to those snippets. There is no separate
+  fact-event-date registry.
+- Each build passed all three update checks. The two unscored write-back
+  checks also passed on every build. A repeated prompt can suppress a correct
+  earlier answer as well as an incorrect one.
+- Literal name matching can miss aliases. Session dates can be write times.
+  Later statements need not supersede earlier ones, especially for multi-valued
+  fields. The policy works on returned excerpts and can miss an update
+  elsewhere in the archive.

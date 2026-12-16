@@ -1,9 +1,8 @@
-"""Execute the frozen six-run public Core baseline without tuning or retries."""
+"""Run six fresh public Core builds with one explicit provider configuration."""
 from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.metadata
 import json
 import os
 from pathlib import Path
@@ -60,11 +59,12 @@ def preflight(plan: dict) -> dict:
         book.stats()
     return {"python": sys.version, "sqlite": sqlite3.sqlite_version,
             "platform": platform.platform(), "machine": platform.machine(),
-            "provider_version": importlib.metadata.version("ai-memory-book"),
+            "provider_version": memory_book.__version__,
             "provider_source_files": len(plan["provider_sources"]),
             "native_sha256": digest(Path(NATIVE.__file__)),
             "native_bytes": Path(NATIVE.__file__).stat().st_size,
-            "plan_sha256": digest(PROVENANCE),
+            # Raw report hashes are added after execution. Pin the plan independently.
+            "plan_sha256": hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest(),
             "model_calls": 0, "external_service_calls": 0}
 
 
@@ -101,12 +101,18 @@ def core_result(run: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--door", choices=("recall", "current-snapshot"),
+                        help="Override the recorded door for a separate control run")
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
     require(not args.output.exists(), "Output directory must be new")
     args.output.mkdir(parents=True)
     output = args.output.resolve()
     plan = json.loads(PROVENANCE.read_text(encoding="utf-8"))["reproduction"]
+    if args.door:
+        plan["door"] = args.door
+    door = plan["door"]
+    require(door in {"recall", "current-snapshot"}, "Unknown door")
     before = preflight(plan)
     write_new(output / "preflight.json", before)
     if args.preflight_only:
@@ -117,7 +123,7 @@ def main() -> int:
                         "ADEBENCH_LIVE_STATE_KEY": "", "PYTHONHASHSEED": "0"})
     started = utc()
     write_new(output / "execution-started.json", {"started_utc": started, "plan_sha256": before["plan_sha256"],
-                                                 "scheduled_runs": plan["runs"], "no_automatic_retry": True})
+                                                 "door": door, "scheduled_runs": plan["runs"], "no_automatic_retry": True})
     all_results = []
     for spec in plan["runs"]:
         name, trial = spec["set"], spec["trial"]
@@ -132,7 +138,7 @@ def main() -> int:
                               "--database", str(database), "--receipt", str(run_dir / "import.json")],
                              env, run_dir / "import.log")
         evaluated = run_child([sys.executable, "-B", "-m", "adebench", "--adapter", "adebench.ai_memory_book:AiMemoryBookAdapter",
-                              "--brain", "ai-memory-book:local", "--door", "recall", "--cases", f"sets/{name}/cases",
+                              "--brain", "ai-memory-book:local", "--door", door, "--cases", f"sets/{name}/cases",
                               "--history", str(run_dir / "reports"), "--sections", "door", "updates", "time", "abstention",
                               "--no-sandbox-test", "--write-back"], env, run_dir / "evaluation.log")
         reports = list((run_dir / "reports").glob("*.json"))
@@ -146,6 +152,8 @@ def main() -> int:
             require(len(sections[section]["cases"]) == expected, "Public question case coverage mismatch")
         require(report["config"]["sections"] == ["door", "updates", "time", "abstention"], "Wrong evaluated scope")
         require(report["config"]["updates_probe"] is True, "Official update probe did not run")
+        require(report["config"]["door"] == sections["health"]["measures"]["door"] == door,
+                "Provider door differs from the requested configuration")
         from memory_book import MemoryBook
         from adebench.ai_memory_book import DEFAULT_PROJECT
         with MemoryBook(database) as book:
@@ -158,7 +166,10 @@ def main() -> int:
         write_new(run_dir / "execution.json", result)
         all_results.append(result)
         print(json.dumps({"completed": f"{name}-{trial}", "core": result["core"]}), flush=True)
-    after = preflight(plan)
+    final_plan = json.loads(PROVENANCE.read_text(encoding="utf-8"))["reproduction"]
+    if args.door:
+        final_plan["door"] = args.door
+    after = preflight(final_plan)
     require(before == after, "Runtime/source identity changed across evaluation")
     write_new(output / "postflight.json", after)
     aggregates = {}
@@ -170,7 +181,7 @@ def main() -> int:
                             "min_points": min(values), "max_points": max(values)}
     write_new(output / "summary.json", {"status": "COMPLETE_FROZEN_PUBLIC_BASELINE", "started_utc": started,
                                        "completed_utc": utc(), "plan_sha256": before["plan_sha256"],
-                                       "aggregates": aggregates, "runs": all_results,
+                                       "door": door, "aggregates": aggregates, "runs": all_results,
                                        "organizer_acceptance": False, "private_holdout_executed": False,
                                        "scope": "community Core comparison; not an academic or organizer-confirmed rank"})
     return 0

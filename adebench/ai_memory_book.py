@@ -1,15 +1,17 @@
-"""AI-Memory-Book's native lexical recall, with the ordinary CLI text door.
+"""AI-Memory-Book's native lexical recall, with two literal CLI doors.
 
 Install the pinned public provider, then set ADEBENCH_AI_MEMORY_BOOK_DB to a
 dedicated database. The importer refuses an existing database. This adapter
 uses MemoryBook.ingest/recall/delete_session/export without a model, reranker,
 query rewriting, custom threshold or knowledge of a benchmark case.
 
-The door is exactly the normal `memory-book recall` stdout text, excluding its
-final newline: the unchanged context, or the CLI's ordinary no-evidence text.
-The 2,400-character context budget, five-result limit, adaptive segmentation,
-cache, relevance/temporal inference and every other provider default remain
-unchanged. No timestamp is prepended by this adapter.
+The default `recall` door uses ordinary `memory-book recall`. The optional
+`current-snapshot` door enables the provider's --current-snapshot flag. This
+filters returned excerpts by literal names, newer single-valued statements,
+corroborated version changes and repeated dialogue. Both doors return CLI
+stdout excluding its final newline. The 2,400-character budget, five-result
+limit, adaptive segmentation, cache and temporal inference stay at defaults.
+No timestamp is prepended by this adapter.
 
 Original cards/facts are ordinary native source sessions, not generated entity
 cards. Date/day inspection reads native exported source metadata; it is not a
@@ -31,7 +33,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from adebench.config import local_day
+from adebench.config import CFG, local_day
 
 
 NO_EVIDENCE = "No matching evidence within this budget."
@@ -69,16 +71,23 @@ class AiMemoryBookAdapter:
         return (time.perf_counter() - before) * 1000
 
     def doors(self) -> list[str]:
-        return ["recall"]
+        return ["recall", "current-snapshot"]
+
+    def _active_door(self) -> str:
+        return CFG.door if CFG.door in self.doors() else "recall"
 
     def door_cut(self, door: str) -> int | None:
-        if door != "recall":
-            raise ValueError("Only the native recall door is available")
+        if door not in self.doors():
+            raise ValueError(f"Unknown recall door: {door}")
         return 2400
 
-    def _answer(self, query: str) -> dict:
+    def _answer(self, query: str, door: str) -> dict:
         started = time.perf_counter()
-        native = self.book.recall(query, project=self.project)
+        if door == "current-snapshot":
+            from memory_book.current_snapshot import recall
+            native = recall(self.book, query, project=self.project)
+        else:
+            native = self.book.recall(query, project=self.project)
         semantic, episodic = [], []
         for item in native["results"]:
             refs = item["source_refs"]
@@ -96,16 +105,16 @@ class AiMemoryBookAdapter:
                 semantic.append({"source": "ai-memory-book:lexical", "content": item["text"]})
         literal = native["context"] or NO_EVIDENCE
         elapsed = (time.perf_counter() - started) * 1000
-        self._traces.append({"door": "recall", "ms": elapsed, "chars": len(literal), "http": 200})
+        self._traces.append({"door": door, "ms": elapsed, "chars": len(literal), "http": 200})
         return {"summary": literal, "cards": [], "semantic": semantic,
                 "episodic": episodic, "_ms": elapsed}
 
     def ask(self, query: str) -> dict:
-        return self._answer(query)
+        return self._answer(query, self._active_door())
 
     def door_text(self, query: str, door: str) -> tuple[str, dict]:
         self.door_cut(door)
-        answer = self._answer(query)
+        answer = self._answer(query, door)
         return answer["summary"], answer
 
     def _write(self, messages: list[dict], written_at: str | None = None) -> str:
@@ -197,18 +206,25 @@ class AiMemoryBookAdapter:
         return {"nodes": 0, "edges": 0}
 
     def health_report(self) -> tuple[dict, list[str]]:
-        return ({"provider": "AI-Memory-Book", "provider_version": "0.13.0",
-                 "text_backend": "native", "door": "native CLI recall stdout",
+        from memory_book import __version__
+
+        snapshot = self._active_door() == "current-snapshot"
+        warnings = ["Core-only evaluation. Entity cards, graph, file search and TTL working memory are not implemented.",
+                    "Day/date inspection uses native exported metadata. Recall text is not re-rendered.",
+                    "No separate event-date coverage registry. Source created_at values are retained."]
+        if snapshot:
+            warnings.append("Opt-in filtering assumes single-valued settings. A later session date can be "
+                            "a write time. Aliases, history and correct previous answers can be lost.")
+        return ({"provider": "AI-Memory-Book", "provider_version": __version__,
+                 "text_backend": "native", "door": self._active_door(),
+                 "cli": "memory-book recall --current-snapshot" if snapshot else "memory-book recall",
                  "budget_chars": 2400, "limit": 5, "segmentation": "adaptive",
                  "temporal": "auto", "semantic": False, "cache_size": 128,
                  "model_calls": 0, "external_service_calls": 0,
-                 "source_sessions": len(self.book.export(project=self.project))},
-                ["Core-only evaluation; entity cards, graph, file search and TTL working memory are not implemented.",
-                 "Day/date inspection uses native exported metadata; recall text is not re-rendered.",
-                 "No separate event-date coverage registry; source created_at values are retained."])
+                 "source_sessions": len(self.book.export(project=self.project))}, warnings)
 
     def measured_doors(self) -> list[str]:
-        return ["recall"]
+        return [self._active_door()]
 
     def traces(self) -> list[dict]:
         return list(self._traces)
