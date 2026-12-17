@@ -11,7 +11,10 @@ same entry. The organizers control private evaluation and publication.
 
 The six builds contain 192 scored passes, six failures, zero errors and zero
 skips. All 12 unscored write-back checks passed. Core covers 55 of 100 points.
-Entity cards, the graph, file search and TTL working memory remain unmeasured.
+These Core runs omitted entity cards, the graph, file search and TTL working
+memory. A [separate file-search extension](document_search/README.md)
+measures 65 of 100 points on the same two public sets. Its six additional
+builds are kept separate from the Core report folders.
 `adebench.site.core` scores each run and `adebench.repeats.write` selects
 the median reference report for each set. The [quick](runs/) and
 [public2](runs_public2/) directories contain all six original JSON and

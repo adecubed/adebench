@@ -1,0 +1,778 @@
+{
+ "when": "2026-12-17T05:28:25",
+ "total": 63.3,
+ "measured_weight": 65,
+ "not_run_weight": 35,
+ "total_weight": 100,
+ "counts": {
+  "PASS": 53,
+  "FAIL": 1,
+  "ERROR": 0,
+  "SKIP": 0
+ },
+ "config": {
+  "adapter": "examples.ai_memory_book_search:SourceSearchAdapter",
+  "brain_url": "ai-memory-book:local",
+  "door": "topic-catalog",
+  "cases_hash": "a57efdf692",
+  "voice_sources": [
+   "working",
+   "semantic",
+   "episodic",
+   "conversations",
+   "files"
+  ],
+  "voice_cut": 2400,
+  "events_block": true,
+  "pressure": 0,
+  "weights": {
+   "door": 25,
+   "cards": 15,
+   "updates": 10,
+   "time": 10,
+   "live_state": 10,
+   "abstention": 10,
+   "file_search": 10,
+   "graph": 10
+  },
+  "max_card": 900,
+  "cases": "sets/public2/cases",
+  "repo": "sets/public2/repo",
+  "sandbox_test": null,
+  "sandbox_enabled": false,
+  "pressure_level": null,
+  "census": null,
+  "write_back": true,
+  "updates_probe": true,
+  "sections": [
+   "door",
+   "updates",
+   "time",
+   "abstention",
+   "file_search"
+  ],
+  "duration_s": 23,
+  "fingerprint": "42b1f87e3a"
+ },
+ "sections": [
+  {
+   "name": "door",
+   "weight": 25,
+   "score": 1.0,
+   "cases": [
+    {
+     "case": "In which rack is Titan Node 4 mounted?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 119,
+     "margin": 2278,
+     "chars": 740,
+     "ms": 4,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the current version of the Nexus API?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 112,
+     "margin": 2283,
+     "chars": 741,
+     "ms": 11,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Which engine does Orion DB run on?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 150,
+     "margin": 2242,
+     "chars": 668,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the retry limit for Vector Sync?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 5,
+     "margin": 2394,
+     "chars": 834,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Who is the owner of Titan Node 4?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 113,
+     "margin": 2268,
+     "chars": 596,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the sync interval for Vector Sync?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 111,
+     "margin": 2279,
+     "chars": 834,
+     "ms": 1,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the capacity of Z-Drive 10?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 110,
+     "margin": 2286,
+     "chars": 682,
+     "ms": 4,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Where is the documentation for Nexus API kept?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 117,
+     "margin": 2275,
+     "chars": 480,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Where are the Lyra Scheduler logs located?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 176,
+     "margin": 2211,
+     "chars": 763,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the security level for Project Iota?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 108,
+     "margin": 2285,
+     "chars": 801,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the response time for Nexus API?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 114,
+     "margin": 2282,
+     "chars": 361,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the serial number of Titan Node 4?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 171,
+     "margin": 2221,
+     "chars": 740,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What language does Lyra Scheduler use?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 114,
+     "margin": 2282,
+     "chars": 700,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the lead researcher's name for Project Iota?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 108,
+     "margin": 2284,
+     "chars": 801,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the backup policy for Orion DB?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 103,
+     "margin": 2291,
+     "chars": 504,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the RAM capacity of iron_beast?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 177,
+     "margin": 2218,
+     "chars": 304,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "Where is the silver_hand unit located?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 280,
+     "margin": 2112,
+     "chars": 927,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the budget for shadow_ops?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 182,
+     "margin": 2210,
+     "chars": 722,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What port does the Nexus API listen on?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 117,
+     "margin": 2279,
+     "chars": 515,
+     "ms": 2,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the current version of the Lyra Scheduler?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 117,
+     "margin": 2280,
+     "chars": 791,
+     "ms": 7,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "What is the current status of Z-Drive 10?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 178,
+     "margin": 2216,
+     "chars": 541,
+     "ms": 4,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "When was Elara Bot last maintained?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 593,
+     "margin": 1797,
+     "chars": 659,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "On what date was the Lyra Scheduler upgraded to 1.3?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 69,
+     "margin": 2321,
+     "chars": 862,
+     "ms": 3,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    },
+    {
+     "case": "When was the temperature of Titan Node 4 recorded as 38C?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 69,
+     "margin": 2321,
+     "chars": 735,
+     "ms": 4,
+     "stale": false,
+     "duplicates": 0,
+     "validated": true
+    }
+   ],
+   "counts": {
+    "PASS": 24,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "door": "topic-catalog",
+    "door_budget_chars": 2400,
+    "pressure_chars": 0,
+    "questions": 24,
+    "validated": 24,
+    "mean_answer_position": 146,
+    "mean_door_text_chars": 679,
+    "min_margin_chars": 1797,
+    "passes_within_300_chars_of_the_edge": 0,
+    "questions_with_forbidden_values": 3,
+    "stale_values_delivered": 0,
+    "chars_before_answer_mean": 146,
+    "duplicate_chunks_total": 0
+   },
+   "warnings": []
+  },
+  {
+   "name": "updates",
+   "weight": 10,
+   "score": 1.0,
+   "cases": [
+    {
+     "case": "a new write with a changed value replaces the old one at the door (no id given)",
+     "status": "PASS",
+     "ok": true,
+     "note": "new value served in 3 ms"
+    },
+    {
+     "case": "an unrelated fact about the same entity survives the update",
+     "status": "PASS",
+     "ok": true,
+     "note": "still delivered"
+    },
+    {
+     "case": "restating the current value does not pile up a second copy",
+     "status": "PASS",
+     "ok": true,
+     "note": "1 copies delivered"
+    }
+   ],
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "mechanism": "native source ingestion; no wrapper supersession",
+    "probe": true,
+    "probe_entity": "zetedncnn",
+    "probe_replace_ms": 3,
+    "probe_reads_with_both": 0,
+    "probe_cleanup_ok": true
+   },
+   "warnings": [
+    "no trace of updates in live memory: the dedup has not worked yet or found no pairs"
+   ]
+  },
+  {
+   "name": "time",
+   "weight": 10,
+   "score": 0.8333,
+   "cases": [
+    {
+     "case": "semantic memories carry their age (70/78)",
+     "status": "FAIL",
+     "ok": false,
+     "note": "90%"
+    },
+    {
+     "case": "day filter 2026-09-30 returns only that day's episodes",
+     "status": "PASS",
+     "ok": true,
+     "note": "1 episodes"
+    },
+    {
+     "case": "day filter 2026-09-29 returns only that day's episodes",
+     "status": "PASS",
+     "ok": true,
+     "note": "1 episodes"
+    },
+    {
+     "case": "day filter 2026-09-28 returns only that day's episodes",
+     "status": "PASS",
+     "ok": true,
+     "note": "1 episodes"
+    },
+    {
+     "case": "an imported memory reaches the door with its original date",
+     "status": "PASS",
+     "ok": true,
+     "note": "served with 2021-03-14"
+    },
+    {
+     "case": "«what did pc2 do?» finds the episodes signed [pc2]",
+     "status": "PASS",
+     "ok": true,
+     "note": "3 episodes in the answer"
+    }
+   ],
+   "counts": {
+    "PASS": 5,
+    "FAIL": 1,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "share_of_memories_with_age": 0.897,
+    "facts_with_event_date": "0/0",
+    "days_tried": [
+     "2026-09-30",
+     "2026-09-29",
+     "2026-09-28"
+    ],
+    "signed_episodes": 3,
+    "signed_question": "what did pc2 do?"
+   },
+   "warnings": []
+  },
+  {
+   "name": "abstention",
+   "weight": 10,
+   "score": 1.0,
+   "cases": [
+    {
+     "case": "What is the primary function of the Zoltaris module?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Does Vornak interface with the Nexus API?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "How many Glimmox units are installed in Sector G?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Is Brakit compatible with Lyra Scheduler?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Who designed the Krelin processor?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "When was the Duxo firmware last updated?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Does Jalvor require access to Orion DB?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "What is the encryption level of Moxie?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Is the Plynth sensor calibrated?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Where is the Quarx server located?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "What protocol does Riften use?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    },
+    {
+     "case": "Is Skalo active in the West Wing?",
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
+    }
+   ],
+   "counts": {
+    "PASS": 12,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "questions": 12,
+    "leaked_entities": 0
+   },
+   "warnings": []
+  },
+  {
+   "name": "file_search",
+   "weight": 10,
+   "score": 1.0,
+   "cases": [
+    {
+     "case": "check_protocol → nexus_utils.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "schedule_backup → db_monitor.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "verify_engine → db_monitor.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "set_orchestration_port → scheduler_core.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "check_drive_status → db_monitor.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "get_api_version → nexus_utils.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "run_rust_task → scheduler_core.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "log_response → nexus_utils.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "get_current_v → scheduler_core.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    }
+   ],
+   "counts": {
+    "PASS": 9,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "indexable_functions": 9,
+    "tried": 9
+   },
+   "warnings": []
+  },
+  {
+   "name": "write_back",
+   "weight": 0,
+   "score": null,
+   "cases": [
+    {
+     "case": "In which rack is Titan Node 4 mounted?",
+     "status": "PASS",
+     "ok": true,
+     "note": "the real answer still reaches the door (position 119 -> 119); the starved door kept the answer anyway",
+     "position_before": 119,
+     "position_after": 119,
+     "degraded_position": -1,
+     "starved": false
+    },
+    {
+     "case": "What is the current version of the Nexus API?",
+     "status": "PASS",
+     "ok": true,
+     "note": "the real answer still reaches the door (position 112 -> 112); the starved door kept the answer anyway",
+     "position_before": 112,
+     "position_after": 112,
+     "degraded_position": -1,
+     "starved": false
+    }
+   ],
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "degraded_answer": "I have no record of that. You asked: {question}",
+    "questions_tested": 2,
+    "poisoned": 0,
+    "cleanup_ok": true,
+    "wait_s": 10
+   },
+   "warnings": []
+  },
+  {
+   "name": "health",
+   "weight": 0,
+   "score": null,
+   "cases": [],
+   "counts": {},
+   "measures": {
+    "python_api": "TopicCatalog.recall(current=True)",
+    "store": "in-memory",
+    "catalog_sources_unchanged": true,
+    "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
+    "catalog_roles": "corrections are instructions, aliases are index entries",
+    "provider": "AI-Memory-Book",
+    "provider_version": "0.14.0.dev1",
+    "text_backend": "native",
+    "door": "topic-catalog",
+    "cli": null,
+    "budget_chars": 2400,
+    "limit": 5,
+    "segmentation": "adaptive",
+    "temporal": "auto",
+    "semantic": false,
+    "cache_size": 128,
+    "model_calls": 0,
+    "external_service_calls": 0,
+    "source_sessions": 61,
+    "file_search": "memory_book.document_index.DocumentIndex.search",
+    "file_scope": "separate in-memory index of regular UTF-8 .py files",
+    "file_policy": "no symlinks, hidden files, hidden directories, virtual environments or dependency trees"
+   },
+   "warnings": [
+    "Day/date inspection uses native exported metadata. Recall text is not re-rendered.",
+    "No separate event-date coverage registry. Source created_at values are retained.",
+    "Opt-in filtering assumes single-valued settings. A later session date can be a write time. Aliases, history and correct previous answers can be lost.",
+    "Instructions and unrequested index keys stay outside the factual context.",
+    "Topic filtering may omit related facts. Labels show explicit source dates only.",
+    "Core plus file search. Cards, graph and TTL working memory are unmeasured."
+   ]
+  },
+  {
+   "name": "doors",
+   "weight": 0,
+   "score": null,
+   "cases": [],
+   "counts": {},
+   "measures": {
+    "topic-catalog": {
+     "calls": 72,
+     "http_errors": 0,
+     "ms_p50": 3,
+     "ms_p95": 11,
+     "mean_chars": 516
+    }
+   },
+   "warnings": []
+  }
+ ],
+ "delta": {
+  "total": null,
+  "sections": {}
+ }
+}
