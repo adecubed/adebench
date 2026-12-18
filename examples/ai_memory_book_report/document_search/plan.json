@@ -1,15 +1,15 @@
 {
   "candidate_sources": {
-    "adebench/ai_memory_book.py": "8d760da4bc3ddeae67921870c64e114d5625723bb4d8dcc68535fc748a5017f4",
+    "adebench/ai_memory_book.py": "5eed5aba6895e3276486caa1e0ebda29d3ef6331da541962fe201ea0b740f246",
     "examples/ai_memory_book_import.py": "c882897ff783a19b5c03c08b12225fe53639374293dd2c952328b69d337161f4",
     "examples/ai_memory_book_run.py": "520c8a8cb2c5d66e62f9bdffdeb8a0b8a10481d11738d1aa4be46afa3bb14244",
     "examples/ai_memory_book_search.py": "3f75c8a5b8dd0ba32830ddef86c82a5751956c82f437aa69324e3cdcf429d8b1",
     "examples/ai_memory_book_search_run.py": "d4b858b6f486034907c1b76eaf3b01bd3a4a1c58a1a8184eebd35c51fc711ad3",
-    "tests/test_ai_memory_book_adapter.py": "cbf8aac8a0efd74a8d49ffc0f7736ea2732ecec29d47df328e78fff7a8def2bb",
+    "tests/test_ai_memory_book_adapter.py": "c037909140f54b57040eeb02e48862420f3b9faab9e4825ec7169d8efdcdb4d5",
     "tests/test_ai_memory_book_search.py": "0922848516f31f4e68e26be696606d4c959bac36484d55724167c1107bd080f0"
   },
   "door": "topic-catalog",
-  "provider_commit": "13526a6133e46925b5d4dc304d21f1da533916de",
+  "provider_commit": "aeb81a1e6021219d57b400f06710dee8f674cbd5",
   "provider_sources": {
     "__init__.py": "f0ccd9611c491bad776e0d00559f845dd1b837129a3d3b6483732481be8b1dab",
     "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
@@ -35,6 +35,7 @@
     "integration.py": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
     "maintenance.py": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
     "mcp_server.py": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+    "named_recall.py": "0c7f2aed6902395e93dd830c9dce96455fc502bd9bca48bd9b31f7906b680c14",
     "ordered_notes.py": "da215c55bbf4d594e4b4e5ffb08bcabf0b450b2748e3d4cdd3d8153b13f9f780",
     "paths.py": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
     "precision_recall.py": "3a4851fb2f6a2b6f005ca0584966b0299c479f2b62ef62e8f347299d88af2209",
@@ -49,7 +50,7 @@
     "sync.py": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
     "text.py": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
     "token_budget.py": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
-    "topic_catalog.py": "4fcfecb03fedfdfd387b6ad673a9c5ad5f66243f6b256c57d5472cae5cb72d0e",
+    "topic_catalog.py": "19bebb1ec4a9c74f0f2bccb0db4be5886c7f013ac9d4a61b4ec2f7e0d9eea2d3",
     "topic_recall.py": "156e847cfd6a6a4766bc95082986bd85312a508c9c404a1625c22a3acf98be9b",
     "trajectory.py": "e953b434296e422b063714381782bf572ad2e6bc8f700308e9d929232220b51e",
     "web.py": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1"

@@ -2,7 +2,7 @@
 
 This supplements the [existing Core results](../README.md) for the same
 provider and door. The six builds in this directory use AI-Memory-Book
-[0.14.0.dev1 at 13526a61](https://github.com/Afloat16/AI-Memory-Book/commit/13526a6133e46925b5d4dc304d21f1da533916de).
+[0.14.0.dev1 at aeb81a1e](https://github.com/Afloat16/AI-Memory-Book/commit/aeb81a1e6021219d57b400f06710dee8f674cbd5).
 The organizer controls ranking and private evaluation. No changes were made
 to the board, evaluator, public sets or the scoring rules.
 
@@ -20,7 +20,8 @@ is implied. Both public sets informed development.
 ## What was measured
 
 The [optional extension](../../ai_memory_book_search.py) inherits the original
-adapter's literal memory door, imports and probe cleanup. File search calls
+adapter's literal memory door, including response-local source references,
+imports and probe cleanup. File search calls
 the provider's native Python DocumentIndex API in a separate in-memory
 snapshot of the authorized repository. Each nonempty UTF-8 Python file
 is one document with its relative path as key. Search returns the provider's
@@ -53,7 +54,7 @@ or remote service are required.
 
 ```sh
 CC=gcc MEMORY_BOOK_BUILD_NATIVE=1 python -m pip install \
-  "git+https://github.com/Afloat16/AI-Memory-Book.git@13526a6133e46925b5d4dc304d21f1da533916de"
+  "git+https://github.com/Afloat16/AI-Memory-Book.git@aeb81a1e6021219d57b400f06710dee8f674cbd5"
 export MEMORY_BOOK_TEXT_BACKEND=native
 python -B -m unittest tests.test_ai_memory_book_adapter tests.test_ai_memory_book_search
 python -B examples/ai_memory_book_search_run.py --output reports/document-search

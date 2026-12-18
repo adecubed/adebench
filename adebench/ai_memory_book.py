@@ -1,8 +1,11 @@
 """AI-Memory-Book's native lexical recall, with two CLI doors and one Python door.
 
 For topic-catalog use a source checkout and set ADEBENCH_AI_MEMORY_BOOK_WORLD
-to the original world.json. The Python TopicCatalog.recall(current=True, compact=True) API
-returns the delivered text verbatim. Compact lookup redirects explicit
+to the original world.json. The Python TopicCatalog.recall(current=True, compact=True, short_refs=True) API
+returns the delivered text verbatim. Short references replace the project,
+page and session headers with local citations. Source text and source dates
+are preserved. Resolve citations in the structured response.
+Compact lookup redirects explicit
 unambiguous alias keys and omits short undated assertions with same-topic
 field/value overlap in a longer displayed source. Partial matches can lose
 qualifiers. Each run loads a fresh in-memory book.
@@ -112,7 +115,7 @@ class AiMemoryBookAdapter:
     def _answer(self, query: str, door: str) -> dict:
         started = time.perf_counter()
         if self.catalog:
-            native = self.book.recall(query, current=True, compact=True)
+            native = self.book.recall(query, current=True, compact=True, short_refs=True)
         elif door == "current-snapshot":
             from memory_book.current_snapshot import recall
             native = recall(self.book, query, project=self.project)
@@ -136,7 +139,8 @@ class AiMemoryBookAdapter:
         literal = native["context"] if self.catalog else (native["context"] or NO_EVIDENCE)
         elapsed = (time.perf_counter() - started) * 1000
         self._traces.append({"door": door, "ms": elapsed, "chars": len(literal), "http": 200})
-        return {"summary": literal, "cards": [], "semantic": semantic,
+        references = {"citations": native["citations"]} if self.catalog else {}
+        return {**references, "summary": literal, "cards": [], "semantic": semantic,
                 "episodic": episodic, "_ms": elapsed}
 
     def ask(self, query: str) -> dict:
@@ -249,7 +253,8 @@ class AiMemoryBookAdapter:
                             "a write time. Aliases, history and correct previous answers can be lost.")
         extra = {}
         if self.catalog:
-            extra = {"python_api": "TopicCatalog.recall(current=True, compact=True)", "store": "in-memory",
+            extra = {"python_api": "TopicCatalog.recall(current=True, compact=True, short_refs=True)", "store": "in-memory",
+                     "catalog_short_refs": True,
                      "catalog_sources_unchanged": self.book.records() == self._original,
                      "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
                      "catalog_roles": "corrections are instructions, aliases are index entries"}

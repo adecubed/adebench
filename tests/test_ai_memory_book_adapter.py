@@ -104,15 +104,21 @@ class NativeBoundary(unittest.TestCase):
             self.addCleanup(adapter.close)
             with IMPORTER.load_catalog(world, DEFAULT_PROJECT) as client:
                 for query in ("juniper workshop copper lens", "silver frame", "zxqvbnm"):
-                    expected = client.recall(query, current=True, compact=True)
+                    expected = client.recall(query, current=True, compact=True, short_refs=True)
                     text, response = adapter.door_text(query, CFG.door)
                     self.assertEqual(text, expected["context"])
                     self.assertEqual(response["summary"], text)
+                    self.assertEqual(response["citations"], expected["citations"])
+                    for label, entry in response["citations"].items():
+                        hit = expected["results"][entry["result_index"]]
+                        self.assertEqual(label, hit["citation"])
+                        self.assertEqual(hit["text"], text[entry["start"]:entry["end"]])
                     for field in response["semantic"]:
                         self.assertIn(field["content"], text)
             key = adapter.write_fact("New lanterns hang on the workshop door.")
             answer = adapter.ask("lanterns")
-            self.assertIn("[undated]", answer["summary"])
+            self.assertIn(" undated] USER: New lanterns", answer["summary"])
+            self.assertTrue(any(x["source_date"] is None for x in answer["citations"].values()))
             self.assertTrue(adapter.forget_memory(key))
             self.assertTrue(adapter.health_report()[0]["catalog_sources_unchanged"])
 

@@ -1,4 +1,4 @@
-# adebench — 2026-12-17T18:20:54
+# adebench — 2026-12-17T19:12:34
 
 **Score: 55.0 / 55 — coverage 55/100: 45 not run (sections not selected)**
 Cases: 45 PASS · 0 FAIL · 0 ERROR · 0 SKIP
@@ -19,21 +19,21 @@ Adapter `adebench.ai_memory_book:AiMemoryBookAdapter` · door `topic-catalog` ·
 - pressure_chars: `0`
 - questions: `24`
 - validated: `24`
-- mean_answer_position: `139`
-- mean_door_text_chars: `674`
-- min_margin_chars: `1797`
+- mean_answer_position: `72`
+- mean_door_text_chars: `405`
+- min_margin_chars: `2061`
 - passes_within_300_chars_of_the_edge: `0`
 - questions_with_forbidden_values: `3`
 - stale_values_delivered: `0`
-- chars_before_answer_mean: `139`
+- chars_before_answer_mean: `72`
 - duplicate_chunks_total: `0`
 
 ## updates
 
 - mechanism: `"native source ingestion; no wrapper supersession"`
 - probe: `true`
-- probe_entity: `"zetcnpepc"`
-- probe_replace_ms: `1`
+- probe_entity: `"zetphhhhh"`
+- probe_replace_ms: `2`
 - probe_reads_with_both: `0`
 - probe_cleanup_ok: `true`
 
@@ -62,8 +62,9 @@ Adapter `adebench.ai_memory_book:AiMemoryBookAdapter` · door `topic-catalog` ·
 
 ## health
 
-- python_api: `"TopicCatalog.recall(current=True, compact=True)"`
+- python_api: `"TopicCatalog.recall(current=True, compact=True, short_refs=True)"`
 - store: `"in-memory"`
+- catalog_short_refs: `true`
 - catalog_sources_unchanged: `true`
 - catalog_labels: `"entity or alias from source, cards/facts/episodes are records"`
 - catalog_roles: `"corrections are instructions, aliases are index entries"`
@@ -92,4 +93,4 @@ Adapter `adebench.ai_memory_book:AiMemoryBookAdapter` · door `topic-catalog` ·
 
 ## doors
 
-- topic-catalog: `{"calls": 72, "http_errors": 0, "ms_p50": 2, "ms_p95": 4, "mean_chars": 515}`
+- topic-catalog: `{"calls": 72, "http_errors": 0, "ms_p50": 1, "ms_p95": 6, "mean_chars": 320}`
