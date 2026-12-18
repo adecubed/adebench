@@ -2,44 +2,44 @@
  "builds": 3,
  "runs": [
   {
-   "when": "2026-12-14T05:35:49",
-   "core": 37.9,
+   "when": "2026-12-17T19:12:11",
+   "core": 51.9,
    "core_weight": 55,
-   "total": 37.9,
+   "total": 51.9,
    "measured": 55
   },
   {
-   "when": "2026-12-14T05:36:55",
-   "core": 37.9,
+   "when": "2026-12-17T19:12:11",
+   "core": 51.9,
    "core_weight": 55,
-   "total": 37.9,
+   "total": 51.9,
    "measured": 55
   },
   {
-   "when": "2026-12-14T05:38:00",
-   "core": 37.9,
+   "when": "2026-12-17T19:12:34",
+   "core": 51.9,
    "core_weight": 55,
-   "total": 37.9,
+   "total": 51.9,
    "measured": 55
   }
  ],
  "core": {
-  "mean": 37.9,
-  "min": 37.9,
-  "max": 37.9,
+  "mean": 51.9,
+  "min": 51.9,
+  "max": 51.9,
   "weight": 55
  },
  "total": {
-  "mean": 37.9,
-  "min": 37.9,
-  "max": 37.9,
+  "mean": 51.9,
+  "min": 51.9,
+  "max": 51.9,
   "measured": 55
  },
- "reference": "2026-12-14T05:36:55",
- "reference_file": "runs/20261214-053655-8d3957.json",
+ "reference": "2026-12-17T19:12:11",
+ "reference_file": "runs/20261217-191211-dcebad-trial1.json",
  "files": [
-  "runs/20261214-053549-8d3957.json",
-  "runs/20261214-053655-8d3957.json",
-  "runs/20261214-053800-8d3957.json"
+  "runs/20261217-191211-dcebad-trial1.json",
+  "runs/20261217-191211-dcebad-trial2.json",
+  "runs/20261217-191234-dcebad-trial3.json"
  ]
 }

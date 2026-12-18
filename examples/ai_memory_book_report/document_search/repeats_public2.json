@@ -1,0 +1,45 @@
+{
+ "builds": 3,
+ "runs": [
+  {
+   "when": "2026-12-17T19:12:11",
+   "core": 55.0,
+   "core_weight": 55,
+   "total": 65.0,
+   "measured": 65
+  },
+  {
+   "when": "2026-12-17T19:12:34",
+   "core": 55.0,
+   "core_weight": 55,
+   "total": 65.0,
+   "measured": 65
+  },
+  {
+   "when": "2026-12-17T19:12:34",
+   "core": 55.0,
+   "core_weight": 55,
+   "total": 65.0,
+   "measured": 65
+  }
+ ],
+ "core": {
+  "mean": 55.0,
+  "min": 55.0,
+  "max": 55.0,
+  "weight": 55
+ },
+ "total": {
+  "mean": 65.0,
+  "min": 65.0,
+  "max": 65.0,
+  "measured": 65
+ },
+ "reference": "2026-12-17T19:12:34",
+ "reference_file": "runs_public2/20261217-191234-42b1f8-trial2.json",
+ "files": [
+  "runs_public2/20261217-191211-42b1f8-trial1.json",
+  "runs_public2/20261217-191234-42b1f8-trial2.json",
+  "runs_public2/20261217-191234-42b1f8-trial3.json"
+ ]
+}

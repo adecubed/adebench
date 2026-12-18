@@ -1,15 +1,33 @@
-"""AI-Memory-Book's native lexical recall, with the ordinary CLI text door.
+"""AI-Memory-Book's native lexical recall, with two CLI doors and one Python door.
 
-Install the pinned public provider, then set ADEBENCH_AI_MEMORY_BOOK_DB to a
+For topic-catalog use a source checkout and set ADEBENCH_AI_MEMORY_BOOK_WORLD
+to the original world.json. The Python TopicCatalog.recall(current=True, compact=True, short_refs=True) API
+returns the delivered text verbatim. Short references replace the project,
+page and session headers with local citations. Source text and source dates
+are preserved. Resolve citations in the structured response.
+Compact lookup redirects explicit
+unambiguous alias keys and omits short undated assertions with same-topic
+field/value overlap in a longer displayed source. Partial matches can lose
+qualifiers. Each run loads a fresh in-memory book.
+The catalog uses the caller's entity labels and source roles. Cards, facts
+and episodes remain records. Corrections are instructions. Aliases are index
+entries shown on literal key requests. The catalog can omit cross-topic hits,
+instructions and unrequested index entries at read time. Dates are only shown
+when explicitly supplied by the source. No date is assigned to undated facts.
+The native defaults and current-snapshot limitations below also apply.
+
+For CLI doors install the pinned public provider, then set ADEBENCH_AI_MEMORY_BOOK_DB to a
 dedicated database. The importer refuses an existing database. This adapter
 uses MemoryBook.ingest/recall/delete_session/export without a model, reranker,
 query rewriting, custom threshold or knowledge of a benchmark case.
 
-The door is exactly the normal `memory-book recall` stdout text, excluding its
-final newline: the unchanged context, or the CLI's ordinary no-evidence text.
-The 2,400-character context budget, five-result limit, adaptive segmentation,
-cache, relevance/temporal inference and every other provider default remain
-unchanged. No timestamp is prepended by this adapter.
+The default `recall` door uses ordinary `memory-book recall`. The optional
+`current-snapshot` door enables the provider's --current-snapshot flag. This
+filters returned excerpts by literal names, newer single-valued statements,
+corroborated version changes and repeated dialogue. Both doors return CLI
+stdout excluding its final newline. The 2,400-character budget, five-result
+limit, adaptive segmentation, cache and temporal inference stay at defaults.
+No timestamp is prepended by this adapter.
 
 Original cards/facts are ordinary native source sessions, not generated entity
 cards. Date/day inspection reads native exported source metadata; it is not a
@@ -31,7 +49,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from adebench.config import local_day
+from adebench.config import CFG, local_day
 
 
 NO_EVIDENCE = "No matching evidence within this budget."
@@ -47,20 +65,35 @@ class AiMemoryBookAdapter:
 
         if NATIVE is None:
             raise RuntimeError("AI-Memory-Book native text backend is required")
+        self.project = os.environ.get("ADEBENCH_AI_MEMORY_BOOK_PROJECT", DEFAULT_PROJECT)
+        self._traces: list[dict] = []
+        self.catalog = CFG.door == "topic-catalog"
+        if self.catalog:
+            from examples.ai_memory_book_import import load_catalog
+            world = os.environ.get("ADEBENCH_AI_MEMORY_BOOK_WORLD")
+            if not world:
+                raise ValueError("topic-catalog requires ADEBENCH_AI_MEMORY_BOOK_WORLD")
+            self.book = load_catalog(Path(world), self.project)
+            self._original = self.book.records()
+            return
         path = os.environ.get("ADEBENCH_AI_MEMORY_BOOK_DB")
         if not path:
             raise ValueError("ADEBENCH_AI_MEMORY_BOOK_DB must name a dedicated database")
         if not Path(path).is_file():
             raise ValueError("Import a fresh database before loading the adapter")
-        self.project = os.environ.get("ADEBENCH_AI_MEMORY_BOOK_PROJECT", DEFAULT_PROJECT)
         self.book = MemoryBook(path)
-        self._traces: list[dict] = []
 
     def close(self) -> None:
         self.book.close()
 
+    def _records(self) -> list[dict]:
+        return self.book.records() if self.catalog else self.book.export(project=self.project)
+
     def health(self) -> bool:
-        self.book.stats()
+        if self.catalog:
+            self.book.records()
+        else:
+            self.book.stats()
         return True
 
     def warm_up(self) -> float | None:
@@ -69,43 +102,53 @@ class AiMemoryBookAdapter:
         return (time.perf_counter() - before) * 1000
 
     def doors(self) -> list[str]:
-        return ["recall"]
+        return ["topic-catalog"] if self.catalog else ["recall", "current-snapshot"]
+
+    def _active_door(self) -> str:
+        return CFG.door if CFG.door in self.doors() else "recall"
 
     def door_cut(self, door: str) -> int | None:
-        if door != "recall":
-            raise ValueError("Only the native recall door is available")
+        if door not in self.doors():
+            raise ValueError(f"Unknown recall door: {door}")
         return 2400
 
-    def _answer(self, query: str) -> dict:
+    def _answer(self, query: str, door: str) -> dict:
         started = time.perf_counter()
-        native = self.book.recall(query, project=self.project)
+        if self.catalog:
+            native = self.book.recall(query, current=True, compact=True, short_refs=True)
+        elif door == "current-snapshot":
+            from memory_book.current_snapshot import recall
+            native = recall(self.book, query, project=self.project)
+        else:
+            native = self.book.recall(query, project=self.project)
         semantic, episodic = [], []
         for item in native["results"]:
             refs = item["source_refs"]
             sources = {ref["session_id"] for ref in refs}
-            is_exchange = any(
-                any(m["role"] == "assistant" for m in self.book.get_session(self.project, sid)["messages"])
-                for sid in sources
-            )
+            rendered = item["display_text"] if self.catalog else item["text"]
+            sessions = (self.book.source(sid) if self.catalog else self.book.get_session(self.project, sid)
+                        for sid in sources)
+            is_exchange = any(m["role"] == "assistant" for s in sessions for m in s["messages"])
             # Metadata adapts only the evidence already returned. It never
             # fetches extra source text to enlarge the measured answer.
             if is_exchange:
-                episodic.append({"input_summary": item["text"], "output_summary": "",
+                episodic.append({"input_summary": rendered, "output_summary": "",
                                  "created_at": item["created_at"]})
             else:
-                semantic.append({"source": "ai-memory-book:lexical", "content": item["text"]})
-        literal = native["context"] or NO_EVIDENCE
+                semantic.append({"source": "ai-memory-book:lexical", "content": rendered})
+        literal = native["context"] if self.catalog else (native["context"] or NO_EVIDENCE)
         elapsed = (time.perf_counter() - started) * 1000
-        self._traces.append({"door": "recall", "ms": elapsed, "chars": len(literal), "http": 200})
-        return {"summary": literal, "cards": [], "semantic": semantic,
+        self._traces.append({"door": door, "ms": elapsed, "chars": len(literal), "http": 200})
+        references = {"citations": native["citations"]} if self.catalog else {}
+        return {**references, "summary": literal, "cards": [], "semantic": semantic,
                 "episodic": episodic, "_ms": elapsed}
 
     def ask(self, query: str) -> dict:
-        return self._answer(query)
+        return self._answer(query, self._active_door())
 
     def door_text(self, query: str, door: str) -> tuple[str, dict]:
         self.door_cut(door)
-        answer = self._answer(query)
+        answer = self._answer(query, door)
         return answer["summary"], answer
 
     def _write(self, messages: list[dict], written_at: str | None = None) -> str:
@@ -128,6 +171,8 @@ class AiMemoryBookAdapter:
                             {"role": "assistant", "content": answer}])
 
     def forget_memory(self, memory_id: str) -> bool:
+        if self.catalog:
+            return self.book.forget(memory_id)
         return self.book.delete_session(self.project, memory_id)
 
     def settle(self) -> None:
@@ -137,10 +182,10 @@ class AiMemoryBookAdapter:
     def stored_mentions(self, phrase: str) -> int:
         needle = phrase.casefold()
         return sum(needle in m["content"].casefold()
-                   for s in self.book.export(project=self.project) for m in s["messages"])
+                   for s in self._records() for m in s["messages"])
 
     def _episodes(self) -> list[dict]:
-        return [s for s in self.book.export(project=self.project)
+        return [s for s in self._records()
                 if any(m["role"] == "assistant" for m in s["messages"])]
 
     def recent_days(self, n: int) -> list[str]:
@@ -197,18 +242,35 @@ class AiMemoryBookAdapter:
         return {"nodes": 0, "edges": 0}
 
     def health_report(self) -> tuple[dict, list[str]]:
-        return ({"provider": "AI-Memory-Book", "provider_version": "0.13.0",
-                 "text_backend": "native", "door": "native CLI recall stdout",
+        from memory_book import __version__
+
+        snapshot = self.catalog or self._active_door() == "current-snapshot"
+        warnings = ["Core-only evaluation. Entity cards, graph, file search and TTL working memory are not implemented.",
+                    "Day/date inspection uses native exported metadata. Recall text is not re-rendered.",
+                    "No separate event-date coverage registry. Source created_at values are retained."]
+        if snapshot:
+            warnings.append("Opt-in filtering assumes single-valued settings. A later session date can be "
+                            "a write time. Aliases, history and correct previous answers can be lost.")
+        extra = {}
+        if self.catalog:
+            extra = {"python_api": "TopicCatalog.recall(current=True, compact=True, short_refs=True)", "store": "in-memory",
+                     "catalog_short_refs": True,
+                     "catalog_sources_unchanged": self.book.records() == self._original,
+                     "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
+                     "catalog_roles": "corrections are instructions, aliases are index entries"}
+            warnings.extend(["Instructions and unrequested index keys stay outside the factual context.",
+                             "Compact lookup follows aliases and suppresses undated field/value overlaps.",
+                             "Topic filtering may omit related facts. Labels show explicit source dates only."])
+        return ({**extra, "provider": "AI-Memory-Book", "provider_version": __version__,
+                 "text_backend": "native", "door": self._active_door(),
+                 "cli": None if self.catalog else ("memory-book recall --current-snapshot" if snapshot else "memory-book recall"),
                  "budget_chars": 2400, "limit": 5, "segmentation": "adaptive",
                  "temporal": "auto", "semantic": False, "cache_size": 128,
                  "model_calls": 0, "external_service_calls": 0,
-                 "source_sessions": len(self.book.export(project=self.project))},
-                ["Core-only evaluation; entity cards, graph, file search and TTL working memory are not implemented.",
-                 "Day/date inspection uses native exported metadata; recall text is not re-rendered.",
-                 "No separate event-date coverage registry; source created_at values are retained."])
+                 "source_sessions": len(self._records())}, warnings)
 
     def measured_doors(self) -> list[str]:
-        return ["recall"]
+        return [self._active_door()]
 
     def traces(self) -> list[dict]:
         return list(self._traces)

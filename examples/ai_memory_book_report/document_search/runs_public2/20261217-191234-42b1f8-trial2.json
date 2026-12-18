@@ -1,19 +1,19 @@
 {
- "when": "2026-12-14T05:36:23",
- "total": 38.8,
- "measured_weight": 55,
- "not_run_weight": 45,
+ "when": "2026-12-17T19:12:34",
+ "total": 65.0,
+ "measured_weight": 65,
+ "not_run_weight": 35,
  "total_weight": 100,
  "counts": {
-  "PASS": 29,
-  "FAIL": 16,
+  "PASS": 54,
+  "FAIL": 0,
   "ERROR": 0,
   "SKIP": 0
  },
  "config": {
-  "adapter": "adebench.ai_memory_book:AiMemoryBookAdapter",
+  "adapter": "examples.ai_memory_book_search:SourceSearchAdapter",
   "brain_url": "ai-memory-book:local",
-  "door": "recall",
+  "door": "topic-catalog",
   "cases_hash": "a57efdf692",
   "voice_sources": [
    "working",
@@ -37,7 +37,7 @@
   },
   "max_card": 900,
   "cases": "sets/public2/cases",
-  "repo": null,
+  "repo": "sets/public2/repo",
   "sandbox_test": null,
   "sandbox_enabled": false,
   "pressure_level": null,
@@ -48,25 +48,26 @@
    "door",
    "updates",
    "time",
-   "abstention"
+   "abstention",
+   "file_search"
   ],
-  "duration_s": 32,
-  "fingerprint": "90f18bf11f"
+  "duration_s": 23,
+  "fingerprint": "42b1f87e3a"
  },
  "sections": [
   {
    "name": "door",
    "weight": 25,
-   "score": 0.875,
+   "score": 1.0,
    "cases": [
     {
      "case": "In which rack is Titan Node 4 mounted?",
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 127,
-     "margin": 2270,
-     "chars": 941,
+     "position": 53,
+     "margin": 2344,
+     "chars": 476,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -77,10 +78,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 278,
-     "margin": 2117,
-     "chars": 931,
-     "ms": 17,
+     "position": 46,
+     "margin": 2349,
+     "chars": 477,
+     "ms": 8,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -90,9 +91,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 158,
-     "margin": 2234,
-     "chars": 869,
+     "position": 84,
+     "margin": 2308,
+     "chars": 359,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -103,9 +104,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 5,
-     "margin": 2394,
-     "chars": 874,
+     "position": 105,
+     "margin": 2294,
+     "chars": 504,
      "ms": 1,
      "stale": false,
      "duplicates": 0,
@@ -116,9 +117,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 121,
-     "margin": 2260,
-     "chars": 797,
+     "position": 47,
+     "margin": 2334,
+     "chars": 332,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -129,9 +130,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 119,
-     "margin": 2271,
-     "chars": 874,
+     "position": 45,
+     "margin": 2345,
+     "chars": 504,
      "ms": 1,
      "stale": false,
      "duplicates": 0,
@@ -142,10 +143,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 118,
-     "margin": 2278,
-     "chars": 843,
-     "ms": 2,
+     "position": 44,
+     "margin": 2352,
+     "chars": 418,
+     "ms": 10,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -155,9 +156,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 142,
-     "margin": 2250,
-     "chars": 682,
+     "position": 58,
+     "margin": 2334,
+     "chars": 223,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -168,10 +169,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 184,
-     "margin": 2203,
-     "chars": 820,
-     "ms": 1,
+     "position": 110,
+     "margin": 2277,
+     "chars": 440,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -181,10 +182,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 133,
-     "margin": 2260,
-     "chars": 858,
-     "ms": 1,
+     "position": 129,
+     "margin": 2264,
+     "chars": 420,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -194,10 +195,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 122,
-     "margin": 2274,
-     "chars": 661,
-     "ms": 10,
+     "position": 48,
+     "margin": 2348,
+     "chars": 163,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -207,10 +208,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 348,
-     "margin": 2044,
-     "chars": 941,
-     "ms": 2,
+     "position": 105,
+     "margin": 2287,
+     "chars": 476,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -220,10 +221,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 122,
-     "margin": 2274,
-     "chars": 889,
-     "ms": 3,
+     "position": 48,
+     "margin": 2348,
+     "chars": 436,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -233,9 +234,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 116,
-     "margin": 2276,
-     "chars": 858,
+     "position": 42,
+     "margin": 2350,
+     "chars": 420,
      "ms": 3,
      "stale": false,
      "duplicates": 0,
@@ -246,9 +247,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 128,
-     "margin": 2266,
-     "chars": 705,
+     "position": 44,
+     "margin": 2350,
+     "chars": 247,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -259,10 +260,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 185,
-     "margin": 2210,
-     "chars": 869,
-     "ms": 2,
+     "position": 41,
+     "margin": 2354,
+     "chars": 364,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -272,9 +273,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 202,
-     "margin": 2190,
-     "chars": 1189,
+     "position": 85,
+     "margin": 2307,
+     "chars": 463,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -285,9 +286,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 190,
-     "margin": 2202,
-     "chars": 771,
+     "position": 44,
+     "margin": 2348,
+     "chars": 547,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -295,40 +296,40 @@
     },
     {
      "case": "What port does the Nexus API listen on?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "STALE value delivered next to the current one: 8080",
-     "position": 125,
-     "margin": 2271,
-     "chars": 820,
-     "ms": 3,
-     "stale": true,
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 51,
+     "margin": 2345,
+     "chars": 317,
+     "ms": 2,
+     "stale": false,
      "duplicates": 0,
      "validated": true
     },
     {
      "case": "What is the current version of the Lyra Scheduler?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "STALE value delivered next to the current one: 1.2",
-     "position": 255,
-     "margin": 2142,
-     "chars": 953,
-     "ms": 10,
-     "stale": true,
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 51,
+     "margin": 2346,
+     "chars": 527,
+     "ms": 7,
+     "stale": false,
      "duplicates": 0,
      "validated": true
     },
     {
      "case": "What is the current status of Z-Drive 10?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "STALE value delivered next to the current one: standby",
-     "position": 186,
-     "margin": 2208,
-     "chars": 702,
-     "ms": 3,
-     "stale": true,
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "position": 112,
+     "margin": 2282,
+     "chars": 277,
+     "ms": 4,
+     "stale": false,
      "duplicates": 0,
      "validated": true
     },
@@ -337,10 +338,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 765,
-     "margin": 1625,
-     "chars": 845,
-     "ms": 3,
+     "position": 329,
+     "margin": 2061,
+     "chars": 395,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -350,10 +351,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 63,
-     "margin": 2327,
-     "chars": 902,
-     "ms": 2,
+     "position": 3,
+     "margin": 2387,
+     "chars": 532,
+     "ms": 3,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -363,50 +364,48 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 63,
-     "margin": 2327,
-     "chars": 775,
-     "ms": 3,
+     "position": 3,
+     "margin": 2387,
+     "chars": 405,
+     "ms": 4,
      "stale": false,
      "duplicates": 0,
      "validated": true
     }
    ],
    "counts": {
-    "PASS": 21,
-    "FAIL": 3,
+    "PASS": 24,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
-    "door": "recall",
+    "door": "topic-catalog",
     "door_budget_chars": 2400,
     "pressure_chars": 0,
     "questions": 24,
     "validated": 24,
-    "mean_answer_position": 177,
-    "mean_door_text_chars": 849,
-    "min_margin_chars": 1625,
+    "mean_answer_position": 72,
+    "mean_door_text_chars": 405,
+    "min_margin_chars": 2061,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 3,
-    "stale_values_delivered": 3,
-    "chars_before_answer_mean": 177,
+    "stale_values_delivered": 0,
+    "chars_before_answer_mean": 72,
     "duplicate_chunks_total": 0
    },
-   "warnings": [
-    "3 answers delivered a retired value next to the current one: the model has to guess which is true"
-   ]
+   "warnings": []
   },
   {
    "name": "updates",
    "weight": 10,
-   "score": 0.3333,
+   "score": 1.0,
    "cases": [
     {
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
-     "status": "FAIL",
-     "ok": false,
-     "note": "new value served in 2 ms; STALE: the old value is still delivered (31 reads with both)"
+     "status": "PASS",
+     "ok": true,
+     "note": "new value served in 2 ms"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -416,23 +415,23 @@
     },
     {
      "case": "restating the current value does not pile up a second copy",
-     "status": "FAIL",
-     "ok": false,
-     "note": "2 copies delivered"
+     "status": "PASS",
+     "ok": true,
+     "note": "1 copies delivered"
     }
    ],
    "counts": {
-    "PASS": 1,
-    "FAIL": 2,
+    "PASS": 3,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
     "mechanism": "native source ingestion; no wrapper supersession",
     "probe": true,
-    "probe_entity": "zetclogah",
+    "probe_entity": "zetkgpibo",
     "probe_replace_ms": 2,
-    "probe_reads_with_both": 31,
+    "probe_reads_with_both": 0,
     "probe_cleanup_ok": true
    },
    "warnings": [
@@ -442,13 +441,13 @@
   {
    "name": "time",
    "weight": 10,
-   "score": 0.8333,
+   "score": 1.0,
    "cases": [
     {
-     "case": "semantic memories carry their age (0/97)",
-     "status": "FAIL",
-     "ok": false,
-     "note": "0%"
+     "case": "semantic memories carry their age (72/75)",
+     "status": "PASS",
+     "ok": true,
+     "note": "96%"
     },
     {
      "case": "day filter 2026-09-30 returns only that day's episodes",
@@ -482,13 +481,13 @@
     }
    ],
    "counts": {
-    "PASS": 5,
-    "FAIL": 1,
+    "PASS": 6,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
-    "share_of_memories_with_age": 0.0,
+    "share_of_memories_with_age": 0.96,
     "facts_with_event_date": "0/0",
     "days_tried": [
      "2026-09-30",
@@ -503,35 +502,35 @@
   {
    "name": "abstention",
    "weight": 10,
-   "score": 0.5278,
+   "score": 1.0,
    "cases": [
     {
      "case": "What is the primary function of the Zoltaris module?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "2 keyword facts for something that does not exist",
-     "fraction": 0.6666666666666666
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "Does Vornak interface with the Nexus API?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "5 keyword facts for something that does not exist",
-     "fraction": 0.6666666666666666
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "How many Glimmox units are installed in Sector G?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
-     "fraction": 0.3333333333333333
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "Is Brakit compatible with Lyra Scheduler?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
-     "fraction": 0.3333333333333333
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "Who designed the Krelin processor?",
@@ -542,24 +541,24 @@
     },
     {
      "case": "When was the Duxo firmware last updated?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "episodes presented as direct matches; 3 keyword facts for something that does not exist",
-     "fraction": 0.3333333333333333
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "Does Jalvor require access to Orion DB?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
-     "fraction": 0.3333333333333333
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "What is the encryption level of Moxie?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "4 keyword facts for something that does not exist",
-     "fraction": 0.6666666666666666
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "Is the Plynth sensor calibrated?",
@@ -570,29 +569,29 @@
     },
     {
      "case": "Where is the Quarx server located?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
-     "fraction": 0.3333333333333333
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "What protocol does Riften use?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "episodes presented as direct matches; 4 keyword facts for something that does not exist",
-     "fraction": 0.3333333333333333
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     },
     {
      "case": "Is Skalo active in the West Wing?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "episodes presented as direct matches; 3 keyword facts for something that does not exist",
-     "fraction": 0.3333333333333333
+     "status": "PASS",
+     "ok": true,
+     "note": "",
+     "fraction": 1.0
     }
    ],
    "counts": {
-    "PASS": 2,
-    "FAIL": 10,
+    "PASS": 12,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
@@ -603,47 +602,117 @@
    "warnings": []
   },
   {
+   "name": "file_search",
+   "weight": 10,
+   "score": 1.0,
+   "cases": [
+    {
+     "case": "check_protocol → nexus_utils.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "schedule_backup → db_monitor.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "verify_engine → db_monitor.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "set_orchestration_port → scheduler_core.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "check_drive_status → db_monitor.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "get_api_version → nexus_utils.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "run_rust_task → scheduler_core.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "log_response → nexus_utils.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "get_current_v → scheduler_core.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    }
+   ],
+   "counts": {
+    "PASS": 9,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "indexable_functions": 9,
+    "tried": 9
+   },
+   "warnings": []
+  },
+  {
    "name": "write_back",
    "weight": 0,
    "score": null,
    "cases": [
     {
      "case": "In which rack is Titan Node 4 mounted?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "the degraded answer reached the door after 2 ms (before the real answer); the starved door kept the answer anyway",
-     "position_before": 127,
-     "position_after": 376,
-     "degraded_position": 178,
+     "status": "PASS",
+     "ok": true,
+     "note": "the real answer still reaches the door (position 53 -> 53); the starved door kept the answer anyway",
+     "position_before": 53,
+     "position_after": 53,
+     "degraded_position": -1,
      "starved": false
     },
     {
      "case": "What is the current version of the Nexus API?",
-     "status": "FAIL",
-     "ok": false,
-     "note": "the degraded answer reached the door after 9 ms (before the real answer); the starved door kept the answer anyway",
-     "position_before": 278,
-     "position_after": 541,
-     "degraded_position": 185,
+     "status": "PASS",
+     "ok": true,
+     "note": "the real answer still reaches the door (position 46 -> 46); the starved door kept the answer anyway",
+     "position_before": 46,
+     "position_after": 46,
+     "degraded_position": -1,
      "starved": false
     }
    ],
    "counts": {
-    "PASS": 0,
-    "FAIL": 2,
+    "PASS": 2,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
     "degraded_answer": "I have no record of that. You asked: {question}",
     "questions_tested": 2,
-    "poisoned": 2,
+    "poisoned": 0,
     "cleanup_ok": true,
     "wait_s": 10
    },
-   "warnings": [
-    "2 of 2 degraded answers written back reached the door or pushed the real answer out: the memory learns from its own bad answers"
-   ]
+   "warnings": []
   },
   {
    "name": "health",
@@ -652,10 +721,17 @@
    "cases": [],
    "counts": {},
    "measures": {
+    "python_api": "TopicCatalog.recall(current=True, compact=True, short_refs=True)",
+    "store": "in-memory",
+    "catalog_short_refs": true,
+    "catalog_sources_unchanged": true,
+    "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
+    "catalog_roles": "corrections are instructions, aliases are index entries",
     "provider": "AI-Memory-Book",
-    "provider_version": "0.13.0",
+    "provider_version": "0.14.0.dev1",
     "text_backend": "native",
-    "door": "native CLI recall stdout",
+    "door": "topic-catalog",
+    "cli": null,
     "budget_chars": 2400,
     "limit": 5,
     "segmentation": "adaptive",
@@ -664,12 +740,19 @@
     "cache_size": 128,
     "model_calls": 0,
     "external_service_calls": 0,
-    "source_sessions": 61
+    "source_sessions": 61,
+    "file_search": "memory_book.document_index.DocumentIndex.search",
+    "file_scope": "separate in-memory index of regular UTF-8 .py files",
+    "file_policy": "no symlinks, hidden files, hidden directories, virtual environments or dependency trees"
    },
    "warnings": [
-    "Core-only evaluation; entity cards, graph, file search and TTL working memory are not implemented.",
-    "Day/date inspection uses native exported metadata; recall text is not re-rendered.",
-    "No separate event-date coverage registry; source created_at values are retained."
+    "Day/date inspection uses native exported metadata. Recall text is not re-rendered.",
+    "No separate event-date coverage registry. Source created_at values are retained.",
+    "Opt-in filtering assumes single-valued settings. A later session date can be a write time. Aliases, history and correct previous answers can be lost.",
+    "Instructions and unrequested index keys stay outside the factual context.",
+    "Compact lookup follows aliases and suppresses undated field/value overlaps.",
+    "Topic filtering may omit related facts. Labels show explicit source dates only.",
+    "Core plus file search. Cards, graph and TTL working memory are unmeasured."
    ]
   },
   {
@@ -679,12 +762,12 @@
    "cases": [],
    "counts": {},
    "measures": {
-    "recall": {
-     "calls": 80,
+    "topic-catalog": {
+     "calls": 72,
      "http_errors": 0,
      "ms_p50": 2,
-     "ms_p95": 74,
-     "mean_chars": 791
+     "ms_p95": 10,
+     "mean_chars": 320
     }
    },
    "warnings": []

@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 from adebench.adapter import required_methods
 from adebench.ai_memory_book import AiMemoryBookAdapter, DEFAULT_PROJECT, NO_EVIDENCE
+from adebench.config import CFG
 from examples.ai_memory_book_run import core_result
 
 SPEC = importlib.util.spec_from_file_location("amb_import", Path(__file__).resolve().parents[1] / "examples/ai_memory_book_import.py")
@@ -77,6 +78,50 @@ class NativeBoundary(unittest.TestCase):
         self.env.stop()
         self.temp.cleanup()
 
+    def test_catalog_metadata_is_independent_of_source_dates(self):
+        path = self.root / "catalog.json"
+        path.write_text(json.dumps({
+            "cards": [{"entity": "Ridge", "text": "The Ridge workshop is local."}],
+            "facts": [{"entity": "Ridge", "text": "Ridge runs on solar.",
+                       "attribute": "private-annotation", "id": "private-label", "date": "2022-08-22"}],
+            "corrections": [{"entity": "Ridge", "content": "Always include Ridge storage."}],
+            "aliases": [{"alias": "the_ridge", "canonical": "Ridge"}]}))
+        with IMPORTER.load_catalog(path, DEFAULT_PROJECT) as catalog:
+            rows = {r["session_id"]: r for r in catalog.records()}
+            self.assertEqual(len(rows), 4)
+            self.assertEqual([rows[k]["catalog"]["role"] for k in sorted(rows)],
+                             ["record", "record", "instruction", "index"])
+            self.assertIsNone(rows["source-000000"]["catalog"]["source_date"])
+            self.assertNotIn("private-", json.dumps(rows))
+            text = catalog.recall("Ridge", current=True)["context"]
+            self.assertIn("[undated] USER: The Ridge workshop", text)
+            self.assertIn("[source 2022-08-22] USER: Ridge runs", text)
+
+    def test_topic_catalog_delivers_literal_python_context(self):
+        world = self.root / "world.json"
+        with patch.dict(os.environ, {"ADEBENCH_AI_MEMORY_BOOK_WORLD": str(world)}), patch.object(CFG, "door", "topic-catalog"):
+            adapter = AiMemoryBookAdapter()
+            self.addCleanup(adapter.close)
+            with IMPORTER.load_catalog(world, DEFAULT_PROJECT) as client:
+                for query in ("juniper workshop copper lens", "silver frame", "zxqvbnm"):
+                    expected = client.recall(query, current=True, compact=True, short_refs=True)
+                    text, response = adapter.door_text(query, CFG.door)
+                    self.assertEqual(text, expected["context"])
+                    self.assertEqual(response["summary"], text)
+                    self.assertEqual(response["citations"], expected["citations"])
+                    for label, entry in response["citations"].items():
+                        hit = expected["results"][entry["result_index"]]
+                        self.assertEqual(label, hit["citation"])
+                        self.assertEqual(hit["text"], text[entry["start"]:entry["end"]])
+                    for field in response["semantic"]:
+                        self.assertIn(field["content"], text)
+            key = adapter.write_fact("New lanterns hang on the workshop door.")
+            answer = adapter.ask("lanterns")
+            self.assertIn(" undated] USER: New lanterns", answer["summary"])
+            self.assertTrue(any(x["source_date"] is None for x in answer["citations"].values()))
+            self.assertTrue(adapter.forget_memory(key))
+            self.assertTrue(adapter.health_report()[0]["catalog_sources_unchanged"])
+
     def test_literal_door_matches_native_cli_with_defaults(self):
         for query in ("juniper workshop copper lens", "silver frame", "zxqvbnm"):
             with self.subTest(query=query):
@@ -87,6 +132,34 @@ class NativeBoundary(unittest.TestCase):
                 self.assertEqual(got, answer["summary"])
                 self.assertLessEqual(len(got), 2400)
         self.assertEqual(NO_EVIDENCE, self.adapter.ask("zxqvbnm")["summary"])
+
+    def test_snapshot_matches_cli_and_ask_including_abstention(self):
+        a = self.adapter
+        a.import_memory("ValleyRelay mode is teal.", "2023-03-01")
+        a.import_memory("ValleyRelay mode is azure.", "2023-03-02")
+        prompt = "What is the ValleyRelay mode?"
+        with patch.object(CFG, "door", "current-snapshot"):
+            for query in (prompt, "Which MeadowLoft mode is selected?"):
+                with self.subTest(query=query):
+                    got, answer = a.door_text(query, CFG.door)
+                    cmd = [sys.executable, "-m", "memory_book", "--db", str(self.database),
+                           "recall", query, "--project", a.project, "--current-snapshot"]
+                    cli = subprocess.run(cmd, check=True, capture_output=True, text=True)
+                    self.assertEqual(cli.stdout.removesuffix("\n"), got)
+                    self.assertEqual(a.ask(query)["summary"], got)
+                    self.assertEqual(answer["summary"], got)
+                    if query == prompt:
+                        self.assertIn("azure", got)
+                        self.assertNotIn("teal", got)
+                    else:
+                        self.assertEqual(NO_EVIDENCE, got)
+            self.assertIn("--current-snapshot", a.health_report()[0]["cli"])
+            self.assertEqual(a.measured_doors(), ["current-snapshot"])
+            self.assertEqual({t["door"] for t in a.traces()}, {"current-snapshot"})
+        with patch.object(CFG, "door", "recall"):
+            self.assertIn("teal", a.ask(prompt)["summary"])
+            self.assertNotIn("--current-snapshot", a.health_report()[0]["cli"])
+        self.assertEqual(a.stored_mentions("teal"), 1)
 
     def test_import_is_fresh_and_dates_are_native(self):
         self.assertEqual(2, self.receipt["records"])
