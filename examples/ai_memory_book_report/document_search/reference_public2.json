@@ -1,12 +1,12 @@
 {
- "when": "2026-12-17T05:28:25",
- "total": 63.3,
+ "when": "2026-12-17T18:20:54",
+ "total": 65.0,
  "measured_weight": 65,
  "not_run_weight": 35,
  "total_weight": 100,
  "counts": {
-  "PASS": 53,
-  "FAIL": 1,
+  "PASS": 54,
+  "FAIL": 0,
   "ERROR": 0,
   "SKIP": 0
  },
@@ -68,7 +68,7 @@
      "position": 119,
      "margin": 2278,
      "chars": 740,
-     "ms": 4,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -81,7 +81,7 @@
      "position": 112,
      "margin": 2283,
      "chars": 741,
-     "ms": 11,
+     "ms": 7,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -93,7 +93,7 @@
      "note": "",
      "position": 150,
      "margin": 2242,
-     "chars": 668,
+     "chars": 557,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -107,7 +107,7 @@
      "position": 5,
      "margin": 2394,
      "chars": 834,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -146,7 +146,7 @@
      "position": 110,
      "margin": 2286,
      "chars": 682,
-     "ms": 4,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -159,7 +159,7 @@
      "position": 117,
      "margin": 2275,
      "chars": 480,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -172,7 +172,7 @@
      "position": 176,
      "margin": 2211,
      "chars": 763,
-     "ms": 3,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -182,10 +182,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 108,
-     "margin": 2285,
-     "chars": 801,
-     "ms": 3,
+     "position": 195,
+     "margin": 2198,
+     "chars": 684,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -198,7 +198,7 @@
      "position": 114,
      "margin": 2282,
      "chars": 361,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -211,7 +211,7 @@
      "position": 171,
      "margin": 2221,
      "chars": 740,
-     "ms": 3,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -224,7 +224,7 @@
      "position": 114,
      "margin": 2282,
      "chars": 700,
-     "ms": 3,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -236,7 +236,7 @@
      "note": "",
      "position": 108,
      "margin": 2284,
-     "chars": 801,
+     "chars": 684,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -250,7 +250,7 @@
      "position": 103,
      "margin": 2291,
      "chars": 504,
-     "ms": 3,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -260,9 +260,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 177,
-     "margin": 2218,
-     "chars": 304,
+     "position": 107,
+     "margin": 2288,
+     "chars": 562,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -273,9 +273,9 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 280,
-     "margin": 2112,
-     "chars": 927,
+     "position": 151,
+     "margin": 2241,
+     "chars": 727,
      "ms": 2,
      "stale": false,
      "duplicates": 0,
@@ -286,10 +286,10 @@
      "status": "PASS",
      "ok": true,
      "note": "",
-     "position": 182,
-     "margin": 2210,
-     "chars": 722,
-     "ms": 2,
+     "position": 110,
+     "margin": 2282,
+     "chars": 877,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -315,7 +315,7 @@
      "position": 117,
      "margin": 2280,
      "chars": 791,
-     "ms": 7,
+     "ms": 5,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -328,7 +328,7 @@
      "position": 178,
      "margin": 2216,
      "chars": 541,
-     "ms": 4,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -341,7 +341,7 @@
      "position": 593,
      "margin": 1797,
      "chars": 659,
-     "ms": 3,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -354,7 +354,7 @@
      "position": 69,
      "margin": 2321,
      "chars": 862,
-     "ms": 3,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -367,7 +367,7 @@
      "position": 69,
      "margin": 2321,
      "chars": 735,
-     "ms": 4,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -385,13 +385,13 @@
     "pressure_chars": 0,
     "questions": 24,
     "validated": 24,
-    "mean_answer_position": 146,
-    "mean_door_text_chars": 679,
+    "mean_answer_position": 139,
+    "mean_door_text_chars": 674,
     "min_margin_chars": 1797,
     "passes_within_300_chars_of_the_edge": 0,
     "questions_with_forbidden_values": 3,
     "stale_values_delivered": 0,
-    "chars_before_answer_mean": 146,
+    "chars_before_answer_mean": 139,
     "duplicate_chunks_total": 0
    },
    "warnings": []
@@ -405,7 +405,7 @@
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
      "status": "PASS",
      "ok": true,
-     "note": "new value served in 3 ms"
+     "note": "new value served in 2 ms"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -429,8 +429,8 @@
    "measures": {
     "mechanism": "native source ingestion; no wrapper supersession",
     "probe": true,
-    "probe_entity": "zetedncnn",
-    "probe_replace_ms": 3,
+    "probe_entity": "zetmbjggd",
+    "probe_replace_ms": 2,
     "probe_reads_with_both": 0,
     "probe_cleanup_ok": true
    },
@@ -441,13 +441,13 @@
   {
    "name": "time",
    "weight": 10,
-   "score": 0.8333,
+   "score": 1.0,
    "cases": [
     {
-     "case": "semantic memories carry their age (70/78)",
-     "status": "FAIL",
-     "ok": false,
-     "note": "90%"
+     "case": "semantic memories carry their age (72/75)",
+     "status": "PASS",
+     "ok": true,
+     "note": "96%"
     },
     {
      "case": "day filter 2026-09-30 returns only that day's episodes",
@@ -481,13 +481,13 @@
     }
    ],
    "counts": {
-    "PASS": 5,
-    "FAIL": 1,
+    "PASS": 6,
+    "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
    },
    "measures": {
-    "share_of_memories_with_age": 0.897,
+    "share_of_memories_with_age": 0.96,
     "facts_with_event_date": "0/0",
     "days_tried": [
      "2026-09-30",
@@ -721,7 +721,7 @@
    "cases": [],
    "counts": {},
    "measures": {
-    "python_api": "TopicCatalog.recall(current=True)",
+    "python_api": "TopicCatalog.recall(current=True, compact=True)",
     "store": "in-memory",
     "catalog_sources_unchanged": true,
     "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
@@ -749,6 +749,7 @@
     "No separate event-date coverage registry. Source created_at values are retained.",
     "Opt-in filtering assumes single-valued settings. A later session date can be a write time. Aliases, history and correct previous answers can be lost.",
     "Instructions and unrequested index keys stay outside the factual context.",
+    "Compact lookup follows aliases and suppresses undated field/value overlaps.",
     "Topic filtering may omit related facts. Labels show explicit source dates only.",
     "Core plus file search. Cards, graph and TTL working memory are unmeasured."
    ]
@@ -763,9 +764,9 @@
     "topic-catalog": {
      "calls": 72,
      "http_errors": 0,
-     "ms_p50": 3,
-     "ms_p95": 11,
-     "mean_chars": 516
+     "ms_p50": 1,
+     "ms_p95": 5,
+     "mean_chars": 515
     }
    },
    "warnings": []

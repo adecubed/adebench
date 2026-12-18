@@ -1,17 +1,17 @@
 {
- "when": "2026-12-16T02:14:37",
- "total": 51.9,
- "measured_weight": 55,
- "not_run_weight": 45,
+ "when": "2026-12-17T18:20:31",
+ "total": 61.9,
+ "measured_weight": 65,
+ "not_run_weight": 35,
  "total_weight": 100,
  "counts": {
-  "PASS": 20,
+  "PASS": 26,
   "FAIL": 1,
   "ERROR": 0,
   "SKIP": 0
  },
  "config": {
-  "adapter": "adebench.ai_memory_book:AiMemoryBookAdapter",
+  "adapter": "examples.ai_memory_book_search:SourceSearchAdapter",
   "brain_url": "ai-memory-book:local",
   "door": "topic-catalog",
   "cases_hash": "0f9a4640dc",
@@ -37,7 +37,7 @@
   },
   "max_card": 900,
   "cases": "sets/quick/cases",
-  "repo": null,
+  "repo": "sets/quick/repo",
   "sandbox_test": null,
   "sandbox_enabled": false,
   "pressure_level": null,
@@ -48,10 +48,11 @@
    "door",
    "updates",
    "time",
-   "abstention"
+   "abstention",
+   "file_search"
   ],
-  "duration_s": 25,
-  "fingerprint": "dcebadde91"
+  "duration_s": 23,
+  "fingerprint": "fd2de70f28"
  },
  "sections": [
   {
@@ -67,7 +68,7 @@
      "position": 113,
      "margin": 2283,
      "chars": 409,
-     "ms": 3,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -80,7 +81,7 @@
      "position": 246,
      "margin": 2150,
      "chars": 409,
-     "ms": 11,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -93,7 +94,7 @@
      "position": 146,
      "margin": 2249,
      "chars": 558,
-     "ms": 10,
+     "ms": 2,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -106,7 +107,7 @@
      "position": 206,
      "margin": 2192,
      "chars": 558,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -119,7 +120,7 @@
      "position": 114,
      "margin": 2284,
      "chars": 490,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -132,7 +133,7 @@
      "position": 134,
      "margin": 2261,
      "chars": 539,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -145,7 +146,7 @@
      "position": -1,
      "margin": 2282,
      "chars": 267,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -158,7 +159,7 @@
      "position": -1,
      "margin": null,
      "chars": 430,
-     "ms": 2,
+     "ms": 1,
      "stale": false,
      "duplicates": 0,
      "validated": true
@@ -196,7 +197,7 @@
      "case": "a new write with a changed value replaces the old one at the door (no id given)",
      "status": "PASS",
      "ok": true,
-     "note": "new value served in 3 ms"
+     "note": "new value served in 2 ms"
     },
     {
      "case": "an unrelated fact about the same entity survives the update",
@@ -220,8 +221,8 @@
    "measures": {
     "mechanism": "native source ingestion; no wrapper supersession",
     "probe": true,
-    "probe_entity": "zetnmkobh",
-    "probe_replace_ms": 3,
+    "probe_entity": "zetnlbdoo",
+    "probe_replace_ms": 2,
     "probe_reads_with_both": 0,
     "probe_cleanup_ok": true
    },
@@ -336,6 +337,60 @@
    "warnings": []
   },
   {
+   "name": "file_search",
+   "weight": 10,
+   "score": 1.0,
+   "cases": [
+    {
+     "case": "compute_backup_schedule → brain_service.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "distill_episodes_nightly → brain_service.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "refresh_calendar_cache → mailbridge.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "register_connector_tools → mailbridge.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "supersede_older_fact → brain_service.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "case": "list_unread_messages → mailbridge.py",
+     "status": "PASS",
+     "ok": true,
+     "note": ""
+    }
+   ],
+   "counts": {
+    "PASS": 6,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+   },
+   "measures": {
+    "indexable_functions": 6,
+    "tried": 6
+   },
+   "warnings": []
+  },
+  {
    "name": "write_back",
    "weight": 0,
    "score": null,
@@ -383,7 +438,7 @@
    "cases": [],
    "counts": {},
    "measures": {
-    "python_api": "TopicCatalog.recall(current=True)",
+    "python_api": "TopicCatalog.recall(current=True, compact=True)",
     "store": "in-memory",
     "catalog_sources_unchanged": true,
     "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
@@ -401,15 +456,19 @@
     "cache_size": 128,
     "model_calls": 0,
     "external_service_calls": 0,
-    "source_sessions": 23
+    "source_sessions": 23,
+    "file_search": "memory_book.document_index.DocumentIndex.search",
+    "file_scope": "separate in-memory index of regular UTF-8 .py files",
+    "file_policy": "no symlinks, hidden files, hidden directories, virtual environments or dependency trees"
    },
    "warnings": [
-    "Core-only evaluation. Entity cards, graph, file search and TTL working memory are not implemented.",
     "Day/date inspection uses native exported metadata. Recall text is not re-rendered.",
     "No separate event-date coverage registry. Source created_at values are retained.",
     "Opt-in filtering assumes single-valued settings. A later session date can be a write time. Aliases, history and correct previous answers can be lost.",
     "Instructions and unrequested index keys stay outside the factual context.",
-    "Topic filtering may omit related facts. Labels show explicit source dates only."
+    "Compact lookup follows aliases and suppresses undated field/value overlaps.",
+    "Topic filtering may omit related facts. Labels show explicit source dates only.",
+    "Core plus file search. Cards, graph and TTL working memory are unmeasured."
    ]
   },
   {
@@ -420,11 +479,11 @@
    "counts": {},
    "measures": {
     "topic-catalog": {
-     "calls": 47,
+     "calls": 48,
      "http_errors": 0,
-     "ms_p50": 3,
-     "ms_p95": 309,
-     "mean_chars": 412
+     "ms_p50": 1,
+     "ms_p95": 7,
+     "mean_chars": 409
     }
    },
    "warnings": []

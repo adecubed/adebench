@@ -104,7 +104,7 @@ class NativeBoundary(unittest.TestCase):
             self.addCleanup(adapter.close)
             with IMPORTER.load_catalog(world, DEFAULT_PROJECT) as client:
                 for query in ("juniper workshop copper lens", "silver frame", "zxqvbnm"):
-                    expected = client.recall(query, current=True)
+                    expected = client.recall(query, current=True, compact=True)
                     text, response = adapter.door_text(query, CFG.door)
                     self.assertEqual(text, expected["context"])
                     self.assertEqual(response["summary"], text)

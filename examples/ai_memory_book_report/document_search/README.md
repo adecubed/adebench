@@ -2,14 +2,14 @@
 
 This supplements the [existing Core results](../README.md) for the same
 provider and door. The six builds in this directory use AI-Memory-Book
-[0.14.0.dev1 at 09a77df](https://github.com/Afloat16/AI-Memory-Book/commit/09a77dfa1107baf5f90c1cea29a0f60d9308046e).
+[0.14.0.dev1 at 13526a61](https://github.com/Afloat16/AI-Memory-Book/commit/13526a6133e46925b5d4dc304d21f1da533916de).
 The organizer controls ranking and private evaluation. No changes were made
-to the board, evaluator, public sets or the original reports.
+to the board, evaluator, public sets or the scoring rules.
 
 | Set | Fresh builds | Core / 55 | File search / 10 | Full / 65 |
 | --- | ---: | ---: | ---: | ---: |
 | quick | 3 | 51.9 | 10.0 | 61.9 |
-| public2 | 3 | 53.3 | 10.0 | 63.3 |
+| public2 | 3 | 55.0 | 10.0 | 65.0 |
 
 The same Core and Full scores recurred in all three runs on each set. The
 ranking uses quick Core. File search expands measured Full coverage from
@@ -36,11 +36,10 @@ The separate unit tests check ranking against the provider on 14 files,
 cross-store isolation, symlink exclusion, and snapshot lifecycle.
 
 The unresolved quick question asks for a phone prefix absent from the
-provided history. On public2, 70 of 78 semantic occurrences showed a source
-date. Undated facts and aliases stay undated. Across all six runs, 237
-scored checks passed and six failed with zero skips and errors. Twelve
-report-only write-back checks passed. Earlier exploratory builds at
-e9ceecd also returned the same Core and file-search scores.
+provided history. On public2, 72 of 75 semantic occurrences showed a source
+date. Undated facts and aliases stay undated. Across all six runs, 240
+scored checks passed and three failed with zero skips and errors. Twelve
+report-only write-back checks passed.
 
 ## Reproduction
 
@@ -54,7 +53,7 @@ or remote service are required.
 
 ```sh
 CC=gcc MEMORY_BOOK_BUILD_NATIVE=1 python -m pip install \
-  "git+https://github.com/Afloat16/AI-Memory-Book.git@09a77dfa1107baf5f90c1cea29a0f60d9308046e"
+  "git+https://github.com/Afloat16/AI-Memory-Book.git@13526a6133e46925b5d4dc304d21f1da533916de"
 export MEMORY_BOOK_TEXT_BACKEND=native
 python -B -m unittest tests.test_ai_memory_book_adapter tests.test_ai_memory_book_search
 python -B examples/ai_memory_book_search_run.py --output reports/document-search

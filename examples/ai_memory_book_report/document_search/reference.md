@@ -1,4 +1,4 @@
-# adebench — 2026-12-17T05:28:01
+# adebench — 2026-12-17T18:20:31
 
 **Score: 61.9 / 65 — coverage 65/100: 35 not run (sections not selected)**
 Cases: 26 PASS · 1 FAIL · 0 ERROR · 0 SKIP
@@ -36,8 +36,8 @@ Not passed:
 
 - mechanism: `"native source ingestion; no wrapper supersession"`
 - probe: `true`
-- probe_entity: `"zeteddgci"`
-- probe_replace_ms: `5`
+- probe_entity: `"zetfcjlab"`
+- probe_replace_ms: `3`
 - probe_reads_with_both: `0`
 - probe_cleanup_ok: `true`
 
@@ -70,7 +70,7 @@ Not passed:
 
 ## health
 
-- python_api: `"TopicCatalog.recall(current=True)"`
+- python_api: `"TopicCatalog.recall(current=True, compact=True)"`
 - store: `"in-memory"`
 - catalog_sources_unchanged: `true`
 - catalog_labels: `"entity or alias from source, cards/facts/episodes are records"`
@@ -97,9 +97,10 @@ Not passed:
 - ⚠ No separate event-date coverage registry. Source created_at values are retained.
 - ⚠ Opt-in filtering assumes single-valued settings. A later session date can be a write time. Aliases, history and correct previous answers can be lost.
 - ⚠ Instructions and unrequested index keys stay outside the factual context.
+- ⚠ Compact lookup follows aliases and suppresses undated field/value overlaps.
 - ⚠ Topic filtering may omit related facts. Labels show explicit source dates only.
 - ⚠ Core plus file search. Cards, graph and TTL working memory are unmeasured.
 
 ## doors
 
-- topic-catalog: `{"calls": 48, "http_errors": 0, "ms_p50": 2, "ms_p95": 11, "mean_chars": 409}`
+- topic-catalog: `{"calls": 48, "http_errors": 0, "ms_p50": 1, "ms_p95": 5, "mean_chars": 409}`

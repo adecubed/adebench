@@ -1,8 +1,11 @@
 """AI-Memory-Book's native lexical recall, with two CLI doors and one Python door.
 
 For topic-catalog use a source checkout and set ADEBENCH_AI_MEMORY_BOOK_WORLD
-to the original world.json. The Python TopicCatalog.recall(current=True) API
-returns the delivered text verbatim. Each run loads a fresh in-memory book.
+to the original world.json. The Python TopicCatalog.recall(current=True, compact=True) API
+returns the delivered text verbatim. Compact lookup redirects explicit
+unambiguous alias keys and omits short undated assertions with same-topic
+field/value overlap in a longer displayed source. Partial matches can lose
+qualifiers. Each run loads a fresh in-memory book.
 The catalog uses the caller's entity labels and source roles. Cards, facts
 and episodes remain records. Corrections are instructions. Aliases are index
 entries shown on literal key requests. The catalog can omit cross-topic hits,
@@ -109,7 +112,7 @@ class AiMemoryBookAdapter:
     def _answer(self, query: str, door: str) -> dict:
         started = time.perf_counter()
         if self.catalog:
-            native = self.book.recall(query, current=True)
+            native = self.book.recall(query, current=True, compact=True)
         elif door == "current-snapshot":
             from memory_book.current_snapshot import recall
             native = recall(self.book, query, project=self.project)
@@ -246,11 +249,12 @@ class AiMemoryBookAdapter:
                             "a write time. Aliases, history and correct previous answers can be lost.")
         extra = {}
         if self.catalog:
-            extra = {"python_api": "TopicCatalog.recall(current=True)", "store": "in-memory",
+            extra = {"python_api": "TopicCatalog.recall(current=True, compact=True)", "store": "in-memory",
                      "catalog_sources_unchanged": self.book.records() == self._original,
                      "catalog_labels": "entity or alias from source, cards/facts/episodes are records",
                      "catalog_roles": "corrections are instructions, aliases are index entries"}
             warnings.extend(["Instructions and unrequested index keys stay outside the factual context.",
+                             "Compact lookup follows aliases and suppresses undated field/value overlaps.",
                              "Topic filtering may omit related facts. Labels show explicit source dates only."])
         return ({**extra, "provider": "AI-Memory-Book", "provider_version": __version__,
                  "text_backend": "native", "door": self._active_door(),

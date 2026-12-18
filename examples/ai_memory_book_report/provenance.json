@@ -1,60 +1,60 @@
 {
   "schema": "ai-memory-book.adebench.public-report-provenance.v1",
   "upstream_commit": "02784f2b66ee4b1632850fd0142fa6c64c5ccaac",
-  "provider_commit": "23cc46f55faa228ea8d5fca94ec7df01918e599e",
+  "provider_commit": "13526a6133e46925b5d4dc304d21f1da533916de",
   "report_files": [
     {
-      "file": "examples/ai_memory_book_report/runs/20261216-021406-dcebad-trial1.json",
-      "sha256": "24f16f4dc9cdf3b04916b98c764d839608abeac17a9be2bad32825fa8d0379d8"
+      "file": "examples/ai_memory_book_report/runs/20261217-182031-dcebad-trial1.json",
+      "sha256": "d354d49da4b9d4c46f39d2f30e3441ab037623a657ae7bd2ebb5b61cc86b791b"
     },
     {
-      "file": "examples/ai_memory_book_report/runs/20261216-021406-dcebad-trial1.md",
-      "sha256": "92940e5bea5e51f2557b8234f75af0cd0e75180430aac4b01c513d6deb0e2393"
+      "file": "examples/ai_memory_book_report/runs/20261217-182031-dcebad-trial1.md",
+      "sha256": "ca49c30285a29fc7edbc7501f391aebe221ba541516ae4684830f614f35835d9"
     },
     {
-      "file": "examples/ai_memory_book_report/runs_public2/20261216-021410-ca7c0f-trial1.json",
-      "sha256": "684b2f42fa6bbf5c2c2bbc3b8f7e8e66609371010f513a6e346d36bc45dea37b"
+      "file": "examples/ai_memory_book_report/runs/20261217-182031-dcebad-trial2.json",
+      "sha256": "b9a8a2f9f11f0b784aec9ac7509ab365d3aeaf8f58796de81dfc2fa176d84ff4"
     },
     {
-      "file": "examples/ai_memory_book_report/runs_public2/20261216-021410-ca7c0f-trial1.md",
-      "sha256": "e7b2292ae346dd1a329d8ef0b68c146a6e426b5f1b5bf4bf743c902a1e0f0d7b"
+      "file": "examples/ai_memory_book_report/runs/20261217-182031-dcebad-trial2.md",
+      "sha256": "c7faccd9d2d8132a14c59924809c173a21aa1d76b16b20d043bd7be9b6056073"
     },
     {
-      "file": "examples/ai_memory_book_report/runs/20261216-021407-dcebad-trial2.json",
-      "sha256": "b37d20c5ecd69a0aa58e1cef4b9f76bd7444138e2fa25a80ac4ced9ef7085e0d"
+      "file": "examples/ai_memory_book_report/runs/20261217-182054-dcebad-trial3.json",
+      "sha256": "42ca0a6c8624ac7021bb66a8eb4e669bac8120e7328706bb59debc12a37e68f5"
     },
     {
-      "file": "examples/ai_memory_book_report/runs/20261216-021407-dcebad-trial2.md",
-      "sha256": "0d1f92eff3b34950c824d9fc4b10ee41c2813bb66bcc47d581be06ceee57c528"
+      "file": "examples/ai_memory_book_report/runs/20261217-182054-dcebad-trial3.md",
+      "sha256": "7f26e6a529db4502b1373ba26142065a3a03a9053eaee8ce3e83a4fcd7777dfa"
     },
     {
-      "file": "examples/ai_memory_book_report/runs_public2/20261216-021438-ca7c0f-trial2.json",
-      "sha256": "21dc0a27020d4cd0f31726a08a8f9df3bf0ee242b7c9463f098d1ea6ce93a015"
+      "file": "examples/ai_memory_book_report/runs_public2/20261217-182031-ca7c0f-trial1.json",
+      "sha256": "472d7226a00dfa2e4126982cd368fbedb80bd88c5f8fb62da20011dd8a0cb8e8"
     },
     {
-      "file": "examples/ai_memory_book_report/runs_public2/20261216-021438-ca7c0f-trial2.md",
-      "sha256": "f01c2920f0a67828cb4a7ff2157dbc0f7e8bfa4fcb1d51138950368956786b42"
+      "file": "examples/ai_memory_book_report/runs_public2/20261217-182031-ca7c0f-trial1.md",
+      "sha256": "c33ffcd424d91d076d1540d0a8539c1597428d281847a830d371591d0d73f1ff"
     },
     {
-      "file": "examples/ai_memory_book_report/runs/20261216-021437-dcebad-trial3.json",
-      "sha256": "cb459c4a01f847f21a14dc0dcf2bf284ac5b2c94902f94ff875edbaffc7b53f5"
+      "file": "examples/ai_memory_book_report/runs_public2/20261217-182054-ca7c0f-trial2.json",
+      "sha256": "57fdd53c2915baf40160f23c908990e7fc19b290702207834beda532bb88d24a"
     },
     {
-      "file": "examples/ai_memory_book_report/runs/20261216-021437-dcebad-trial3.md",
-      "sha256": "78165b72b9af148dbedc597d60ba08868ac7864769ad13ae2347cd7426716dac"
+      "file": "examples/ai_memory_book_report/runs_public2/20261217-182054-ca7c0f-trial2.md",
+      "sha256": "2fd973c2caf4f99944247c6058ab760ce2bd65bc462cce969c843ed67d48c776"
     },
     {
-      "file": "examples/ai_memory_book_report/runs_public2/20261216-021438-ca7c0f-trial3.json",
-      "sha256": "f89f7c0c5d8d41f87e34f08f82b5587d91e1bea7cfb553da1e78e9fbc9ebc889"
+      "file": "examples/ai_memory_book_report/runs_public2/20261217-182054-ca7c0f-trial3.json",
+      "sha256": "8920c3721d0f961b60eee08dafcd377492dbc4e8c163d9a881d4b148acb31bf6"
     },
     {
-      "file": "examples/ai_memory_book_report/runs_public2/20261216-021438-ca7c0f-trial3.md",
-      "sha256": "760cf1e371778a2655c62abc425bda412d71eb55e694d02440d9fc57711950c0"
+      "file": "examples/ai_memory_book_report/runs_public2/20261217-182054-ca7c0f-trial3.md",
+      "sha256": "1066c7a537471b0eec0f76291234e6a118ecafa5e1a38164a8f8c9c578960b74"
     }
   ],
   "scored_checks": {
-    "PASS": 192,
-    "FAIL": 6,
+    "PASS": 195,
+    "FAIL": 3,
     "ERROR": 0,
     "SKIP": 0
   },
@@ -63,10 +63,10 @@
   "board_registration_changed": false,
   "reproduction": {
     "candidate_sources": {
-      "adebench/ai_memory_book.py": "639b690f84372ed2803267b34023c25e8d5fc5c3e315d5321c44dd254371c62e",
-      "examples/ai_memory_book_import.py": "99b83755da3a4531eac6700497a1bb4977c21f16de6211240b51b65db4175a7a",
+      "adebench/ai_memory_book.py": "8d760da4bc3ddeae67921870c64e114d5625723bb4d8dcc68535fc748a5017f4",
+      "examples/ai_memory_book_import.py": "c882897ff783a19b5c03c08b12225fe53639374293dd2c952328b69d337161f4",
       "examples/ai_memory_book_run.py": "520c8a8cb2c5d66e62f9bdffdeb8a0b8a10481d11738d1aa4be46afa3bb14244",
-      "tests/test_ai_memory_book_adapter.py": "442834b553e925accaf99d32b140236b492dbc31b074486282a637c178f37c08"
+      "tests/test_ai_memory_book_adapter.py": "cbf8aac8a0efd74a8d49ffc0f7736ea2732ecec29d47df328e78fff7a8def2bb"
     },
     "upstream_sources": {
       "README.md": "406c5e5fde42aa629f1432a442a56e36837a320eb1f57886e2de1812f45d9177",
@@ -154,7 +154,7 @@
       "sync.py": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
       "text.py": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
       "token_budget.py": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
-      "topic_catalog.py": "d45023f72f41df587a98ae12ec063b2ccb705687b906c5398d07f7cfbd9614b1",
+      "topic_catalog.py": "4fcfecb03fedfdfd387b6ad673a9c5ad5f66243f6b256c57d5472cae5cb72d0e",
       "topic_recall.py": "156e847cfd6a6a4766bc95082986bd85312a508c9c404a1625c22a3acf98be9b",
       "web.py": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1"
     },
@@ -207,5 +207,5 @@
     "ERROR": 0,
     "SKIP": 0
   },
-  "reproduction_plan_sha256": "28d09f841649b109a11c917d1684126d76c52052d4a90945ac1992cbb281d3c0"
+  "reproduction_plan_sha256": "2bba5d8a7eec6c7369ac321583e001e85e2e0c00c9dd23ad19d13113fc6c300d"
 }

@@ -61,8 +61,9 @@ def load_catalog(world_path: Path, project: str):
             for item in world.get(group, []))
     book = TopicCatalog(project)
     try:
+        targets = iter(a["canonical"] for a in world.get("aliases", []))
         for row, (role, topic) in zip(payloads(world, project), tags, strict=True):
-            book.ingest(row, role=role, topic=topic)
+            book.ingest(row, role=role, topic=topic, redirect_to=next(targets) if role == "index" else "")
     except Exception:
         book.close()
         raise
